@@ -21,3 +21,10 @@ ocr:
   stranek: 48
   radku: 3994
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+precteno_cele:
+  - snimky: "58"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "187, 221"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23

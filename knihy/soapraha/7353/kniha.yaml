@@ -10,3 +10,9 @@ precteno_cele:
   - snimky: "103–104, 117–119, 150, 157, 251–260"
     typ: N
     cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "4–5, 11, 15, 18, 21, 28–29, 31, 34, 43, 47, 49, 52, 56–57, 61, 65, 68, 71, 194, 196, 211, 215, 217, 264–265, 267–268"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "50, 266, 271"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

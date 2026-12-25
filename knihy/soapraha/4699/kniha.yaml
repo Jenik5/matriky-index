@@ -1,0 +1,19 @@
+archiv: "soapraha"
+kniha: "4699"
+nazev: "Čechtice 02 – N, O, Z 1681–1716"
+farnost: "Čechtice"
+roky: "1681–1716"
+obsah: "fara Čechtice; narození, oddaní, zemřelí; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4699"
+snimku: 270
+poznamka: "číslo knihy odvozeno z řady (Čechtice 01 = 4698, 03 = 4700); u narozených jen vybrané zápisy; jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků v textu značené nejsou; sloupec osoby je z textu vybraný skriptem, jména zůstávají v pádu, v jakém jsou v zápisu"
+precteno_cele:
+  - snimky: "71"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "71–93"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "109–134"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
