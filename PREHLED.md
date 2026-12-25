@@ -2,9 +2,9 @@
 
 Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5397 knih** (matrika 5229, sčítání lidu 73, pozemková kniha 44, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5405 knih** (matrika 5237, sčítání lidu 73, pozemková kniha 44, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 855 stran** převedených strojově (PERO OCR), **6 607 958 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **341 731 zápisů přečtených očima**: narození 135949, sňatky 57643, úmrtí 112272, převody gruntů 1343, soupisy 5889, katastrální mapy 42, jiné 28593
+- **350 895 zápisů přečtených očima**: narození 136340, sňatky 57762, úmrtí 112717, převody gruntů 1343, soupisy 5889, katastrální mapy 42, jiné 36802
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2213,7 +2213,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Kolín, židovská matrika Z 1847–1865 (NA HBMa inv. 835)](https://zayt.org/collections/jewish-registers-1784-1949/z-835) | matrika | 1847–1865 |  |  | 5 (J 2 Z 3) |
 | [Kolín, židovská matrika Z 1866–1915, 1917–1949, NA HBMa inv. 836](https://zayt.org/collections/jewish-registers-1784-1949/z-836) | matrika | 1866–1915 |  |  | 1 (Z 1) |
 
-## SOA Praha – eBadatelna (551)
+## SOA Praha – eBadatelna (559)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2597,14 +2597,22 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Křivsoudov 02 – N, O, Z 1718–1751](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7349) | matrika | 1718–1751 |  |  | 1099 (J 1 N 1098) |
 | [Křivsoudov 03 – N, O, Z 1752–1777](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7350) | matrika | 1752–1777 |  |  | 11870 (J 7810 N 1972 O 399 Z 1689) |
 | [Křivsoudov 04 – N 1778–1784](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7351) | matrika | 1778–1784 |  |  | 552 (J 183 N 369) |
-| [Křivsoudov 06 – N 1802–1835 (po vsích; Strojetice asi str. 211–250)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7353) | matrika | 1802–1835 |  |  | 1 (N 1) |
+| [Křivsoudov 05 – N 1784–1802](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7352) | matrika | 1784–1802 |  |  | 258 (J 223 N 35) |
+| [Křivsoudov 06 – N 1802–1835 (po vsích; Strojetice asi str. 211–250)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7353) | matrika | 1802–1835 |  |  | 92 (N 92) |
+| [Křivsoudov 07 – N 1823–1843](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7354) | matrika | 1823–1843 |  |  | 1212 (J 1113 N 99) |
+| [Křivsoudov 09 – O 1784–1830](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7356) | matrika | 1784–1830 |  |  | 235 (J 189 O 46) |
 | [Křivsoudov 10 – Z 1778–1784](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7357) | matrika | 1778–1784 |  |  | 350 (J 78 Z 272) |
+| [Křivsoudov 11 – Z 1784–1822](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7358) | matrika | 1784–1822 |  |  | 373 (J 250 Z 123) |
+| [Křivsoudov 12 – Z 1823–1867](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7359) | matrika | 1823–1867 |  |  | 2496 (J 2400 Z 96) |
 | [Křivsoudov 13 – rejstřík N, O, Z 1681–1717](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7361) | matrika | 1681–1717 |  |  | 1992 (J 1992) |
 | [Křivsoudov 14 – rejstřík N 1784–1802](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7363) | matrika | 1784–1802 |  |  | 1224 (J 1224) |
 | [Křivsoudov 15 – rejstřík N 1802–1835](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7364) | matrika | 1802–1835 |  |  | 1502 (J 1502) |
 | [Křivsoudov 16 – rejstřík O 1778–1830](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7365) | matrika | 1778–1830 |  |  | 639 (J 639) |
 | [Křivsoudov 17 – rejstřík Z 1778–1822](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7366) | matrika | 1778–1822 |  |  | 1805 (J 1805) |
+| [Křivsoudov 18 – N 1844–1886](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7367) | matrika | 1844–1886 |  |  | 166 (N 166) |
+| [Křivsoudov 20 – O 1831–1887](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7369) | matrika | 1831–1887 |  |  | 852 (J 786 O 66) |
 | [Křivsoudov 21 – rejstřík N 1844–1949](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7370) | matrika | 1844–1949 |  |  | 5172 (J 5172) |
+| [Křivsoudov 22 – Z 1868–1949](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7371) | matrika | 1868–1949 |  |  | 3474 (J 3248 Z 226) |
 | [Kutná Hora 09 (N 1803–1825)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7392) | matrika | 1803–1825 |  |  | 1 (N 1) |
 | [Kutná Hora 16 (O 1784–1827)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7408) | matrika | 1784–1827 |  |  | 1 (O 1) |
 | [N Kutná Hora (řím.-kat.) 1887–1892, kniha Kutná Hora 42 (původně B XVIII)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7434) | matrika | 1887–1892 |  |  | 2 (N 2) |
@@ -4794,7 +4802,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika narozených Josefovice 1788–1846, inv. č. 295](https://digi.archives.cz/da/permalink?xid=be83b1c2-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 8 (N 8) |
 | [Matrika oddaných Josefovice 1789–1879, inv. č. 297](https://digi.archives.cz/da/permalink?xid=be83b29e-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
 | [Matrika zemřelých Josefovice 1790–1876, inv. č. 298](https://digi.archives.cz/da/permalink?xid=be83b32a-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 2 (Z 2) |
-| [O, I-O Lagnov 1788–1859, inv. č. 301, sign. Bi VI 25](https://digi.archives.cz/da/permalink?xid=be83b47e-f13c-102f-8255-0050568c0263) | matrika | 1788–1859 |  |  | 240 (O 240) |
+| [O, I-O Lagnov 1788–1859, inv. č. 301, sign. Bi VI 25](https://digi.archives.cz/da/permalink?xid=be83b47e-f13c-102f-8255-0050568c0263) | matrika | 1788–1859 |  |  | 247 (O 247) |
 | [O Klimkovice, Lagnov 1859–1879, inv. č. 302, sign. Bi VI 26](https://digi.archives.cz/da/permalink?xid=be83b4ec-f13c-102f-8255-0050568c0263) | matrika | 1859–1879 |  |  | 1 (O 1) |
 | [N, Z, O fary Slatina 1707–1779, sign. Bi XIII 3](https://digi.archives.cz/da/permalink/be83da26-f13c-102f-8255-0050568c0263) | matrika | 1707–1779 |  |  | 2 (N 1 O 1) |
 | [N, Z, O fary Slatina 1779–1784, sign. Bi XIII 4](https://digi.archives.cz/da/permalink/be83dab2-f13c-102f-8255-0050568c0263) | matrika | 1779–1784 |  |  | 1 (N 1) |
@@ -5459,6 +5467,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (12)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5475,12 +5492,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Držkov, sign. L33/2, N, O 1687–1726](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-788c) | matrika | 1687–1726 |  |  | 6 (N 3 O 3) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
