@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "5168"
+nazev: "Dolní Kralovice 06 – N, O 1781–1784"
+farnost: "Dolní Kralovice"
+roky: "1781–1784"
+obsah: "fara Dolní Kralovice (okr. Benešov); narození a oddaní; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/5168"
+snimku: 28
+poznamka: "zpracováno 22 z 28 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "13–22, 25–26"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "4–10"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
