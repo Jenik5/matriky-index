@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7369"
+nazev: "Křivsoudov 20 – O 1831–1887"
+farnost: "Křivsoudov"
+roky: "1831–1887"
+obsah: "fara Křivsoudov (okr. Benešov); oddaní po vsích a rejstřík; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7369"
+snimku: 256
+poznamka: "zpracováno 49 z 256 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "40, 43, 55, 64, 163–176, 226"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "227–254"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

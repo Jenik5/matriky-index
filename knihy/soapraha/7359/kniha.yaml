@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7359"
+nazev: "Křivsoudov 12 – Z 1823–1867"
+farnost: "Křivsoudov"
+roky: "1823–1867"
+obsah: "fara Křivsoudov (okr. Benešov); zemřelí po vsích a rejstřík; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7359"
+snimku: 207
+poznamka: "zpracováno 38 z 207 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "130–137, 178"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "179–206"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

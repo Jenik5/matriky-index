@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7352"
+nazev: "Křivsoudov 05 – N 1784–1802"
+farnost: "Křivsoudov"
+roky: "1784–1802"
+obsah: "fara Křivsoudov (okr. Benešov); narození po vsích a rejstřík; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7352"
+snimku: 173
+poznamka: "zpracováno 14 z 173 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "157–159, 167–168, 171"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "160–163"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
