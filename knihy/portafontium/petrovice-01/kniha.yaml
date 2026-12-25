@@ -30,3 +30,7 @@ ocr:
   stranek: 14
   radku: 1258
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+precteno_cele:
+  - snimky: "463–477"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-25
