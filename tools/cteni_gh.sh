@@ -177,8 +177,14 @@ d = {"issue": int(sys.argv[1]), "udalost": sys.argv[2]}
 if sys.argv[3]:
     d["ruce"] = json.loads(sys.argv[3])
 print(json.dumps(d))' "$ISSUE" "$1" "${2:-}" > "$TMP/oznam.json"
+  cteni_posli_oznameni "$TMP/oznam.json"
+}
+
+# Hotový JSON oznámení ze souboru $1 pošle prostředníkovi.
+cteni_posli_oznameni() {
+  if [ -z "${CTENI_RELAY:-}" ] || [ -z "${CTENI_OZNAM:-}" ]; then return 0; fi
   curl -sS --fail-with-body --max-time 60 -X POST "${CTENI_RELAY%/}/oznam" -H "Authorization: Bearer $CTENI_OZNAM" \
-    -H "Content-Type: application/json" --data @"$TMP/oznam.json" || echo "prostředník oznámení nepřijal"
+    -H "Content-Type: application/json" --data @"$1" || echo "prostředník oznámení nepřijal"
   echo
 }
 

@@ -2,7 +2,7 @@
 //   node tools/cteni_relay/zkouska.js
 import { generateKeyPairSync, createVerify } from "node:crypto";
 import { readFileSync } from "node:fs";
-import worker, { funkcniOdkaz, jmeno, pkcs8, overPrepis, overZapis, portalOk, teloZapisu } from "./worker.js";
+import worker, { funkcniOdkaz, jmeno, klicOpravy, pkcs8, overPrepis, overZapis, portalOk, teloZapisu } from "./worker.js";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
   modulusLength: 2048,
@@ -59,6 +59,12 @@ globalThis.fetch = async (url, volby = {}) => {
   if (mm && metoda === "POST") {
     const i = gh.issues.find(x => x.number === +mm[1]);
     i.labels.push(...JSON.parse(volby.body).labels.map(name => ({ name })));
+    return json(i.labels);
+  }
+  mm = c.match(/^issues\/(\d+)\/labels\/(.+)$/);
+  if (mm && metoda === "DELETE") {
+    const i = gh.issues.find(x => x.number === +mm[1]);
+    i.labels = i.labels.filter(l => l.name !== decodeURIComponent(mm[2]));
     return json(i.labels);
   }
   mm = c.match(/^issues\/(\d+)$/);
@@ -281,6 +287,73 @@ over(r.data.odeslano === 0 && r.data.ponechano === 1, "oznámení pro jinou ruku
 r = await posli("/oznam", { issue: i.number, udalost: "precteno", ruce: ["r4"] }, { hlavicky: { Authorization: "Bearer tajne" } });
 over(r.data.odeslano === 1 && gh.emaily[gh.emaily.length - 1].text.includes("cist.html#vysledek/vca/abc/r4")
   && ![...env.EMAILY.m.keys()].some(x => x.startsWith("ceka:")), "oznámení o přečtené knize: e-mail a adresa smazaná");
+
+// Odpovědi přispěvatelům: žádost o opravu a odmítnutí se správcovým komentářem, přijetí zápisů, oprava dávky z webu.
+const AUTH = { hlavicky: { Authorization: "Bearer tajne" } };
+const cekajici = issue => [...env.EMAILY.m.keys()].filter(x => x.startsWith(`ceka:${issue}:`)).length;
+const posledniEmail = () => gh.emaily[gh.emaily.length - 1];
+env.ZAPISY_ZA_DEN = "20";
+env.EMAILY.m.delete(`zapisy:${dnes}`);
+r = await posli("/zapis", zapisDat([zapisN], { email: "eva@example.org" }));
+over(r.kod === 400, "e-mail u zápisu bez vlastního souhlasu se odmítne");
+r = await posli("/zapis", zapisDat([zapisN], { email: "eva@example.org", souhlasEmail: 2 }));
+const oi = gh.issues[gh.issues.length - 1], klic = r.data.klic;
+over(r.kod === 200 && /^[0-9a-f]{32}$/.test(klic) && klic === await klicOpravy(env, oi.number) && cekajici(oi.number) === 1
+  && !oi.body.includes("eva@"), "zápis s e-mailem: adresa v KV, klíč k opravě v odpovědi");
+r = await posli("/zapis", zapisDat([zapisN], { oprava: oi.number, klic }));
+over(r.kod === 400, "oprava dávky bez štítku „k opravě“ se odmítne");
+let pocet = gh.emaily.length;
+r = await posli("/oznam", { issue: oi.number, udalost: "oprava", text: "U č. 1 je snímek 13, ne 12." }, AUTH);
+over(r.data.odeslano === 1 && gh.emaily.length === pocet + 1 && posledniEmail().to[0] === "eva@example.org"
+  && posledniEmail().text.includes("U č. 1 je snímek 13") && posledniEmail().text.includes(`cist.html#zapis?oprava=${oi.number}&klic=${klic}`)
+  && posledniEmail().text.includes(`github.com/o/r/issues/${oi.number}`) && cekajici(oi.number) === 1,
+  "žádost o opravu zápisů: komentář správce, odkaz na opravu, adresa zůstává");
+oi.labels.push({ name: "k opravě" });
+r = await posli("/zapis", zapisDat([{ ...zapisN, snimek: "13" }], { oprava: oi.number, klic: klic.replace(/.$/, "x") }));
+over(r.kod === 403, "oprava s cizím klíčem se odmítne");
+pred = pocetIssue();
+pocet = gh.komentare.length;
+r = await posli("/zapis", zapisDat([{ ...zapisN, snimek: "13" }], { oprava: oi.number, klic, email: "eva@example.org", souhlasEmail: 2 }));
+over(r.kod === 200 && r.data.issue === oi.number && pocetIssue() === pred && oi.body.includes("\n13\t1790-03-01")
+  && !oi.labels.some(l => l.name === "k opravě") && gh.komentare.length === pocet + 1,
+  "oprava dávky: přepsané tělo téhož issue, štítek pryč, komentář pro správce");
+pocet = gh.emaily.length;
+r = await posli("/oznam", { issue: oi.number, udalost: "prijato" }, AUTH);
+over(r.data.odeslano === 1 && gh.emaily.length === pocet + 1 && posledniEmail().subject === "Vaše zápisy jsou v indexu"
+  && cekajici(oi.number) === 0, "přijaté zápisy: jedna zpráva na adresu a adresa smazaná");
+
+r = await posli("/zapis", zapisDat([zapisN], { email: "eva@example.org", souhlasEmail: 2 }));
+const ni = gh.issues[gh.issues.length - 1];
+env.EMAILY.m.set(`ceka:${ni.number}:prijato:stare`, JSON.stringify({ email: "stary@example.org" }));
+pocet = gh.emaily.length;
+r = await posli("/oznam", { issue: ni.number, udalost: "neprijato", text: "x".repeat(6000) }, AUTH);
+over(r.data.odeslano === 1 && gh.emaily.length === pocet + 1 && posledniEmail().to[0] === "eva@example.org"
+  && posledniEmail().text.includes("x".repeat(5000)) && !posledniEmail().text.includes("x".repeat(5001))
+  && cekajici(ni.number) === 1, "odmítnutí: komentář zkrácený, adresa smazaná; starší souhlas tuto zprávu nedostane");
+
+r = await posli("/prepis", { kniha: "vca/abc", ruka: "r4", issue: i.number, jmeno: "Eva", prepis: tsv, turnstile: "ok",
+  email: "eva@example.org", souhlas: 2 });
+env.EMAILY.m.set(`ceka:${i.number}:pripraveno:cekajici`, JSON.stringify({ email: "cekam@example.org", souhlas: 2 }));
+pocet = gh.emaily.length;
+r = await posli("/oznam", { issue: i.number, udalost: "oprava" }, AUTH);
+over(r.data.odeslano === 1 && gh.emaily.length === pocet + 1 && posledniEmail().text.includes("cist.html#oprava/vca/abc/r4")
+  && !posledniEmail().text.includes("Správce píše"), "žádost o opravu přepisu: jen kdo přepsal; bez komentáře jen odkazy");
+r = await posli("/prosba", prosbaDat({ email: "zadatel@example.org", souhlas: 2 }));
+env.EMAILY.m.delete(`prosby:${dnes}`);
+r = await posli("/prosba", prosbaDat({ email: "zadatel@example.org", souhlas: 2 }));
+const qi = gh.issues[gh.issues.length - 1];
+r = await posli("/oznam", { issue: qi.number, udalost: "oprava", text: "Který snímek?" }, AUTH);
+over(posledniEmail().text.includes("Který snímek?") && posledniEmail().text.includes("komentářem na GitHubu")
+  && !posledniEmail().text.includes("Opravit a znovu odeslat"), "dotaz k prosbě: bez odkazu na formulář opravy");
+
+env.PREPISY_ZA_DEN = "1";
+pocet = gh.komentare.length;
+r = await posli("/prepis", { kniha: "vca/abc", ruka: "r4", issue: i.number, jmeno: "Eva", prepis: tsv, turnstile: "ok" });
+over(r.kod === 429 && gh.komentare.length === pocet, "denní limit přepisů");
+env.ZADOSTI_ZA_DEN = "0";
+r = await posli("/zadost", { kniha: "vca/abc", turnstile: "ok", email: "a@b.cz", souhlas: 2 });
+const bez = await posli("/zadost", { kniha: "vca/abc", turnstile: "ok" });
+over(r.kod === 429 && bez.data.stav === "uz-cte", "e-mail k běžící knize se počítá do denního limitu, žádost bez e-mailu ne");
 
 over(jmeno("<script>alert(1)</script>") === "script alert script", "jméno jen z písmen");
 over(jmeno("1 2 3") === "", "jméno bez písmen je prázdné");

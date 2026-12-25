@@ -119,7 +119,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const num = n => Number(n || 0).toLocaleString("cs-CZ");
 const pct = v => v == null || v === "" ? "–" : `${Number(v).toLocaleString("cs-CZ", { maximumFractionDigits: 1 })} %`;
-let KNIHY = [], RUCE = [], VYSLEDKY = [], CONFIG = {}, ZAPISY_STAV = {};
+let KNIHY = [], RUCE = [], VYSLEDKY = [], CONFIG = {}, ZAPISY_STAV = {}, OPRAVY = [];
+const repo = () => CONFIG.repo || "pe-pan/matriky-index";
+const issueUrl = n => `https://github.com/${repo()}/issues/${n}`;
 const MOJE_ZAPISY = "zapis-moje", DAVKA = "zapis-davka";
 const ulozene = {
   cti(k, z) { try { return JSON.parse(localStorage.getItem(k)) ?? z; } catch { return z; } },
@@ -198,12 +200,16 @@ function mojeKnihy() {
     const k = kniha(z.kniha);
     if (z.typ === "prepis") {
       const v = VYSLEDKY.find(x => x.kniha === z.kniha && x.ruka === z.ruka);
+      const o = OPRAVY.find(x => x.kniha === z.kniha && x.ruka === z.ruka);
+      const issue = (o || v || {}).issue;
       let stav = "přepis odeslaný, čeká na převzetí";
       if (v && v.zverejneno && ["zapsáno", "bez tréninku", "nevede"].includes(v.stav)) stav = `<span class="stitek ok">přečteno!</span>`;
       else if (v && ["zapsáno", "bez tréninku", "nevede"].includes(v.stav)) stav = "přečteno, čeká na kontrolu správce";
       else if (v) stav = "přepis převzatý, čeká na trénink";
+      if (o) stav = `<span class="stitek varovani">správce má dotaz nebo chce opravu</span> · <a href="#oprava/${esc(z.kniha)}/${esc(z.ruka)}">opravit přepis</a>`;
       return `<li>${esc(nazevKnihy(k) || z.kniha)}, písař ${esc(z.ruka)}: ${stav}
-        · <a href="#vysledek/${esc(z.kniha)}/${esc(z.ruka)}">podrobnosti</a></li>`;
+        · <a href="#vysledek/${esc(z.kniha)}/${esc(z.ruka)}">podrobnosti</a>${issue
+          ? ` · <a href="${esc(issueUrl(issue))}" target="_blank" rel="noopener">issue #${esc(issue)} ↗</a>` : ""}</li>`;
     }
     const st = k && k.stav;
     const text = k && k.precteno ? `<span class="stitek ok">přečtená</span>`
@@ -219,19 +225,20 @@ function mojeKnihy() {
 function mojeZapisy() {
   const m = ulozene.cti(MOJE_ZAPISY, []);
   if (!m.length) return "";
-  const repo = CONFIG.repo || "pe-pan/matriky-index";
   const radky = m.map(z => {
     const st = ZAPISY_STAV[z.issue];
     const stav = st === "v-indexu" ? `<span class="stitek ok">v indexu</span>`
       : st === "zavreno" ? `<span class="stitek varovani">nepřijato</span> (důvod je v issue)`
+      : st === "k-oprave" ? `<span class="stitek varovani">správce má dotaz nebo chce opravu</span>${z.klic
+        ? ` · <a href="#zapis?oprava=${esc(z.issue)}&klic=${esc(z.klic)}">opravit</a>` : ""}`
       : "odesláno, čeká na kontrolu správce";
     return `<li>${esc(z.kdy)}: ${num(z.zapisu)} ${z.zapisu === 1 ? "zápis" : z.zapisu < 5 ? "zápisy" : "zápisů"}
-      (${esc(z.knihy.join(", "))}): ${stav} · <a href="https://github.com/${esc(repo)}/issues/${esc(z.issue)}" target="_blank"
+      (${esc(z.knihy.join(", "))}): ${stav} · <a href="${esc(issueUrl(z.issue))}" target="_blank"
       rel="noopener">issue #${esc(z.issue)} ↗</a></li>`;
   }).join("");
   return `<div class="panel"><h2>Moje zápisy</h2><ul>${radky}</ul>
-    <p class="small muted">Seznam si pamatuje jen tento prohlížeč. Stav se obnoví, když se změní index (obvykle po
-      sloučení).</p></div>`;
+    <p class="small muted">Seznam si pamatuje jen tento prohlížeč. Stav se obnoví, až správce zápisy sloučí, nepřijme
+      nebo k nim napíše.</p></div>`;
 }
 
 // --- krok 1: výběr knihy -----------------------------------------------------------------------------------------------
@@ -351,8 +358,8 @@ async function zadost(id, misto, tlacitko) {
     <label>Vaše jméno (nepovinné)<input type="text" class="jmeno" autocomplete="name"></label>
     <label style="display:block;margin-top:8px">E-mail, chcete-li zprávu, až bude kniha připravená (nepovinné)
       <input type="email" class="email" autocomplete="email"></label>
-    <label class="zaskrt small"><input type="checkbox" class="souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
-      na tento e-mail; adresa se pak smaže.</label>
+    <label class="zaskrt small"><input type="checkbox" class="souhlas"> Souhlasím, aby mi Index matrik psal na tento e-mail
+      k této žádosti (kniha je připravená, nebo ji správce nepřipraví). Potom se adresa smaže, nejpozději po půl roce.</label>
     <div class="ts" style="margin:10px 0"></div>
     <button class="poslat">Odeslat žádost</button> <button class="ghost zrusit">Zpět</button>
     <div class="vysledek" aria-live="polite"></div></div>`;
@@ -376,7 +383,7 @@ async function zadost(id, misto, tlacitko) {
     v.innerHTML = "Odesílám…";
     try {
       const d = await odeslat("/zadost", { kniha: id, jmeno: misto.querySelector(".jmeno").value, email,
-        souhlas: misto.querySelector(".souhlas").checked, turnstile: ts.token });
+        souhlas: misto.querySelector(".souhlas").checked ? 2 : false, turnstile: ts.token });
       pridejMoje({ typ: "zadost", kniha: id });
       const text = d.stav === "uz-cte" ? "Tuto knihu už někdo čte nebo se připravuje. Podívejte se do kroku 2, jestli je v ní pro vás písař."
         : d.stav === "ceka-na-spravce" ? "Žádost je přijatá; knihu připraví správce. Uvidíte ji v kroku 2."
@@ -414,8 +421,9 @@ const VZOR_CIL = "Trzebomyslyczkeho, a Dorothy Mž. geho. Kmotrowe";
 const pismena = s => s.toLowerCase().replace(/[^\p{L}]/gu, "");
 const cisty = s => String(s ?? "").replace(/[\t\r\n]+/g, " ").trim();
 
-async function prepis(id, ruka) {
-  const r = RUCE.find(x => x.kniha === id && x.ruka === ruka);
+// `oprava`: už odeslaný přepis, ke kterému má správce dotaz nebo chce opravu (data/cteni-opravy.json).
+async function prepis(id, ruka, oprava = false) {
+  const r = (oprava ? OPRAVY : RUCE).find(x => x.kniha === id && x.ruka === ruka);
   const k = kniha(id);
   app.innerHTML = `<div class="panel">Načítám řádky…</div>`;
   let F;
@@ -423,7 +431,9 @@ async function prepis(id, ruka) {
     if (!r) throw new Error("ruka nečeká na čtenáře");
     F = await fetch(r.formular).then(x => { if (!x.ok) throw new Error(x.status); return x.json(); });
   } catch {
-    app.innerHTML = `<div class="panel">Tohoto písaře teď přepsat nejde: už ho někdo přepsal, nebo ještě není připravený.
+    app.innerHTML = oprava ? `<div class="panel">Tento přepis teď opravit nejde. Po žádosti správce se stránka několik minut
+      obnovuje; zkuste ji za chvíli obnovit. Jinak už je oprava odeslaná nebo vyřízená. <a href="#">Úvodní stránka</a></div>`
+      : `<div class="panel">Tohoto písaře teď přepsat nejde: už ho někdo přepsal, nebo ještě není připravený.
       <a href="#cist">Zpět na připravené knihy</a></div>`;
     return;
   }
@@ -455,6 +465,9 @@ async function prepis(id, ruka) {
   }).join("");
   app.innerHTML = `
     <div class="panel"><h2>${esc(nazevKnihy(k) || id)}, písař ${esc(ruka)}</h2>
+      ${oprava ? `<div class="zprava">Správce má k tomuto přepisu dotaz nebo chce opravu:
+        <a href="${esc(issueUrl(r.issue))}" target="_blank" rel="noopener">přečtěte si, co píše ↗</a>. Upravte řádky
+        a přepis odešlete znovu celý.</div>` : ""}
       <p class="small muted">${esc(k ? k.nazev : "")}${k && k.url ? ` · <a href="${esc(k.url)}" target="_blank" rel="noopener">celá kniha v archivu ↗</a>` : ""}</p>
       <details open><summary><b>Jak přepisovat</b></summary><ul>
         <li>Přepište každý řádek <b>doslova, jak je napsán</b>: stará ortografie (w, g za j, y, ss, cz, rz, au), velká a malá
@@ -484,10 +497,11 @@ async function prepis(id, ruka) {
       <p>Až budete hotovi, napište své jméno, jak chcete být uvedeni v indexu, a přepis odešlete. Přepis se zveřejní pod
         licencí CC BY 4.0 se jménem, které napíšete.</p>
       <label>Jméno pro index (povinné)<input type="text" id="jmeno" autocomplete="name" value="${esc(ulozene.cti("cteni-jmeno", ""))}"></label>
-      <label style="display:block;margin-top:8px">E-mail, chcete-li zprávu, až bude kniha přečtená (nepovinné)
-        <input type="email" id="email" autocomplete="email"></label>
-      <label class="zaskrt small"><input type="checkbox" id="souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
-        na tento e-mail; adresa se pak smaže.</label>
+      <label style="display:block;margin-top:8px">E-mail pro odpověď (nepovinný): dotaz nebo žádost o opravu, a zpráva,
+        až bude kniha přečtená <input type="email" id="email" autocomplete="email"></label>
+      <label class="zaskrt small"><input type="checkbox" id="souhlas"> Souhlasím, aby mi Index matrik psal na tento e-mail
+        k tomuto přepisu (dotazy a žádosti o opravu, nepřijetí, výsledek). Po vyřízení se adresa smaže, nejpozději
+        po roce.</label>
       <div id="ts" style="margin:10px 0"></div>
       <button id="poslat">Odeslat přepis</button>
       <button class="ghost" id="soubor">Uložit přepis do souboru</button>
@@ -577,12 +591,9 @@ async function prepis(id, ruka) {
     return out;
   };
   const vysl = document.getElementById("vysledek");
-  // prepis.tsv uložený dřív, nebo přepis Clauda (skill pomoc-indexu) k projití a odeslání; řádky se párují podle id
-  document.getElementById("nacist").onclick = () => document.getElementById("nacistSoubor").click();
-  document.getElementById("nacistSoubor").onchange = async e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    const [hlava, ...zbytek] = (await f.text()).replace(/\r/g, "").split("\n").filter(Boolean).map(r => r.split("\t"));
+  // prepis.tsv: vyplní řádky podle id a vrátí, kolik jich má text
+  const vloz = obsah => {
+    const [hlava, ...zbytek] = obsah.replace(/\r/g, "").split("\n").filter(Boolean).map(r => r.split("\t"));
     const sl = n => hlava.indexOf(n);
     const podleId = new Map(zbytek.map(r => [r[sl("radek")], r]));
     let n = 0;
@@ -597,8 +608,25 @@ async function prepis(id, ruka) {
       if (el.querySelector(".k")) el.querySelector(".k").checked = !navrh;
       if (cisty(r[sl("text")])) n++;
     }
-    e.target.value = "";
     uloz();
+    return n;
+  };
+  // v jiném prohlížeči, než kde přepis vznikl, se opravuje to, co bylo odesláno: blok ```tsv v komentáři bota v issue
+  if (oprava && !Object.keys(ulozeno).length) {
+    fetch(`https://api.github.com/repos/${repo()}/issues/${r.issue}/comments?per_page=100`, NOVE).then(x => x.json()).then(k => {
+      const posledni = k.filter(c => c.user.type === "Bot" && c.body.includes("<!-- cteni-prepis-web -->")
+        && c.body.includes(`**${ruka}**`)).pop();
+      const blok = posledni && posledni.body.replace(/\r/g, "").match(/^```tsv\n([\s\S]*?)\n```$/m);
+      if (blok) vloz(blok[1]);
+    }).catch(() => {});
+  }
+  // prepis.tsv uložený dřív, nebo přepis Clauda (skill pomoc-indexu) k projití a odeslání
+  document.getElementById("nacist").onclick = () => document.getElementById("nacistSoubor").click();
+  document.getElementById("nacistSoubor").onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const n = vloz(await f.text());
+    e.target.value = "";
     vysl.innerHTML = n ? `<div class="zprava">Načteno ${n} přepsaných řádků ze souboru. Projděte je prosím s obrázky a pak přepis odešlete.</div>`
       : `<div class="zprava chyba">V souboru není žádný přepsaný řádek tohoto písaře (sloupce radek a text, id jako 0018L_01).</div>`;
   };
@@ -629,8 +657,8 @@ async function prepis(id, ruka) {
     e.target.disabled = true;
     vysl.innerHTML = "Odesílám…";
     try {
-      await odeslat("/prepis", { kniha: id, ruka, issue: r.issue, jmeno: jm, email, souhlas: document.getElementById("souhlas").checked,
-        prepis: tsv(), turnstile: ts.token });
+      await odeslat("/prepis", { kniha: id, ruka, issue: r.issue, jmeno: jm, email,
+        souhlas: document.getElementById("souhlas").checked ? 2 : false, prepis: tsv(), turnstile: ts.token });
       ulozene.pis("cteni-jmeno", jm);
       pridejMoje({ typ: "prepis", kniha: id, ruka });
       vysl.innerHTML = `<div class="zprava ok">Děkujeme! Přepis je odeslaný. Do pár minut ho převezme index; počítač se z něj pak
@@ -677,7 +705,10 @@ async function vysledek(id, ruka) {
     jiný model (u německého kurentu TrOCR, zatím se skripty).</p>`;
   else text = `<p>Děkujeme! Z vašeho přepisu se počítač naučil číst tohoto písaře a přečetl jeho úseky
     knihy.${v.zverejneno ? "" : " Výsledek teď kontroluje správce indexu; na webu bude, až ho schválí."}</p>`;
-  app.innerHTML = `<div class="panel">${titul}${text}
+  const o = OPRAVY.find(x => x.kniha === id && x.ruka === ruka);
+  app.innerHTML = `<div class="panel">${titul}${o ? `<div class="zprava">Správce má k přepisu dotaz nebo chce opravu.
+    <a href="#oprava/${esc(id)}/${esc(ruka)}">Opravit přepis</a></div>` : ""}${text}
+    <p class="small"><a href="${esc(issueUrl(v.issue))}" target="_blank" rel="noopener">Komentáře správce v issue #${esc(v.issue)} ↗</a></p>
     ${hotovo && v.stav !== "bez tréninku" ? `<div class="cisla">
       <div><b>${pct(p.model)}</b>znaků přečte správně počítač naučený na vašem přepisu</div>
       <div><b>${pct(p.start)}</b>znaků přečetl předtím, bez vašeho přepisu</div>
@@ -760,12 +791,57 @@ function chybaZapisu(z) {
   return "";
 }
 
+// Odeslaná dávka z textu issue, který skládá teloZapisu v tools/cteni_relay/worker.js.
+function rozeberDavku(telo) {
+  const oddily = `\n${telo.replace(/\r/g, "")}`.split("\n### ");
+  const oddil = nazev => (oddily.find(o => o.startsWith(`${nazev}\n`)) || "").slice(nazev.length).trim();
+  let k = null;
+  const zapisy = [];
+  for (const radek of oddil("Knihy a zápisy").replace(/^```\n|\n```$/g, "").split("\n")) {
+    if (!radek.includes("\t")) {
+      const [prvni, ...zbytek] = radek.split(" ");
+      k = /^https?:/.test(prvni) ? { kniha: "", url: prvni, nazev: zbytek.join(" ") }
+        : { kniha: prvni, url: "", nazev: VSECHNY.find(x => x.id === prvni)?.nazev || prvni };
+      continue;
+    }
+    if (!k) continue;
+    const [snimek, datum, typ, obec, osoby, ostatni, jistota, text = ""] = radek.split("\t");
+    zapisy.push({ ...k, snimek, datum, typ, obec, osoby, ostatni, jistota, text });
+  }
+  const cetl = oddil("Kdo a čím četl").match(/^(.*?)(?: \+ (.+?))? \d{4}-\d{2}-\d{2}$/);
+  return { zapisy, prosba: oddil("Prosba"), jmeno: cetl ? cetl[1] : "", model: cetl?.[2] || "" };
+}
+async function davkaZIssue(cislo) {
+  const r = await fetch(`https://api.github.com/repos/${repo()}/issues/${cislo}`, NOVE);
+  if (!r.ok) throw new Error(`nepodařilo se ji načíst z GitHubu (${r.status}), zkuste to prosím za chvíli`);
+  const i = await r.json();
+  if (i.state !== "open" || !i.labels.some(l => l.name === "k opravě")) {
+    throw new Error("na opravu nečeká; buď už je oprava odeslaná, nebo je vyřízená");
+  }
+  return rozeberDavku(i.body || "");
+}
+
 async function formularZapisu(param) {
   app.innerHTML = `<div class="panel">Načítám knihy…</div>`;
   if (!(await nactiVsechny())) return;
-  const prosba = /^\d+$/.test(param.prosba || "") ? param.prosba : "";
+  // oprava odeslané dávky: upravuje se zvlášť, rozpracovaná nová dávka zůstane, jak je
+  const oprava = /^\d+$/.test(param.oprava || "") && /^[0-9a-f]{32}$/.test(param.klic || "") ? param.oprava : "";
+  const KLIC = oprava ? `zapis-oprava-${oprava}` : DAVKA;
+  let puvodni = null;
+  if (oprava) {
+    try { puvodni = await davkaZIssue(oprava); }
+    catch (e) {
+      app.innerHTML = `<div class="panel">Dávku teď opravit nejde: ${esc(e.message)}. <a href="#">Úvodní stránka</a></div>`;
+      return;
+    }
+    if (!ulozene.cti(KLIC, null)) ulozene.pis(KLIC, puvodni.zapisy);
+  }
+  const prosba = oprava ? puvodni.prosba : /^\d+$/.test(param.prosba || "") ? param.prosba : "";
   app.innerHTML = `
-    <div class="panel"><h2>Poslat přečtené zápisy</h2>
+    <div class="panel"><h2>${oprava ? "Opravit odeslané zápisy" : "Poslat přečtené zápisy"}</h2>
+      ${oprava ? `<div class="zprava">Správce má k dávce dotaz nebo chce opravu:
+        <a href="${esc(issueUrl(oprava))}" target="_blank" rel="noopener">přečtěte si, co píše (issue #${esc(oprava)}) ↗</a>.
+        Upravte zápisy v dávce dole a odešlete ji znovu celou.</div>` : ""}
       <p>Přečetli jste zápis v matrice nebo jiné knize se jmény? Zapište ho sem a pošlete do indexu: uloží se s odkazem na
         snímek v archivu, aby si ho kdokoli mohl ověřit, a nikdo ho už nemusí číst znovu. Hodí se i zápisy, které se vaší
         rodiny netýkají.</p>
@@ -810,31 +886,45 @@ async function formularZapisu(param) {
     document.getElementById("z-role").innerHTML = ROLE[document.getElementById("z-typ").value].map(r =>
       `<label>${esc(r)}<input type="text" data-role="${esc(r)}"></label>`).join("");
   };
-  const davka = () => ulozene.cti(DAVKA, []);
+  const davka = () => ulozene.cti(KLIC, []);
+  let upravovany = -1;  // pořadí zápisu v dávce, který je ve formuláři k úpravě
+  // údaje k odeslání, aby překreslení dávky nesmazalo, co už je vyplněné
+  const vyplneno = { email: "", souhlas: false, souhlasEmail: false };
   const kresliDavku = () => {
     const d = davka(), el = document.getElementById("davka");
+    for (const [id, klic] of [["z-email", "email"], ["z-souhlas", "souhlas"], ["z-souhlas-email", "souhlasEmail"]]) {
+      const pole = document.getElementById(id);
+      if (pole) vyplneno[klic] = pole.type === "checkbox" ? pole.checked : pole.value;
+    }
     if (!d.length) { el.innerHTML = `<p class="muted">Dávka je zatím prázdná. Zápisy, které přidáte, si pamatuje tento prohlížeč.</p>`; return; }
     el.innerHTML = `<h3 style="margin-top:0">Dávka k odeslání (${d.length})</h3><div style="overflow-x:auto"><table class="davka">
       <tr><th>kniha</th><th>snímek</th><th>datum</th><th>typ</th><th>obec</th><th>osoby</th><th></th></tr>
       ${d.map((z, i) => `<tr><td>${esc(z.kniha || z.nazev)}</td><td>${esc(z.snimek)}</td><td>${esc(z.datum)}</td><td>${esc(z.typ)}</td>
-        <td>${esc(z.obec)}</td><td>${esc(z.osoby)}</td><td><button class="ghost" data-smaz="${i}">Odebrat</button></td></tr>`).join("")}</table></div>
+        <td>${esc(z.obec)}</td><td>${esc(z.osoby)}</td><td><button class="ghost" data-uprav="${i}">Upravit</button>
+        <button class="ghost" data-smaz="${i}">Odebrat</button></td></tr>`).join("")}</table></div>
       <h3>Odeslat</h3>
       <div class="pole">
-        <label>Jméno pro index (povinné)<input type="text" id="z-jmeno" autocomplete="name" value="${esc(ulozene.cti("cteni-jmeno", ""))}"></label>
-        <label>Četli jste<select id="z-jak"><option value="">sami</option><option value="model" ${ulozene.cti("zapis-model", "") ? "selected" : ""}>s jazykovým modelem</option></select></label>
-        <label id="z-model-pole">Model a effort<input type="text" id="z-model" placeholder="claude-opus-5-5/xhigh" value="${esc(ulozene.cti("zapis-model", ""))}">
+        <label>Jméno pro index (povinné)<input type="text" id="z-jmeno" autocomplete="name" value="${esc(puvodni?.jmeno || ulozene.cti("cteni-jmeno", ""))}"></label>
+        <label>Četli jste<select id="z-jak"><option value="">sami</option><option value="model" ${(puvodni ? puvodni.model : ulozene.cti("zapis-model", "")) ? "selected" : ""}>s jazykovým modelem</option></select></label>
+        <label id="z-model-pole">Model a effort<input type="text" id="z-model" placeholder="claude-opus-5-5/xhigh" value="${esc(puvodni ? puvodni.model : ulozene.cti("zapis-model", ""))}">
           <span class="napoveda-pole">id modelu, jak ho píše API, a effort; v aplikaci bez nastavení „neuvedeno“</span></label>
       </div>
-      <label class="zaskrt small"><input type="checkbox" id="z-souhlas"> Souhlasím se zveřejněním pod CC BY 4.0 a zápisy
+      <label class="zaskrt small"><input type="checkbox" id="z-souhlas" ${vyplneno.souhlas ? "checked" : ""}> Souhlasím se zveřejněním pod CC BY 4.0 a zápisy
         nejsou mladší než 100 let (narození) / 75 let (sňatky, úmrtí).</label>
+      <label style="display:block;margin-top:8px">E-mail pro odpověď (nepovinný): dotaz nebo žádost o opravu, a zpráva
+        o přijetí <input type="email" id="z-email" autocomplete="email" value="${esc(vyplneno.email)}"></label>
+      <label class="zaskrt small"><input type="checkbox" id="z-souhlas-email" ${vyplneno.souhlasEmail ? "checked" : ""}> Souhlasím,
+        aby mi Index matrik psal na tento e-mail k těmto zápisům (dotazy a žádosti o opravu, nepřijetí, přijetí). Po
+        vyřízení se adresa smaže, nejpozději po roce.</label>
       <div id="z-ts" style="margin:10px 0"></div>
-      <button id="z-odeslat">Odeslat ${d.length} ${d.length === 1 ? "zápis" : d.length < 5 ? "zápisy" : "zápisů"}</button>
+      <button id="z-odeslat">${oprava ? "Odeslat opravenou dávku:" : "Odeslat"} ${d.length} ${d.length === 1 ? "zápis" : d.length < 5 ? "zápisy" : "zápisů"}</button>
       <div id="z-vysledek" aria-live="polite"></div>`;
     const jak = document.getElementById("z-jak"), pole = document.getElementById("z-model-pole");
     const ukaz = () => { pole.hidden = jak.value !== "model"; };
     jak.onchange = ukaz; ukaz();
     el.querySelectorAll("button[data-smaz]").forEach(b => b.onclick = () => {
-      const x = davka(); x.splice(+b.dataset.smaz, 1); ulozene.pis(DAVKA, x); kresliDavku(); });
+      const x = davka(); x.splice(+b.dataset.smaz, 1); ulozene.pis(KLIC, x); konecUpravy(); kresliDavku(); });
+    el.querySelectorAll("button[data-uprav]").forEach(b => b.onclick = () => uprav(+b.dataset.uprav));
     pripravOdeslani();
   };
   let ts = { token: "" };
@@ -853,27 +943,66 @@ async function formularZapisu(param) {
       if (!jm) ch.push("napište prosím své jméno, jak chcete být uvedeni v indexu");
       if (document.getElementById("z-jak").value === "model" && !MODEL_ZAPISU.test(model)) ch.push("model napište jako id/effort, např. claude-opus-5-5/xhigh");
       if (!document.getElementById("z-souhlas").checked) ch.push("zaškrtněte souhlas se zveřejněním");
+      const email = document.getElementById("z-email").value.trim();
+      const souhlasEmail = document.getElementById("z-souhlas-email").checked;
+      if (email && !souhlasEmail) ch.push("zaškrtněte souhlas se zprávami na e-mail, nebo e-mail smažte");
       if (!ts.token) ch.push("počkejte prosím, až se dokončí ověření nad tlačítkem");
       if (ch.length) { v.innerHTML = `<div class="zprava chyba"><ul>${ch.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`; return; }
       e.target.disabled = true;
       v.innerHTML = "Odesílám…";
       const d = davka();
       try {
-        const odp = await odeslat("/zapis", { zapisy: d, jmeno: jm, model, souhlas: true, prosba: prosba || undefined, turnstile: ts.token });
+        const odp = await odeslat("/zapis", { zapisy: d, jmeno: jm, model, souhlas: true, email,
+          souhlasEmail: souhlasEmail ? 2 : false, prosba: prosba || undefined,
+          ...(oprava ? { oprava: +oprava, klic: param.klic } : {}), turnstile: ts.token });
         ulozene.pis("cteni-jmeno", jm);
         ulozene.pis("zapis-model", model);
-        const m = ulozene.cti(MOJE_ZAPISY, []);
-        m.unshift({ issue: odp.issue, zapisu: d.length, knihy: [...new Set(d.map(z => z.kniha || z.nazev))], kdy: new Date().toISOString().slice(0, 10) });
+        const m = ulozene.cti(MOJE_ZAPISY, []).filter(z => z.issue !== odp.issue);
+        m.unshift({ issue: odp.issue, klic: odp.klic, zapisu: d.length, knihy: [...new Set(d.map(z => z.kniha || z.nazev))],
+          kdy: new Date().toISOString().slice(0, 10) });
         ulozene.pis(MOJE_ZAPISY, m.slice(0, 50));
-        ulozene.pis(DAVKA, []);
-        document.getElementById("davka").innerHTML = `<div class="zprava ok">Děkujeme! Zápisy jsou odeslané (issue #${esc(odp.issue)}).
-          Do pár minut z nich vznikne pull request a kontrola dat; pak je správce projde a sloučí. Stav uvidíte v rámečku
+        if (oprava) localStorage.removeItem(KLIC);
+        else ulozene.pis(KLIC, []);
+        document.getElementById("davka").innerHTML = `<div class="zprava ok">Děkujeme! ${oprava ? "Opravená dávka je odeslaná"
+          : "Zápisy jsou odeslané"} (issue #${esc(odp.issue)}). Do pár minut z nich vznikne pull request a kontrola dat; pak je
+          správce projde a sloučí.${email ? " O přijetí i o případném dotazu vám přijde e-mail." : ""} Stav uvidíte v rámečku
           „Moje zápisy“ na <a href="#">úvodní stránce</a>.</div>`;
       } catch (err) {
         e.target.disabled = false;
         v.innerHTML = `<div class="zprava chyba">Zápisy se nepodařilo odeslat: ${esc(err.message)}. Zůstávají v dávce, zkuste to prosím později.</div>`;
       }
     };
+  };
+  const vycisti = () => {
+    for (const id of ["z-datum", "z-obec", "z-dalsi", "z-ostatni", "z-text"]) document.getElementById(id).value = "";
+    document.querySelectorAll("#z-role input").forEach(i => { i.value = ""; });
+  };
+  const konecUpravy = () => {
+    if (upravovany < 0) return;
+    upravovany = -1;
+    document.getElementById("z-pridat").textContent = "Přidat zápis do dávky";
+    vycisti();
+  };
+  const uprav = i => {
+    const z = davka()[i], nastav = (id, hodnota) => { document.getElementById(id).value = hodnota || ""; };
+    upravovany = i;
+    kniha = vyberKnihy(document.getElementById("kniha"), VSECHNY.find(k => k.id === z.kniha) || null, z);
+    nastav("z-snimek", z.snimek.replace(/[LR]$/, ""));
+    nastav("z-strana", (z.snimek.match(/[LR]$/) || [""])[0]);
+    nastav("z-typ", z.typ);
+    kresliRole();
+    const dalsi = [];
+    for (const cast of (z.osoby || "").split("; ").filter(Boolean)) {
+      const [role, ...hodnota] = cast.split(": ");
+      const pole = [...document.querySelectorAll("#z-role input")].find(x => x.dataset.role === role && !x.value);
+      if (pole && hodnota.length) pole.value = hodnota.join(": "); else dalsi.push(cast);
+    }
+    nastav("z-dalsi", dalsi.join("; "));
+    for (const [id, v] of [["z-datum", z.datum], ["z-obec", z.obec], ["z-ostatni", z.ostatni], ["z-jistota", z.jistota],
+      ["z-text", (z.text || "").split("|").join("\n")]]) nastav(id, v);
+    document.getElementById("z-pridat").textContent = "Uložit upravený zápis";
+    document.getElementById("z-chyba").innerHTML = "";
+    document.getElementById("zapisForm").scrollIntoView();
   };
   document.getElementById("z-typ").onchange = kresliRole;
   document.getElementById("z-pridat").onclick = () => {
@@ -886,16 +1015,15 @@ async function formularZapisu(param) {
       text: document.getElementById("z-text").value.split(/\r?\n/).map(r => r.trim()).filter(Boolean).join("|") };
     const ch = chybaZapisu(z), el = document.getElementById("z-chyba");
     if (ch) { el.innerHTML = `<div class="zprava chyba">${esc(ch)}</div>`; return; }
-    const d = davka();
-    if (d.length >= 50) { el.innerHTML = `<div class="zprava chyba">Dávka má 50 zápisů; odešlete ji prosím a začněte novou.</div>`; return; }
-    d.push(z);
-    ulozene.pis(DAVKA, d);
-    el.innerHTML = `<div class="zprava ok">Zápis je v dávce. Můžete přidat další ze stejné knihy.</div>`;
-    for (const id of ["z-datum", "z-obec", "z-dalsi", "z-ostatni", "z-text"]) document.getElementById(id).value = "";
-    document.querySelectorAll("#z-role input").forEach(i => { i.value = ""; });
+    const d = davka(), uprava = upravovany >= 0;
+    if (!uprava && d.length >= 50) { el.innerHTML = `<div class="zprava chyba">Dávka má 50 zápisů; odešlete ji prosím a začněte novou.</div>`; return; }
+    if (uprava) d[upravovany] = z; else d.push(z);
+    ulozene.pis(KLIC, d);
+    el.innerHTML = `<div class="zprava ok">${uprava ? "Upravený zápis je v dávce." : "Zápis je v dávce. Můžete přidat další ze stejné knihy."}</div>`;
+    if (uprava) konecUpravy(); else vycisti();
     kresliDavku();
   };
-  const kniha = vyberKnihy(document.getElementById("kniha"), VSECHNY.find(k => k.id === param.kniha) || null, param);
+  let kniha = vyberKnihy(document.getElementById("kniha"), VSECHNY.find(k => k.id === param.kniha) || null, param);
   kresliRole();
   kresliDavku();
 }
@@ -915,7 +1043,7 @@ async function formularProsby(param) {
       <p>Našli jste zápis svého předka, ale nepřečtete ho? Popište, kde v knize je, a dobrovolníci, kteří staré písmo
         čtou, vám ho přečtou. Obrázek se neposílá: čtenář si snímek otevře v archivu, proto je důležité přesné místo.</p>
       <p class="small muted">Prosba se zveřejní na GitHubu jako issue, bez vašeho jména. E-mail je nepovinný; zůstane jen
-        u prostředníka a po zprávě o přečtení se smaže.</p></div>
+        u prostředníka a po vyřízení prosby se smaže.</p></div>
     <div class="panel">
       <h3 style="margin-top:0">Kniha</h3><div id="kniha"></div>
       <h3>Kde zápis je</h3>
@@ -936,10 +1064,10 @@ async function formularProsby(param) {
       <label style="display:block;margin-top:8px">Poznámka pro čtenáře (nepovinná, nejvýš 300 znaků)
         <input type="text" id="p-poznamka" maxlength="300" placeholder="např. hledám jméno kmotra"></label>
       <p class="small muted">Do poznámky nepište nic o své rodině ani o žijících lidech: prosba je veřejná.</p>
-      <h3>Zpráva o přečtení</h3>
+      <h3>Zpráva o přečtení a dotazy</h3>
       <label>E-mail (nepovinný)<input type="email" id="p-email" autocomplete="email"></label>
-      <label class="zaskrt small"><input type="checkbox" id="p-souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
-        na tento e-mail; adresa se pak smaže.</label>
+      <label class="zaskrt small"><input type="checkbox" id="p-souhlas"> Souhlasím, aby mi Index matrik psal na tento e-mail
+        k této prosbě (dotazy, nepřijetí, zpráva o přečtení). Po vyřízení se adresa smaže, nejpozději po půl roce.</label>
       <div id="p-ts" style="margin:10px 0"></div>
       <button id="p-poslat">Požádat o přečtení</button>
       <div id="p-vysledek" aria-live="polite"></div></div>`;
@@ -972,7 +1100,8 @@ async function formularProsby(param) {
     e.target.disabled = true;
     v.innerHTML = "Odesílám…";
     try {
-      const odp = await odeslat("/prosba", { ...d, email, souhlas: document.getElementById("p-souhlas").checked, turnstile: ts.token });
+      const odp = await odeslat("/prosba", { ...d, email, souhlas: document.getElementById("p-souhlas").checked ? 2 : false,
+        turnstile: ts.token });
       const m = ulozene.cti(MOJE_PROSBY, []);
       m.unshift({ issue: odp.issue, kniha: d.kniha || d.nazev, snimek: d.snimek, kdy: new Date().toISOString().slice(0, 10) });
       ulozene.pis(MOJE_PROSBY, m.slice(0, 50));
@@ -996,7 +1125,7 @@ async function formularKnihy(param) {
         a dobrovolníci podle nich vybírají, co číst nebo připravit ke strojovému čtení. Slíbit termín nejde; kdo nechá
         e-mail, dostane zprávu, až kniha nové čtení dostane.</p>
       <p class="small muted">Žádost se zveřejní na GitHubu jako issue, bez vašeho jména. E-mail je nepovinný; zůstane jen
-        u prostředníka a po zprávě se smaže.</p></div>
+        u prostředníka a po vyřízení žádosti se smaže.</p></div>
     <div class="panel">
       <h3 style="margin-top:0">Kniha</h3><div id="kniha"></div>
       <h3>Co v ní hledáte (nepovinné)</h3>
@@ -1010,8 +1139,8 @@ async function formularKnihy(param) {
       <p class="small muted">Do poznámky nepište nic o své rodině ani o žijících lidech: žádost je veřejná.</p>
       <h3>Zpráva o novém čtení</h3>
       <label>E-mail (nepovinný)<input type="email" id="k-email" autocomplete="email"></label>
-      <label class="zaskrt small"><input type="checkbox" id="k-souhlas"> Souhlasím, aby mi Index matrik poslal jednu zprávu
-        na tento e-mail; adresa se pak smaže.</label>
+      <label class="zaskrt small"><input type="checkbox" id="k-souhlas"> Souhlasím, aby mi Index matrik psal na tento e-mail
+        k této žádosti (dotazy, nepřijetí, zpráva o novém čtení). Po vyřízení se adresa smaže, nejpozději po půl roce.</label>
       <div id="k-ts" style="margin:10px 0"></div>
       <button id="k-poslat">Požádat o přečtení knihy</button>
       <div id="k-vysledek" aria-live="polite"></div></div>`;
@@ -1039,7 +1168,8 @@ async function formularKnihy(param) {
     e.target.disabled = true;
     v.innerHTML = "Odesílám…";
     try {
-      const odp = await odeslat("/zadost-knihy", { ...d, email, souhlas: document.getElementById("k-souhlas").checked, turnstile: ts.token });
+      const odp = await odeslat("/zadost-knihy", { ...d, email, souhlas: document.getElementById("k-souhlas").checked ? 2 : false,
+        turnstile: ts.token });
       v.innerHTML = `<div class="zprava ok">Děkujeme! Žádost je zapsaná (issue #${esc(odp.issue)}${odp.pocet > 1 ? `, o knihu žádá už ${num(odp.pocet)} lidí` : ""}).
         Do <a href="#knihy-zadosti">seznamu knih, o které se žádá</a>, se dostane při nejbližší aktualizaci webu${email ? "; až kniha dostane nové čtení, přijde vám e-mail" : ""}.</div>`;
     } catch (err) {
@@ -1096,7 +1226,8 @@ function mojeProsby() {
   const radky = m.map(z => {
     const p = PROSBY.find(x => x.issue === z.issue);
     const stav = !p ? "odesláno, čeká na čtenáře" : p.stav === "precteno" ? `<span class="stitek ok">přečteno</span>`
-      : p.stav === "uzavreno" ? "uzavřeno (podrobnosti v issue)" : "čeká na čtenáře";
+      : p.stav === "uzavreno" ? "uzavřeno (podrobnosti v issue)"
+      : p.stav === "k-oprave" ? `<span class="stitek varovani">správce má dotaz</span> (v issue)` : "čeká na čtenáře";
     return `<li>${esc(z.kdy)}: ${esc(z.kniha)}, snímek ${esc(z.snimek)}: ${stav} · <a href="https://github.com/${esc(CONFIG.repo || "pe-pan/matriky-index")}/issues/${esc(z.issue)}"
       target="_blank" rel="noopener">prosba #${esc(z.issue)} ↗</a></li>`;
   }).join("");
@@ -1113,6 +1244,7 @@ function route() {
   if (h === "cist") return cist();
   if (casti[0] === "cist" && casti.length === 3) return cist(casti.slice(1).join("/"));
   if (casti[0] === "prepis" && casti.length === 4) return prepis(casti.slice(1, 3).join("/"), casti[3]);
+  if (casti[0] === "oprava" && casti.length === 4) return prepis(casti.slice(1, 3).join("/"), casti[3], true);
   if (casti[0] === "vysledek" && casti.length === 4) return vysledek(casti.slice(1, 3).join("/"), casti[3]);
   // parametry z nedekódované adresy: hodnota (odkaz na portál) sama může obsahovat ? a &
   const dotaz = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1).split("?").slice(1).join("?")));
@@ -1131,6 +1263,7 @@ const NOVE = { cache: "no-cache" };
     [KNIHY, RUCE, VYSLEDKY, CONFIG] = await Promise.all(["cteni-knihy", "cteni-ruce", "cteni-vysledky", "cteni-config"]
       .map(n => fetch(`data/${n}.json`, NOVE).then(r => r.json())));
     ZAPISY_STAV = await fetch("data/zapisy-web.json", NOVE).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    OPRAVY = await fetch("data/cteni-opravy.json", NOVE).then(r => r.ok ? r.json() : []).catch(() => []);
     PROSBY = await fetch("data/prosby.json", NOVE).then(r => r.ok ? r.json() : []).catch(() => []);
     ZADOSTI_KNIH = await fetch("data/zadosti-knih.json", NOVE).then(r => r.ok ? r.json() : []).catch(() => []);
     window.onhashchange = route;

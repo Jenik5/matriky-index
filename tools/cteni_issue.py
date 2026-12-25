@@ -1106,6 +1106,9 @@ def issues_se_stitkem(repo, token, stitek):
     return out
 
 
+# Štítky správce: dotaz nebo žádost o opravu přispěvateli, a odmítnutí příspěvku (JAK-TO-FUNGUJE.md).
+STITEK_OPRAVY, STITEK_ODMITNUTI = "k opravě", "nepřijato"
+STAV_OPRAVY = "k-oprave"
 ZNACKA_PROSBY = "<!-- prosba-web -->"  # tělo prosby o přečtení z webu (tools/cteni_relay/worker.js)
 DATA_PROSBY = re.compile(r"^<!-- prosba-data: (\{.*\}) -->$", re.M)
 # Pole prosby a jejich tvar; prostředník je už ověřil, tady se ověřují znovu, protože issue jde upravit.
@@ -1160,7 +1163,9 @@ def prosba_z_issue(i, letos=None):
         p["odkaz"] = sablona.replace("{snimek}", re.match(r"\d+", p["snimek"])[0]) if sablona else str(meta.get("url") or "")
     else:
         p["odkaz"] = p["url"]
-    p["stav"] = ("precteno" if "přečteno" in i.get("labels", []) else "ceka") if i.get("state") == "open" else "uzavreno"
+    p["stav"] = ("precteno" if "přečteno" in i.get("labels", []) else
+                 STAV_OPRAVY if STITEK_OPRAVY in i.get("labels", []) else "ceka") \
+        if i.get("state") == "open" else "uzavreno"
     return p
 
 
@@ -1289,8 +1294,51 @@ def cmd_prosba_z_pr(a):
 def stav_zapisu(i):
     """Stav issue se zápisy z webu pro rámeček „Moje zápisy“ na webu."""
     if i.get("state") == "open":
-        return "kontrola"
+        stitky = i.get("labels", [])
+        return "zavreno" if STITEK_ODMITNUTI in stitky else STAV_OPRAVY if STITEK_OPRAVY in stitky else "kontrola"
     return "v-indexu" if i.get("state_reason") in (None, "completed") else "zavreno"
+
+
+# Issues, u kterých si o zprávu na e-mail mohl někdo říct na webu (tools/cteni_relay).
+STITKY_Z_WEBU = {"nové čtení", "čtu", "prosba", "žádost o knihu"}
+MAX_ODPOVEDI = 4000
+STARI_ODPOVEDI = datetime.timedelta(days=3)
+
+
+def udalost_odpovedi(udalost, seznam, ted=None):
+    """Oznámení pro prostředníka (/oznam) z události issues a komentářů issue, nebo None. Se zprávou jde poslední
+    nedávný komentář toho, kdo štítek přidal nebo issue zavřel."""
+    issue = udalost.get("issue") or {}
+    stitky = {x.get("name") for x in issue.get("labels") or []}
+    if not stitky & STITKY_Z_WEBU:
+        return None
+    akce, stitek = udalost.get("action"), (udalost.get("label") or {}).get("name")
+    if akce == "labeled" and stitek == STITEK_OPRAVY and issue.get("state") == "open":
+        druh = "oprava"
+    elif (akce == "labeled" and stitek == STITEK_ODMITNUTI) or (akce == "closed" and issue.get("state_reason") == "not_planned"):
+        druh = "neprijato"
+    else:
+        return None
+    kdo = (udalost.get("sender") or {}).get("login")
+    od = (ted or datetime.datetime.now(datetime.timezone.utc)) - STARI_ODPOVEDI
+    text = ""
+    for k in seznam:
+        if (k.get("user") or {}).get("login") != kdo or (k.get("user") or {}).get("type") == "Bot":
+            continue
+        if datetime.datetime.fromisoformat(str(k.get("created_at", "")).replace("Z", "+00:00")) < od:
+            continue
+        cisty = re.sub(r"<!--.*?-->", "", (k.get("body") or "").replace("\r", ""), flags=re.S).strip()
+        if cisty:
+            text = cisty if len(cisty) <= MAX_ODPOVEDI else cisty[:MAX_ODPOVEDI].rstrip() + " …"
+    return {"issue": int(issue["number"]), "udalost": druh, "text": text}
+
+
+def cmd_odpoved(a):
+    """Pro cteni-odpoved.yml: JSON oznámení na výstup; bez výstupu není co poslat."""
+    d = udalost_odpovedi(cti_json(a.udalost, {}), komentare(a.komentare))
+    if d:
+        print(json.dumps(d))
+    return 0
 
 
 def cmd_web(a):
@@ -1314,7 +1362,7 @@ def cmd_web(a):
     vydani = Path(a.vydani) if a.vydani else None
     knihy = knihy_ke_cteni()
     podle_id = {k["id"]: k for k in knihy}
-    ruce, vysledky = [], []
+    ruce, opravy, vysledky = [], [], []
     for i in issues:
         if "čtu" not in i.get("labels", []):
             continue
@@ -1342,6 +1390,9 @@ def cmd_web(a):
                 ruce.append({"kniha": kniha, "ruka": r, "issue": i["issue"], "radku": info.get("radku", 0),
                              "useky": info.get("useky", ""), "formular": f"prepis/{formular}"})
             v, p = info.get("vysledek") or {}, info.get("prepis") or {}
+            if (i.get("state") == "open" and STITEK_OPRAVY in i.get("labels", []) and p
+                    and (vydani is None or (vydani / formular).exists())):
+                opravy.append({"kniha": kniha, "ruka": r, "issue": i["issue"], "formular": f"prepis/{formular}"})
             if p or v:
                 kontrola = asset(kniha, f"{r}-kontrola.json")
                 vysledky.append({
@@ -1354,6 +1405,7 @@ def cmd_web(a):
     pis(site / "data" / "cteni-knihy.json", json.dumps(knihy, ensure_ascii=False, separators=(",", ":")))
     pis(site / "data" / "cteni-ruce.json", json.dumps(ruce, ensure_ascii=False, separators=(",", ":")))
     pis(site / "data" / "cteni-vysledky.json", json.dumps(vysledky, ensure_ascii=False, separators=(",", ":")))
+    pis(site / "data" / "cteni-opravy.json", json.dumps(opravy, ensure_ascii=False, separators=(",", ":")))
     zapisy = {i["issue"]: stav_zapisu(i) for i in issues
               if "nové čtení" in i.get("labels", []) and str(i.get("body") or "").startswith(ZNACKA_ZAPISU)}
     pis(site / "data" / "zapisy-web.json", json.dumps(zapisy, ensure_ascii=False, separators=(",", ":")))
@@ -1472,6 +1524,7 @@ def main():
     p("pr", cmd_pr, "stav", "vystup", issue={"required": True}, repo={"required": True})
     p("kniha-precteno", cmd_kniha_precteno, "pred", "po", repo={"required": True})
     p("prosba-z-pr", cmd_prosba_z_pr, "udalost")
+    p("odpoved", cmd_odpoved, "udalost", "komentare")
     a = ap.parse_args()
     try:
         sys.exit(a.fn(a))

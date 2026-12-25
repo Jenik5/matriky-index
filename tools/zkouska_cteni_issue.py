@@ -352,6 +352,16 @@ try:
          and (site / "vzor" / "chyba.png").exists()
          and json.loads((site / "data" / "cteni-config.json").read_text(encoding="utf-8"))["relay"] == "",
          "web: stránka, podklady, vzory a prázdná adresa prostředníka")
+    over(json.loads((site / "data" / "cteni-opravy.json").read_text(encoding="utf-8")) == [],
+         "web: bez štítku „k opravě“ není co opravovat")
+    (vyd / "vca-9765b1ce-r3-formular.json").write_text("{}", encoding="utf-8")
+    s_opravou = json.loads((tmp / "issues.json").read_text(encoding="utf-8"))
+    s_opravou[0]["labels"].append("k opravě")
+    (tmp / "issues-oprava.json").write_text(json.dumps(s_opravou), encoding="utf-8")
+    spust("web", tmp / "_site_oprava", "--repo", REPO, "--vydani", vyd, "--issues", tmp / "issues-oprava.json")
+    over(json.loads((tmp / "_site_oprava" / "data" / "cteni-opravy.json").read_text(encoding="utf-8"))
+         == [{"kniha": "vca/9765b1ce", "ruka": "r3", "issue": 12, "formular": "prepis/vca-9765b1ce-r3-formular.json"}],
+         "web: převzatý přepis se štítkem „k opravě“ jde opravit")
 
     # jméno z komentáře
     over(ci.jmeno_z_komentare("Jméno: <b>Eva</b> @admin #3", "x") == "b Eva /b admin 3", "jméno bez značek @, #, <, >")
@@ -637,6 +647,42 @@ over(kontrola.url_zaopava(f"https://digi.archives.cz/da/vysledekDetail/{STARSI.r
      == f"https://digi.archives.cz/da/permalink?xid={STARSI}"
      and kontrola.url_zaopava("https://digi.archives.cz/da/vysledekDetail/") is None,
      "kontrola: starší id ZA Opava má trvalý odkaz jako xid, adresa bez id žádný")
+
+# odpověď správce přispěvateli (cteni-odpoved.yml) a stavy k opravě na webu
+sys.path.insert(0, str(INDEX / "tools"))
+import datetime  # noqa: E402
+
+import cteni_issue as ci  # noqa: E402
+
+TED = datetime.datetime(2026, 12, 20, 12, 0, tzinfo=datetime.timezone.utc)
+
+
+def udalost(akce, stitky, stitek=None, state="open", duvod=None):
+    return {"action": akce, "label": {"name": stitek} if stitek else None, "sender": {"login": "spravce"},
+            "issue": {"number": 9, "state": state, "state_reason": duvod, "labels": [{"name": x} for x in stitky]}}
+
+
+def komentar(login, text, den, typ="User"):
+    return {"user": {"login": login, "type": typ}, "body": text, "created_at": f"2026-12-{den}T10:00:00Z"}
+
+
+kom = [komentar("spravce", "starý", "01"), komentar("spravce", "<!-- x -->\r\nOpravte prosím snímek.\r\n", "20"),
+       komentar("ctenar", "cizí", "20"), komentar("spravce", "<!-- jen značka -->", "20")]
+d = ci.udalost_odpovedi(udalost("labeled", ["nové čtení", "k opravě"], "k opravě"), kom, TED)
+over(d == {"issue": 9, "udalost": "oprava", "text": "Opravte prosím snímek."},
+     "odpověď: štítek „k opravě“ pošle poslední nedávný komentář správce bez skrytých značek")
+d = ci.udalost_odpovedi(udalost("labeled", ["čtu", "nepřijato"], "nepřijato"), kom[:1], TED)
+over(d == {"issue": 9, "udalost": "neprijato", "text": ""}, "odpověď: odmítnutí bez nedávného komentáře jde bez textu")
+over(ci.udalost_odpovedi(udalost("closed", ["prosba"], state="closed", duvod="not_planned"), [], TED)["udalost"]
+     == "neprijato", "odpověď: zavření jako „not planned“ je odmítnutí")
+over([ci.udalost_odpovedi(u, kom, TED) for u in (
+    udalost("closed", ["prosba"], state="closed", duvod="completed"), udalost("labeled", ["chyba"], "k opravě"),
+    udalost("labeled", ["prosba"], "přečteno"), udalost("labeled", ["prosba"], "k opravě", state="closed"))] == [None] * 4,
+     "odpověď: vyřízené, jiné issue, jiný štítek ani zavřené issue nic neposílají")
+dlouhy = ci.udalost_odpovedi(udalost("labeled", ["prosba"], "k opravě"), [komentar("spravce", "a" * 5000, "20")], TED)
+over(len(dlouhy["text"]) == ci.MAX_ODPOVEDI + 2, "odpověď: dlouhý komentář se zkrátí")
+over([ci.stav_zapisu({"state": "open", "labels": x}) for x in ([], ["k opravě"], ["nepřijato"])]
+     == ["kontrola", "k-oprave", "zavreno"], "stav zápisů: k opravě a nepřijaté i u otevřeného issue")
 
 print(f"\n{'všechno prošlo' if not chyby else f'{len(chyby)} chyb'}")
 sys.exit(1 if chyby else 0)
