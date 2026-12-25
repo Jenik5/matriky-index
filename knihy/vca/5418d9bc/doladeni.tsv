@@ -4,3 +4,5 @@ datum	ruka	useky	trenink	kontrola	doladeny	startovni	tuzka	jina_cteni	naskok	vys
 2026-12-23	r3	164R–185R; 204R–331R; 420R–425R	41	19	79.9	65.8	67.6		12.3	zapsáno	ocr-pp6-5418d9bc-r3.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
 2026-12-23	r2	358R–363R; 363R–381R; 381R–403R; 404L–420R	45	18	88.0	66.4	75.6		12.4	zapsáno	ocr-pp6-5418d9bc-r2.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
 2026-12-23	r4	4R–86R; 93R–164L	71	19	77.5	68.2	73.6		3.9	zapsáno	ocr-pp6-5418d9bc-r4.tsv	3108259779f5abfe	chalda + claude-opus-5-6/medium	
+2026-12-25	r2	358R–363R; 363R–381R; 381R–403R; 404L–420R	900	11	96.0	62.3	76.1	pp6-5418d9bc-r2 88.2	7.8	zapsáno	ocr-pp6-5418d9bc-r2-2.tsv	568b2c600996d74e	chalda + claude-opus-5-6/high	řádky vybrané z ověřeného čtení celé knihy; kontrolní řádky, které jsou i v tréninku, se nepočítají
+2026-12-25	r4	4R–86R; 93R–164L	1200	19	87.9	68.2	73.6	pp6-5418d9bc-r4 77.5	10.4	zapsáno	ocr-pp6-5418d9bc-r4-2.tsv	7d81494b029baaad	chalda + claude-opus-5-6/high	řádky vybrané z ověřeného čtení celé knihy; kontrolní řádky, které jsou i v tréninku, se nepočítají
