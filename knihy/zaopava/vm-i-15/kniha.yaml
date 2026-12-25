@@ -11,3 +11,6 @@ precteno_cele:
   - snimky: "24–32, 66, 71–73"
     typ: N
     cetl: "claude-opus-5-6/medium 2026-12-24 (z rodokmenu)"
+  - snimky: "74–80"
+    typ: N
+    cetl: "claude-opus-5-6/medium 2026-12-25 (z rodokmenu)"
