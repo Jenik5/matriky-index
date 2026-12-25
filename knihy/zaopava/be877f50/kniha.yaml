@@ -4,8 +4,8 @@ nazev: "Z Krhová 1800–1896, sign. VM I 46, inv. č. 2209"
 roky: "1800–1896"
 url: "https://digi.archives.cz/da/permalink?xid=be877f50-f13c-102f-8255-0050568c0263"
 obsah: "snímek = číslo snímku na portálu"
-poznamka: "zápisy přečtené při práci na rodokmenu; úplně přečteny snímky 76–77 (5/1869–2/1871), jinak jen vybrané zápisy; L/R = levá/pravá strana"
+poznamka: "zápisy přečtené při práci na rodokmenu; úplně přečteny snímky 76–79 (5/1869–2/1872), jinak jen vybrané zápisy; L/R = levá/pravá strana"
 precteno_cele:
-  - snimky: "76–77"
+  - snimky: "76–79"
     typ: Z
     cetl: "claude-opus-5-6/medium 2026-12-25 (z rodokmenu)"
