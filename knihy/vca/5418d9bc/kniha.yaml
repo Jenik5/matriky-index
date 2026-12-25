@@ -5,7 +5,7 @@ farnost: "Lázně Bohdaneč"
 roky: "1747–1765"
 url: "https://aron.vychodoceskearchivy.cz/apu/5418d9bc-af6b-4cd5-adc4-46d21e586c90"
 obsah: "snímek = číslo snímku na portálu"
-poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+poznamka: "zápisy přečtené celé i s kmotry a svědky na snímcích 4–204 (křty 1/1747–2/1763), 330–353 a 355 (svatby 1761–1765) a 358–425 (úmrtí 1/1747–2/1759); nepřečtené snímky 205–329, 354, 356–357 a 426–470"
 ocr:
 - soubor: "ocr-pp6start-5418d9bc-r6.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
@@ -52,3 +52,21 @@ ocr:
   stranek: 155
   radku: 31738
   poznamka: "jen úseky jedné ruky (4R – 86R; 93R – 164L); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r4.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-5418d9bc-r2-2.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-5418d9bc-r2-2: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 a45ff4714d358696"
+  nastaveni: "doladěno na 900 řádcích (řádky ověřeného čtení knihy z 30 stran; přepis chalda + claude-opus-5-6/high) od modelu sha256 568b2c600996d74e, 8 epoch; na 11 kontrolních řádcích přesnost znaků 96,0 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-25"
+  snimky: "358–420"
+  stranek: 63
+  radku: 8664
+  poznamka: "jen úseky jedné ruky (358R – 363R; 363R – 381R; 381R – 403R; 404L – 420R); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r2-2.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pp6-5418d9bc-r4-2.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
+  model: "pp6-5418d9bc-r4-2: PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na jedné ruce této knihy; soubor modelu sha256 858425790b35026e"
+  nastaveni: "doladěno na 1200 řádcích (řádky ověřeného čtení knihy z 63 stran; přepis chalda + claude-opus-5-6/high) od modelu sha256 7d81494b029baaad, 8 epoch; na 19 kontrolních řádcích přesnost znaků 87,9 %; úsek ruky určený podle stylu písma"
+  datum: "2026-12-25"
+  snimky: "4–86, 93–164"
+  stranek: 155
+  radku: 31805
+  poznamka: "jen úseky jedné ruky (4R – 86R; 93R – 164L); souřadnice v pixelech obrázku (viz stranky-pp6-5418d9bc-r4-2.tsv), rámeček z účaří a výšky řádku; jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
