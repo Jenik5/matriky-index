@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7354"
+nazev: "Křivsoudov 07 – N 1823–1843"
+farnost: "Křivsoudov"
+roky: "1823–1843"
+obsah: "fara Křivsoudov (okr. Benešov); narození po vsích a rejstřík; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7354"
+snimku: 256
+poznamka: "zpracováno 46 z 256 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "14, 50–51, 153–166, 255"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "163–164, 167, 229–254"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

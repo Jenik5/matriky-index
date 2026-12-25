@@ -6,3 +6,7 @@ roky: "1802–1835"
 obsah: "fara Křivsoudov (okr. Benešov), mj. Strojetice; snímek = číslo snímku na portálu"
 url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7353"
 poznamka: "zápisy přečtené očima při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+precteno_cele:
+  - snimky: "103–104, 117–119, 150, 157, 251–260"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

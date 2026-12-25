@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7371"
+nazev: "Křivsoudov 22 – Z 1868–1949"
+farnost: "Křivsoudov"
+roky: "1868–1949"
+obsah: "fara Křivsoudov (okr. Benešov); zemřelí po vsích a rejstřík; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7371"
+snimku: 297
+poznamka: "zpracováno 83 z 297 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "164–176, 228–232"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "233–248, 250–295"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
