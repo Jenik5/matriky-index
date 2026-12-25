@@ -6,7 +6,7 @@ roky: "1681–1716"
 obsah: "fara Čechtice; narození, oddaní, zemřelí; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
 url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4699"
 snimku: 270
-poznamka: "číslo knihy odvozeno z řady (Čechtice 01 = 4698, 03 = 4700); u narozených jen vybrané zápisy; jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků v textu značené nejsou; sloupec osoby je z textu vybraný skriptem, jména zůstávají v pádu, v jakém jsou v zápisu"
+poznamka: "u narozených jen vybrané zápisy; jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků v textu značené nejsou; sloupec osoby je z textu vybraný skriptem, jména zůstávají v pádu, v jakém jsou v zápisu"
 precteno_cele:
   - snimky: "71"
     typ: N
