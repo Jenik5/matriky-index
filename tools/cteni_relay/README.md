@@ -97,7 +97,7 @@ gh label create "trénovat" --repo pe-pan/matriky-index --color 006B75 --descrip
 gh label create "prosba" --repo pe-pan/matriky-index --color FBCA04 --description "Prosba o přečtení zápisu z webu (JAK-TO-FUNGUJE.md)"
 gh label create "přečteno" --repo pe-pan/matriky-index --color 0E8A16 --description "Zápis z prosby je přečtený a v indexu; čeká na druhé čtení nebo uzavření"
 gh label create "žádost o knihu" --repo pe-pan/matriky-index --color C5DEF5 --description "Hledající žádá o přečtení celé knihy nebo úseku; počet žádostí je v těle"
-gh label create "k opravě" --repo pe-pan/matriky-index --color D93F0B --description "Správce: dotaz nebo žádost o opravu; nejdřív komentář, pak štítek, komentář odejde přispěvateli e-mailem"
+gh label create "k opravě" --repo pe-pan/matriky-index --color D93F0B --description "Správce: dotaz nebo žádost o opravu; komentář před štítkem odejde přispěvateli e-mailem"
 gh label create "nepřijato" --repo pe-pan/matriky-index --color B60205 --description "Správce: příspěvek se nepřijímá; poslední komentář odejde přispěvateli e-mailem"
 ```
 
