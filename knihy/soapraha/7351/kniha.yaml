@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7351"
+nazev: "Křivsoudov 04 – N 1778–1784"
+farnost: "Křivsoudov"
+roky: "1778–1784"
+obsah: "fara Křivsoudov (okr. Benešov); narození 1778–1784 a rejstřík k nim; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7351"
+snimku: 56
+poznamka: "zpracováno 43 z 56 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "4–13, 16–22, 27–28, 35–38, 41–49, 55"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "47, 49–54"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

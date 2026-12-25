@@ -7,3 +7,13 @@ obsah: "fara Křivsoudov (okr. Benešov), latinsky; snímek = číslo snímku ve
 url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7350"
 snimku: 520
 poznamka: "souvislé přepisy vybraných stran, ne celá kniha; jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků nejsou zaznamenané, znak ¦ odděluje sloupce tabulky; sloupec osoby vznikl převodem z přepisu (jména v 1. pádě), rozhoduje sloupec text"
+precteno_cele:
+  - snimky: "5–9, 11–17, 19–39, 41–46, 105–114, 116–122, 124–126, 128, 130–133, 135–144, 146–155, 158–168, 170, 172–178, 180–182, 184–188, 190–192, 195–196, 198–199, 202, 270–281"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "284–312, 314–334"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "203–269, 282–283, 285–286, 296, 305–306, 349–360, 362–371, 373–377, 379, 491–516"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
