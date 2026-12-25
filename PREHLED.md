@@ -2,9 +2,9 @@
 
 Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5405 knih** (matrika 5237, sčítání lidu 73, pozemková kniha 44, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5409 knih** (matrika 5239, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 882 stran** převedených strojově (PERO OCR), **6 610 667 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **352 679 zápisů přečtených očima**: narození 138124, sňatky 57762, úmrtí 112717, převody gruntů 1343, soupisy 5889, katastrální mapy 42, jiné 36802
+- **352 698 zápisů přečtených očima**: narození 138127, sňatky 57765, úmrtí 112722, převody gruntů 1351, soupisy 5889, katastrální mapy 42, jiné 36802
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3458,7 +3458,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [DEJ N7 O4 Z3 1800–1840 – fara Dejvice, Lysolaje](https://katalog.ahmp.cz/pragapublica/permalink?xid=FD11D92A50274F529AC18A0202EB7AD4) | matrika | 1800–1840 |  |  | 1 (N 1) |
 | [Praha Holešovice, kostel sv. Antonína, HOL O4, kniha oddaných 1908–1911](https://katalog.ahmp.cz/pragapublica/permalink?xid=FEB65928A8164A179838C257B63211E9) | matrika | 1908–1911 |  |  | 1 (O 1) |
 
-## Moravský zemský archiv – Acta Publica (1048)
+## Moravský zemský archiv – Acta Publica (1049)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4144,6 +4144,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Protivanov 1851–1865, kniha 9647](https://www.mza.cz/actapublica/matrika/detail/6022) | matrika | 1851–1865 |  |  | 1 (N 1) |
 | [N Protivanov 1866–1883, kniha 9648](https://www.mza.cz/actapublica/matrika/detail/6023) | matrika | 1866–1883 |  |  | 2 (N 2) |
 | [O Protivanov 1839–1883, kniha 9657](https://www.mza.cz/actapublica/matrika/detail/6028) | matrika | 1839–1883 |  |  | 2 (O 2) |
+| [Z Protivanov 1802–1843, kniha 9664](https://www.mza.cz/actapublica/matrika/detail/6031) | matrika | 1802–1843 |  |  | 4 (Z 4) |
 | [Z Protivanov 1844–1883, kniha 9665](https://www.mza.cz/actapublica/matrika/detail/6032) | matrika | 1844–1883 |  |  | 1 (Z 1) |
 | [E 67, kniha 9720 (II), oddaní 1816–1842](https://www.mza.cz/actapublica/matrika/detail/6068) | matrika | 1816–1842 |  |  | 1 (O 1) |
 | [E 67, kniha 9728, zemřelí 1804–1830](https://www.mza.cz/actapublica/matrika/detail/6071) | matrika | 1804–1830 |  |  | 2 (Z 2) |
@@ -4762,7 +4763,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Josefský katastr 1787–1789, Babolky (obec Chlum, panství Letovice, Jihlavský kraj) – DGS 105918481, 121 snímků](https://www.familysearch.org/search/film/105918481) | pozemková kniha | 1787–1789 |  |  | 1 (K 1) |
 | [Babolky, stabilní katastr 1826 (D10, B00036) – protokoly parcel, DGS 106430968, 51 snímků](https://www.familysearch.org/search/film/106430968) | pozemková kniha | 1826 |  |  | 1 (K 1) |
 
-## Zemský archiv v Opavě (651)
+## Zemský archiv v Opavě (654)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4794,6 +4795,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Archiv města Klimkovice, kniha listin, inv. č. 18](https://digi.archives.cz/da/permalink/805b08d23567471297324f09af65a4d3) | pozemková kniha |  |  |  | 1 (P 1) |
 | [Velkostatek Klimkovice-Poruba, kniha listin obce Josefovice, inv. č. 85](https://digi.archives.cz/da/permalink/8ed516260f1843f192116d57d055aeba) | pozemková kniha |  |  |  | 1 (P 1) |
 | [Archiv města Klimkovice, hlavní kniha, inv. č. 20](https://digi.archives.cz/da/permalink/8ed6b1dde53f4364ac61fe3559404633) | pozemková kniha |  |  |  | 1 (P 1) |
+| [Velkostatek Klimkovice-Poruba, hlavní kniha obcí Lagnov a Hýlov, inv. č. 91](https://digi.archives.cz/da/permalink/974f48cd943846309472188008ca3340) | pozemková kniha |  |  |  | 3 (P 3) |
+| [Velkostatek Klimkovice-Poruba, kniha listin obce Lagnov, inv. č. 92](https://digi.archives.cz/da/permalink/a8b86f7f3a1e4866a2796af3c257420e) | pozemková kniha |  |  |  | 5 (P 5) |
 | [Kniha svatebních smluv pro panství Vsetín, VI (od 1833, zápisy i 1844)](https://digi.archives.cz/da/permalink/ab88eebe527a4d5d851f38206da5615e) | matrika | 1833–1844 |  |  | 6 (J 6) |
 | [Kniha svatebních smluv pro panství Vsetín, V, 1825–1833, inv. č. 129, sign. 7023](https://digi.archives.cz/da/permalink/b4fa7e77e754450ba456ee4898975f2f) | matrika | 1825–1833 |  |  | 10 (J 10) |
 | [Matrika narozených Klimkovice 1784–1860, inv. č. 281](https://digi.archives.cz/da/permalink?xid=be83ab46-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 34 (N 34) |
@@ -5105,15 +5108,16 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [N Břuchotín, Křelov, Řepčín, Skrbeň 1813–1844, sign. Ch V 6, inv. č. 6364](https://digi.archives.cz/da/permalink?xid=be963a2c-f13c-102f-8255-0050568c0263) | matrika | 1813–1844 |  |  | 1 (N 1) |
 | [O, I-O Horka nad Moravou 1853–1880, sign. Ch III 10, inv. č. 6347](https://digi.archives.cz/da/permalink?xid=be964378-f13c-102f-8255-0050568c0263) | matrika | 1853–1880 |  |  | 1 (O 1) |
 | [N, I-N Horka nad Moravou 1864–1881, sign. Ch III 7, inv. č. 6344](https://digi.archives.cz/da/permalink?xid=be9644f4-f13c-102f-8255-0050568c0263) | matrika | 1864–1881 |  |  | 1 (N 1) |
-| [N, Z, O Topolany 1845–1867, sign. Ch II 11, inv. č. 6335](https://digi.archives.cz/da/permalink?xid=be964936-f13c-102f-8255-0050568c0263) | matrika | 1845–1867 |  |  | 1 (N 1) |
-| [N, Z, O Topolany 1868–1910, sign. Ch II 12, inv. č. 6336](https://digi.archives.cz/da/permalink?xid=be9649ae-f13c-102f-8255-0050568c0263) | matrika | 1868–1910 |  |  | 5 (N 2 O 1 Z 2) |
+| [N, Z, O Topolany 1845–1867, sign. Ch II 11, inv. č. 6335](https://digi.archives.cz/da/permalink?xid=be964936-f13c-102f-8255-0050568c0263) | matrika | 1845–1867 |  |  | 2 (N 2) |
+| [N, Z, O Topolany 1868–1910, sign. Ch II 12, inv. č. 6336](https://digi.archives.cz/da/permalink?xid=be9649ae-f13c-102f-8255-0050568c0263) | matrika | 1868–1910 |  |  | 8 (N 3 O 2 Z 3) |
 | [N, Z, O Topolany 1784–1817, sign. Ch II 9, inv. č. 6333](https://digi.archives.cz/da/permalink?xid=be964a26-f13c-102f-8255-0050568c0263) | matrika | 1784–1817 |  |  | 1 (N 1) |
 | [N, Z, O Hněvotín, Topolany 1754–1781, sign. Ch II 3, inv. č. 6327](https://digi.archives.cz/da/permalink?xid=be964d0a-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 1 (O 1) |
-| [O, I-O Bílsko, Dubčany, Haňovice, Cholina, Kluzov, Loučka, Myslechovice, Odrlice, Rozvadovice 1818–1853, sign. Ch I 21, inv. č. 6317](https://digi.archives.cz/da/permalink?xid=be965246-f13c-102f-8255-0050568c0263) | matrika | 1818–1853 |  |  | 2 (O 2) |
-| [Ch I 18, inv. č. 6314, zemřelí a oddaní 1759–1784](https://digi.archives.cz/da/permalink?xid=be9653ae-f13c-102f-8255-0050568c0263) | matrika | 1759–1784 |  |  | 9 (O 5 Z 4) |
+| [O, I-O Bílsko, Dubčany, Haňovice, Cholina, Kluzov, Loučka, Myslechovice, Odrlice, Rozvadovice 1818–1853, sign. Ch I 21, inv. č. 6317](https://digi.archives.cz/da/permalink?xid=be965246-f13c-102f-8255-0050568c0263) | matrika | 1818–1853 |  |  | 3 (O 3) |
+| [Ch I 18, inv. č. 6314, zemřelí a oddaní 1759–1784](https://digi.archives.cz/da/permalink?xid=be9653ae-f13c-102f-8255-0050568c0263) | matrika | 1759–1784 |  |  | 10 (O 6 Z 4) |
 | [Ch I 17, inv. č. 6313, oddaní 1720–1758](https://digi.archives.cz/da/permalink?xid=be965444-f13c-102f-8255-0050568c0263) | matrika | 1720–1758 |  |  | 6 (O 6) |
 | [Z 1677–1719, O 1641–1645 a 1677–1706 Bílsko, Dubčany, Haňovice, Cholina, Chořelice, Chudobín, Kluzov, Loučka, Myslechovice, Nová Ves, Odrlice, Rozvadovice, Sobáčov, sign. Ch I 16, inv. č. 6312](https://digi.archives.cz/da/permalink?xid=be9654d0-f13c-102f-8255-0050568c0263) | matrika | 1641–1719 |  |  | 6 (O 3 Z 3) |
 | [N, I-N Bílsko, Dubčany, Haňovice, Cholina, Kluzov, Loučka, Myslechovice, Odrlice, Rozvadovice 1818–1846, sign. Ch I 8, inv. č. 6304](https://digi.archives.cz/da/permalink?xid=be9658b8-f13c-102f-8255-0050568c0263) | matrika | 1818–1846 |  |  | 1 (N 1) |
+| [N, I-N Bílsko, Dubčany, Haňovice, Cholina, Kluzov, Loučka, Myslechovice, Odrlice, Rozvadovice 1784–1803, sign. Ch I 6, inv. č. 6302](https://digi.archives.cz/da/permalink/be965a20-f13c-102f-8255-0050568c0263) | matrika | 1784–1803 |  |  | 1 (N 1) |
 | [N Bílsko, Dubčany, Haňovice, Cholina, Chořelice, Chudobín, Kluzov, Loučka, Myslechovice, Nasobůrky, Odrlice, Rozvadovice, Sobáčov, Víska 1759–1784, sign. Ch I 5, inv. č. 6301](https://digi.archives.cz/da/permalink?xid=be965a98-f13c-102f-8255-0050568c0263) | matrika | 1759–1784 |  |  | 6 (N 6) |
 | [N Bílsko, Dubčany, Haňovice, Cholina, Chořelice, Chudobín, Kluzov, Loučka, Myslechovice, Nasobůrky, Odrlice, Rozvadovice, Sobáčov, Víska 1720–1758, sign. Ch I 4, inv. č. 6300](https://digi.archives.cz/da/permalink?xid=be965b24-f13c-102f-8255-0050568c0263) | matrika | 1720–1758 |  |  | 5 (N 5) |
 | [N Bílsko, Dubčany, Haňovice, Cholina, Chořelice, Chudobín, Kluzov, Loučka, Myslechovice, Nasobůrky, Nová Ves, Odrlice, Rozvadovice, Sobáčov, Víska 1666–1707, sign. Ch I 2, inv. č. 6298](https://digi.archives.cz/da/permalink?xid=be965c5a-f13c-102f-8255-0050568c0263) | matrika | 1666–1707 |  |  | 4 (N 4) |
@@ -5467,6 +5471,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (12)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5483,12 +5496,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Držkov, sign. L33/2, N, O 1687–1726](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-788c) | matrika | 1687–1726 |  |  | 6 (N 3 O 3) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
