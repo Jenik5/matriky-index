@@ -2,9 +2,9 @@
 
 Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5446 knih** (matrika 5276, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5448 knih** (matrika 5278, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 634 176 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **353 385 zápisů přečtených očima**: narození 138390, sňatky 58052, úmrtí 112762, převody gruntů 1351, soupisy 5903, katastrální mapy 42, jiné 36885
+- **353 390 zápisů přečtených očima**: narození 138392, sňatky 58052, úmrtí 112764, převody gruntů 1352, soupisy 5903, katastrální mapy 42, jiné 36885
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2801,7 +2801,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žehuň 10 – N 1864–1881](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9864) | matrika | 1864–1881 |  |  | 1 (N 1) |
 | [Kniha aktiv a pasiv (pozemková kniha) vsí Trněný Újezd a Kozolupy, 1789–1879](https://ebadatelna.soapraha.cz/pages/ArchivaliePage/archivalieId/2189) | pozemková kniha | 1789–1879 |  |  | 2 (P 2) |
 
-## SOA Třeboň – DigiArchiv (541)
+## SOA Třeboň – DigiArchiv (543)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2814,7 +2814,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Tábor 40A, O 1928–1938 (děkanství Tábor)](https://digi.ceskearchivy.cz/12008) | matrika |  |  |  | 1 (O 1) |
 | [Tábor 40B, O 1938–1944 (Klokoty)](https://digi.ceskearchivy.cz/12009) | matrika |  |  |  | 1 (O 1) |
 | [Velkostatek Černovice, gruntovní kniha 4](https://digi.ceskearchivy.cz/121621) | pozemková kniha | 1788-1884 |  |  | 4 (P 4) |
-| [Velkostatek Černovice, gruntovní kniha 5](https://digi.ceskearchivy.cz/121622) | pozemková kniha |  |  |  | 1 (P 1) |
+| [Velkostatek Černovice, gruntovní kniha 5](https://digi.ceskearchivy.cz/121622) | pozemková kniha |  |  |  | 2 (P 2) |
 | [Velkostatek Černovice, gruntovní kniha 16](https://digi.ceskearchivy.cz/121638) | pozemková kniha | 1788-1884 |  |  | 5 (P 5) |
 | [Velkostatek Černovice, gruntovní kniha 17](https://digi.ceskearchivy.cz/121639) | pozemková kniha | 1819-1884 |  |  | 5 (P 5) |
 | [České Budějovice, civilní kniha oddaných 4C, 1937–1943](https://digi.ceskearchivy.cz/12212) | matrika | 1937–1943 |  |  | 1 (O 1) |
@@ -3253,6 +3253,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika Tábor 5, N 1777-1792](https://digi.ceskearchivy.cz/7858) | matrika |  |  |  | 3 (N 3) |
 | [Matrika Tábor 26, O 1743-1781](https://digi.ceskearchivy.cz/7879) | matrika |  |  |  | 3 (O 3) |
 | [Matrika Tábor 41, Z 1743-1784](https://digi.ceskearchivy.cz/7894) | matrika |  |  |  | 5 (Z 5) |
+| [Těmice 7, narození 1879–1909](https://digi.ceskearchivy.cz/7925) | matrika |  |  |  | 2 (N 2) |
+| [Těmice 14, zemřelí 1869–1903](https://digi.ceskearchivy.cz/7932) | matrika |  |  |  | 2 (Z 2) |
 | [Třeboň 7 1801-1825](https://digi.ceskearchivy.cz/8021) | matrika |  |  |  | 1 (N 1) |
 | [Třeboň 8 1825-1836](https://digi.ceskearchivy.cz/8022) | matrika |  |  |  | 1 (N 1) |
 | [Třeboň 10 1844-1851](https://digi.ceskearchivy.cz/8024) | matrika |  |  |  | 1 (N 1) |
