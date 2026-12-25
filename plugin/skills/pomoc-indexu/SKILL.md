@@ -73,7 +73,7 @@ souhlasu s odhadem nic nespouštěj.
    `jistota`, `cetl` (`<jméno> + <model>/<effort> <datum>`), prázdný `odkaz` a `text`: celý zápis doslovně, konec
    každého řádku zápisu `|`, nejisté `[?]`, nepřečtené `…`. Ukaž uživateli výřez a své čtení.
 3. Odeslání po souhlasu uživatele:
-   - **s gitem a `gh`**: řádek do `knihy/<archiv>/<kniha>/precteno.tsv` ve forku indexu, `python tools/kontrola.py
+   - **s gitem a `gh`**: řádek do `knihy/<archiv>/<kniha>/precteno.tsv` ve forku indexu, commit, `python tools/kontrola.py
      --zmeny upstream/main` s „chyb: 0“, pull request podle `AGENTS.md` indexu; do popisu samostatný řádek
      `<!-- prosba: <číslo issue prosby> -->`, aby žadatel po sloučení dostal zprávu. Text pull requestu ukaž předem.
    - **bez gitu**: na https://pe-pan.github.io/matriky-index/cist.html#prosby tlačítko „Přečíst“ u prosby; formulář

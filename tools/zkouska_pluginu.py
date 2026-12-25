@@ -236,6 +236,50 @@ if shutil.which("git"):
         over(len(zapisy) == 12 and all(d["kniha"] == "jina-slozka" for d in zapisy),
              "navrh: kniha s xid už v indexu se najde podle url")
 
+# kontrola.py --zmeny upozorní na necommitnuté změny v knihy/, které v porovnání větví nevidí
+with tempfile.TemporaryDirectory() as t:
+    klon = Path(t)
+    (klon / "tools").mkdir()
+    for soubor in (ROOT / "tools").glob("*.py"):
+        shutil.copy(soubor, klon / "tools")
+    shutil.copytree(ROOT / "ciselniky", klon / "ciselniky")
+    (klon / "knihy").mkdir()
+    (klon / "knihy" / "pozn.txt").write_text("a\n", encoding="utf-8")
+
+    def git(*a):
+        subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@example.org", *a], cwd=klon, check=True,
+                       capture_output=True)
+
+    def zmeny():
+        p = subprocess.run([sys.executable, "-I", "tools/kontrola.py", "--zmeny", "zaklad"], cwd=klon,
+                           capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+        return p.returncode, p.stdout + p.stderr
+
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-qm", "zaklad")
+    git("branch", "zaklad")
+    (klon / "mimo.txt").write_text("a\n", encoding="utf-8")
+    kod, text = zmeny()
+    over(kod == 0 and "necommitnuté" not in text, "kontrola --zmeny: soubor mimo knihy/ nevadí")
+    nova = klon / "knihy" / "vca" / "žižkov"
+    nova.mkdir(parents=True)
+    (nova / "x.txt").write_text("a\n", encoding="utf-8")
+    kod, text = zmeny()
+    over(kod == 1 and "necommitnuté" in text and "knihy/vca/žižkov/x.txt" in text,
+         "kontrola --zmeny: nic commitnutého a nová kniha = chyba")
+    git("add", "mimo.txt")
+    git("commit", "-qm", "mimo knihy")
+    kod, text = zmeny()
+    over(kod == 1 and "CHYBA: knihy: necommitnuté" in text,
+         "kontrola --zmeny: commit jen mimo knihy/ a nová kniha = chyba")
+    git("add", "-A")
+    git("commit", "-qm", "kniha")
+    (klon / "knihy" / "pozn.txt").unlink()
+    kod, text = zmeny()
+    over("varování: knihy: necommitnuté" in text and "souborů: 1 (knihy/pozn.txt)" in text
+         and "CHYBA: knihy: necommitnuté" not in text, "kontrola --zmeny: vedle commitnuté knihy jen varování")
+
 # kontrola přepisu ve formular.py
 def prepis(radky):
     out = io.StringIO()
