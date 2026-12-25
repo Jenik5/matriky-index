@@ -8,3 +8,10 @@ url: "https://digi.archives.cz/da/permalink?xid=be87cab4-f13c-102f-8255-0050568c
 mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/za-opava/be87cab4-f13c-102f-8255-0050568c0263.json"
 obsah: "O na snímcích 126–141; úplně přečteny křty na snímcích 15 a 16 (4–12/1790); úplně přečteny sňatky na snímcích 131–140 (2/1792–10/1805)"
 poznamka: "zápisy přečtené při práci na rodokmenu; snímek = pořadí na portálu a strana (L, R)"
+precteno_cele:
+  - snimky: "15–16"
+    typ: N
+    cetl: "claude-opus-5-6/medium 2026-12-24 (z rodokmenu)"
+  - snimky: "131–140"
+    typ: O
+    cetl: "claude-opus-5-6/medium 2026-12-22 (z rodokmenu)"

@@ -22,7 +22,8 @@ knihy/<archiv>/<kniha>/
                   (počet snímků knihy na portálu; kontrola podle něj pozná snímek za koncem knihy), jak se
                   z čísla souboru dostat na snímek, a seznam ocr – u každého strojového čtení soubor, nástroj,
                   dokument, model, nastavení (rozbor rozložení, jazykový model, rozlišení), datum, snímky;
-                  volitelně signatura a indexovano (viz Signatura a indexy jinde) a pismo (viz Písmo)
+                  volitelně signatura a indexovano (viz Signatura a indexy jinde), precteno_cele (viz Celé přečtené
+                  snímky) a pismo (viz Písmo)
   ocr-pero.tsv    strojový text z PERO: snímek, soubor, strana (L/R), řádek, obdélník x/y/šířka/výška v pixelech
                   obrázku, jistota (0–1), text – nekontrolovaný, s chybami
   stranky.tsv     stránky čtení ocr-pero.tsv: snímek, soubor, rozměry nahraného obrázku, počet řádků
@@ -132,6 +133,34 @@ indexovano:
 Web ukazuje indexy jinde u knihy a v nabídce knih ke čtení; knihy indexované jinde řadí nabídka i
 `tools/ocr/kandidati.py` na konec. Index jinde nic nezakazuje: kniha se smí číst dál, doslovný přepis s místem na
 skenu je jiná práce než jmenný rejstřík. `tools/kontrola.py` obě pole ověří.
+
+## Celé přečtené snímky
+
+Volitelné pole `precteno_cele` v `kniha.yaml` říká, ze kterých snímků jsou v `precteno.tsv` všechny zápisy daného typu.
+Bez něj nejde poznat, jestli je ze snímku přečteno všechno, nebo jen jeden zápis:
+
+```yaml
+precteno_cele:
+  - snimky: "24–32, 66R, 71"
+    typ: N
+    cetl: claude-opus-5-5/medium 2026-12-24
+    poznamka: na sn. 71 je spodní okraj pravé strany zakrytý
+```
+
+| pole | obsah |
+|---|---|
+| `snimky` | čísla snímků a rozsahy oddělené čárkou, číslované jako ve sloupci `snimek`. Samotné číslo znamená celý snímek; kde je celá přečtená jen jedna strana, patří za číslo `L` nebo `R` (`66R`). Rozsah je jen z celých snímků |
+| `typ` | jeden typ zápisů jako ve sloupci `typ` (`N`); pro další typ patří další položka |
+| `cetl` | kdo a čím snímky přečetl celé a kdy, stejně jako sloupec `cetl` (viz Kdo četl): čí je to tvrzení o úplnosti |
+| `poznamka` | volitelně, nejvýš 300 znaků |
+
+Celý snímek znamená, že každý zápis toho typu, který na něm je, má řádek v `precteno.tsv`, i když je část čtení
+nejistá (`[?]`). Neznamená to, že je čtení správné: jistotu má každý zápis vlastní. Kdo si úplností není jistý, snímek
+neuvádí. Neuvedený snímek nemusí být neúplný, jen o něm nikdo úplnost netvrdí. Snímky bez zápisů (desky, prázdné listy)
+se neuvádějí.
+
+`tools/kontrola.py` ověří tvar pole a to, že z každého uvedeného snímku (u `L` a `R` z té strany, nebo bez uvedené
+strany) je v `precteno.tsv` aspoň jeden zápis daného typu. Úplnost sama z dat ověřit nejde.
 
 ## Písmo
 
