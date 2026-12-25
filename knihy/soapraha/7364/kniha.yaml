@@ -1,0 +1,13 @@
+archiv: "soapraha"
+kniha: "7364"
+nazev: "Křivsoudov 15 – rejstřík N 1802–1835"
+farnost: "Křivsoudov"
+roky: "1802–1835"
+obsah: "fara Křivsoudov (okr. Benešov); samostatný rejstřík; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7364"
+snimku: 20
+poznamka: "zpracováno 20 z 20 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; znak ¦ v textu odděluje sloupce tabulky; u řádků rejstříku (typ J) jsou opakovací čárky rozepsané hodnotou, kterou zastupují"
+precteno_cele:
+  - snimky: "3–19"
+    typ: J
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
