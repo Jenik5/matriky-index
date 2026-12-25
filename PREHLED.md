@@ -4,7 +4,7 @@ Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5166 knih** (matrika 4998, sčítání lidu 73, pozemková kniha 44, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **32 855 stran** převedených strojově (PERO OCR), **6 607 958 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **309 851 zápisů přečtených očima**: narození 129654, sňatky 57173, úmrtí 111698, převody gruntů 1343, soupisy 5889, katastrální mapy 42, jiné 4052
+- **309 852 zápisů přečtených očima**: narození 129654, sňatky 57174, úmrtí 111698, převody gruntů 1343, soupisy 5889, katastrální mapy 42, jiné 4052
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2400,7 +2400,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Beroun 17 (O 1734–1757)](https://ebadatelna.soapraha.cz/d/3921/) | matrika |  |  |  | 1 (O 1) |
 | [Bohutín 02 – N 1832–1846](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/3992) | matrika | 1832–1846 |  |  | 1 (N 1) |
 | [Bohdaneč 03, N 1807–1832](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4011) | matrika | 1807–1832 |  |  | 11 (N 11) |
-| [Bohdaneč 07, O 1807–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4015) | matrika | 1807–1863 |  |  | 3 (O 3) |
+| [Bohdaneč 07, O 1807–1863](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4015) | matrika | 1807–1863 |  |  | 4 (O 4) |
 | [Bohdaneč 13, Z 1807–1889 (C III)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4021) | matrika | 1807–1889 |  |  | 3 (Z 3) |
 | [Borek 09 (N 1845–1853)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4078) | matrika | 1845–1853 |  |  | 1 (N 1) |
 | [Borek 16 (N 1862–1882)](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4085) | matrika | 1862–1882 |  |  | 1 (N 1) |
