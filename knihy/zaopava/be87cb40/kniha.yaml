@@ -4,3 +4,7 @@ nazev: "N Zubří 1807–1841, sign. VM XIII 2, inv. č. 2357"
 url: "https://digi.archives.cz/da/permalink?xid=be87cb40-f13c-102f-8255-0050568c0263"
 obsah: "snímek = pořadí snímku na portálu; celé snímky 2 (1807), 19 (1811), 31 (1814), 118 (1835) a 121 (1835–1836); ostatní snímky zatím ne"
 poznamka: "zápisy přečtené při práci na rodokmenu; snímky 2, 19, 31, 118 a 121 jsou úplné"
+precteno_cele:
+  - snimky: "2, 19, 31, 118, 121"
+    typ: N
+    cetl: "claude-opus-5-6/medium 2026-12-23 (z rodokmenu)"

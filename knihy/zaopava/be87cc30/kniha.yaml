@@ -8,3 +8,7 @@ url: "https://digi.archives.cz/da/permalink?xid=be87cc30-f13c-102f-8255-0050568c
 mapa: "https://ondrnovy.github.io/mapa-matrik/v1/svazky/za-opava/be87cc30-f13c-102f-8255-0050568c0263.json"
 obsah: "snímek = pořadí snímku na portálu, zápis jde přes celou dvoustranu; celé snímky 28 (1868), 71 (1870), 107 (1872), 127 (1873), 147 (1874) a 222 (1878); ostatní snímky zatím ne"
 poznamka: "zápisy přečtené při práci na rodokmenu; uvedené snímky jsou úplné"
+precteno_cele:
+  - snimky: "28, 71, 107, 127, 147, 222"
+    typ: N
+    cetl: "claude-opus-5-6/medium 2026-12-23 (z rodokmenu)"
