@@ -2,9 +2,9 @@
 
 Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5450 knih** (matrika 5280, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5452 knih** (matrika 5282, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 634 176 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **353 529 zápisů přečtených očima**: narození 138399, sňatky 58054, úmrtí 112894, převody gruntů 1352, soupisy 5903, katastrální mapy 42, jiné 36885
+- **353 535 zápisů přečtených očima**: narození 138403, sňatky 58054, úmrtí 112894, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 36885
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -2801,7 +2801,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Žehuň 10 – N 1864–1881](https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/9864) | matrika | 1864–1881 |  |  | 1 (N 1) |
 | [Kniha aktiv a pasiv (pozemková kniha) vsí Trněný Újezd a Kozolupy, 1789–1879](https://ebadatelna.soapraha.cz/pages/ArchivaliePage/archivalieId/2189) | pozemková kniha | 1789–1879 |  |  | 2 (P 2) |
 
-## SOA Třeboň – DigiArchiv (543)
+## SOA Třeboň – DigiArchiv (545)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -2814,7 +2814,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Tábor 40A, O 1928–1938 (děkanství Tábor)](https://digi.ceskearchivy.cz/12008) | matrika |  |  |  | 1 (O 1) |
 | [Tábor 40B, O 1938–1944 (Klokoty)](https://digi.ceskearchivy.cz/12009) | matrika |  |  |  | 1 (O 1) |
 | [Velkostatek Černovice, gruntovní kniha 4](https://digi.ceskearchivy.cz/121621) | pozemková kniha | 1788-1884 |  |  | 4 (P 4) |
-| [Velkostatek Černovice, gruntovní kniha 5](https://digi.ceskearchivy.cz/121622) | pozemková kniha |  |  |  | 2 (P 2) |
+| [Velkostatek Černovice, gruntovní kniha 5](https://digi.ceskearchivy.cz/121622) | pozemková kniha |  |  |  | 4 (P 4) |
 | [Velkostatek Černovice, gruntovní kniha 16](https://digi.ceskearchivy.cz/121638) | pozemková kniha | 1788-1884 |  |  | 5 (P 5) |
 | [Velkostatek Černovice, gruntovní kniha 17](https://digi.ceskearchivy.cz/121639) | pozemková kniha | 1819-1884 |  |  | 5 (P 5) |
 | [České Budějovice, civilní kniha oddaných 4C, 1937–1943](https://digi.ceskearchivy.cz/12212) | matrika | 1937–1943 |  |  | 1 (O 1) |
@@ -3253,6 +3253,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matrika Tábor 5, N 1777-1792](https://digi.ceskearchivy.cz/7858) | matrika |  |  |  | 3 (N 3) |
 | [Matrika Tábor 26, O 1743-1781](https://digi.ceskearchivy.cz/7879) | matrika |  |  |  | 3 (O 3) |
 | [Matrika Tábor 41, Z 1743-1784](https://digi.ceskearchivy.cz/7894) | matrika |  |  |  | 5 (Z 5) |
+| [Těmice 3, narození 1816–1828](https://digi.ceskearchivy.cz/7921) | matrika |  |  |  | 3 (N 3) |
+| [Těmice 4, narození 1827–1840](https://digi.ceskearchivy.cz/7922) | matrika |  |  |  | 1 (N 1) |
 | [Těmice 7, narození 1879–1909](https://digi.ceskearchivy.cz/7925) | matrika |  |  |  | 2 (N 2) |
 | [Těmice 14, zemřelí 1869–1903](https://digi.ceskearchivy.cz/7932) | matrika |  |  |  | 2 (Z 2) |
 | [Třeboň 7 1801-1825](https://digi.ceskearchivy.cz/8021) | matrika |  |  |  | 1 (N 1) |
@@ -5512,15 +5514,6 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
-
 ## soalitomerice (12)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5537,3 +5530,12 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Držkov, sign. L33/2, N, O 1687–1726](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-788c) | matrika | 1687–1726 |  |  | 6 (N 3 O 3) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
+
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
