@@ -4,7 +4,7 @@ Stav k 25. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5466 knih** (matrika 5296, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **363 712 zápisů přečtených očima**: narození 142322, sňatky 58385, úmrtí 117952, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
+- **363 749 zápisů přečtených očima**: narození 142346, sňatky 58393, úmrtí 117957, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3274,8 +3274,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Třeboň 47 1826-1866](https://digi.ceskearchivy.cz/8061) | matrika |  |  |  | 2 (Z 2) |
 | [Vacov 1 1664-1686](https://digi.ceskearchivy.cz/8137) | matrika | 1664–1686 |  |  | 1 (N 1) |
 | [Vacov 2 1690-1702](https://digi.ceskearchivy.cz/8138) | matrika | 1690–1702 |  |  | 7 (N 5 O 2) |
-| [Vacov 3 – N/O/Z 1702–1726 (fara Vacov se Zdíkovem)](https://digi.ceskearchivy.cz/8139/1) | matrika |  |  |  | 21 (N 9 O 10 Z 2) |
-| [Vacov 4 – N/O/Z 1727–1761 (fara Vacov s filiálkou Zdíkov; obsahuje Hodonín, Branišov, Ľubislav aj.)](https://digi.ceskearchivy.cz/8140/1) | matrika |  |  |  | 14 (N 3 O 6 Z 5) |
+| [Vacov 3 – N/O/Z 1702–1726 (fara Vacov se Zdíkovem)](https://digi.ceskearchivy.cz/8139/1) | matrika |  |  |  | 23 (N 10 O 11 Z 2) |
+| [Vacov 4 – N/O/Z 1727–1761 (fara Vacov s filiálkou Zdíkov; obsahuje Hodonín, Branišov, Ľubislav aj.)](https://digi.ceskearchivy.cz/8140/1) | matrika |  |  |  | 29 (N 13 O 9 Z 7) |
 | [Velešín 2 – narození, oddaní, zemřelí (1. pol. 18. stol.)](https://digi.ceskearchivy.cz/8174) | matrika |  |  |  | 10 (N 8 O 2) |
 | [Velešín – narození 1744–1784](https://digi.ceskearchivy.cz/8175) | matrika | 1744–1784 |  |  | 11 (N 11) |
 | [Velešín 4 1784-1815](https://digi.ceskearchivy.cz/8176) | matrika | 1784–1815 |  |  | 12 (N 8 O 2 Z 2) |
@@ -3316,7 +3316,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Zálší 9 – narození 1787–1799 (Horní Bukovsko a okolní obce farnosti Zálší)](https://digi.ceskearchivy.cz/8730) | matrika | 1787–1799 |  |  | 3 (N 3) |
 | [Zálší – narození a zemřelí 1787–1799 (Mažice)](https://digi.ceskearchivy.cz/8732) | matrika | 1787–1799 |  |  | 1 (Z 1) |
 | [Zálší 12 – narození 1799–1822 (Horní Bukovsko, Mažice …)](https://digi.ceskearchivy.cz/8733) | matrika | 1799–1822 |  |  | 1 (N 1) |
-| [Zdíkovec 1 – N/O/Z 1756–1780 (filiální kostel sv. Petra a Pavla ve Zdíkově, fara Vacov)](https://digi.ceskearchivy.cz/8773/1) | matrika |  |  |  | 3 (N 1 O 1 Z 1) |
+| [Zdíkovec 1 – N/O/Z 1756–1780 (filiální kostel sv. Petra a Pavla ve Zdíkově, fara Vacov)](https://digi.ceskearchivy.cz/8773/1) | matrika |  |  |  | 23 (N 14 O 5 Z 4) |
 | [Zdíkovec 2 1781-1802](https://digi.ceskearchivy.cz/8774) | matrika |  |  |  | 3 (N 3) |
 | [Zdíkovec 3 1803-1867](https://digi.ceskearchivy.cz/8775) | matrika |  |  |  | 2 (N 2) |
 | [Zdíkovec 4, matrika narozených 1823–1829](https://digi.ceskearchivy.cz/8776) | matrika |  |  |  | 1 (N 1) |
@@ -5528,6 +5528,15 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 |---|---|---|--:|--:|---|
 | [Židovský hřbitov Batelov – fotodokumentace náhrobků „Batelov Steinová 2012“ (Židovská obec Brno)](https://cemeteries.zob.cz/batelov) | náhrobky | 1748?–1935 |  |  | 442 (Z 442) |
 
+## matricula (4)
+
+| kniha | druh | roky | OCR stran | OCR řádků | očima |
+|---|---|---|--:|--:|---|
+| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
+| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
+| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
+
 ## soalitomerice (12)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
@@ -5544,12 +5553,3 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Držkov, sign. L33/2, N, O 1687–1726](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-788c) | matrika | 1687–1726 |  |  | 6 (N 3 O 3) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1753–1765, sign. L134/7, inv. č. 6754 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Kleneč, Krabčice, Mnetěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7cdc) | matrika |  |  |  | 5 (N 4 Z 1) |
 | [Římskokatolická fara Roudnice nad Labem, N/O/Z 1739–1753, sign. L134/6 (obce Bezděkov, Dobříň, Hracholusky, Hrobce, Krabčice, Mnětěš, Podlusky, Roudnice, Rovné, Vesce, Židovice)](https://digi.soalitomerice.cz/digitalnibadatelna/permalink/09ddd7cea03b9b8d:4e496e4e:12216bae987:-7ce0) | matrika |  |  |  | 5 (N 5) |
-
-## matricula (4)
-
-| kniha | druh | roky | OCR stran | OCR řádků | očima |
-|---|---|---|--:|--:|---|
-| [Wien 14, Penzing, Taufbuch 01-50 (1911) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-50/) | matrika | 1911 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-52 (1913) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-52/) | matrika | 1913 |  |  | 1 (N 1) |
-| [Wien 14, Penzing, Taufbuch 01-55 (1917) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/14-penzing/01-55/) | matrika | 1917 |  |  | 1 (N 1) |
-| [Wien 5, St. Florian (Matzleinsdorf), Trauungsbuch 02-42 (1909) (Matricula Online)](https://data.matricula-online.eu/de/oesterreich/wien/05-st-florian-matzleinsdorf/02-42/) | matrika | 1909 |  |  | 1 (O 1) |
