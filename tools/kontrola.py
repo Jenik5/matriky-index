@@ -2,7 +2,8 @@
 
     python tools/kontrola.py                 # celý index
     python tools/kontrola.py --zmeny main    # jen knihy změněné proti větvi main, zákaz mazání řádků a přísná
-                                             # pravidla pro přidané řádky precteno.tsv (datum, jistota, sloupce)
+                                             # pravidla pro přidané řádky precteno.tsv (datum, jistota, sloupce);
+                                             # vidí jen commitnuté změny
 
 Chyby (ukončí s kódem 1) zastaví pull request a opravuje je autor. Body k posouzení (jen s --zmeny) nic nezamítají:
 pull request s nimi projde správce, bez nich se u ověřeného přispěvatele sloučí sám. Body pro informaci a varování jen
@@ -719,6 +720,14 @@ def zmeny_souboru(zaklad):
     return [(out[i][0], out[i + 1]) for i in range(0, len(out) - 1, 2)]
 
 
+def necommitnute_zmeny():
+    """Soubory v knihy/ změněné nebo nové proti HEAD; --zmeny porovnává jen commity, takže je nevidí."""
+    out = subprocess.run(["git", "-c", "core.quotepath=false", "status", "--porcelain", "--no-renames",
+                          "--untracked-files=all", "-z", "--", "knihy"], cwd=ROOT, capture_output=True, text=True,
+                         encoding="utf-8", check=True).stdout.split("\0")
+    return [r[3:] for r in out if r]
+
+
 def v_zakladu(zaklad, cesta):
     return subprocess.run(["git", "cat-file", "-e", f"{zaklad}:{cesta}"], cwd=ROOT, capture_output=True).returncode == 0
 
@@ -830,6 +839,11 @@ def main():
     h = Hlaseni()
     if a.zmeny:
         zmeny = zmeny_souboru(a.zmeny)
+        if necommitnute := necommitnute_zmeny():
+            # Bez commitnuté změny v knihy/ by „chyb: 0“ znamenalo, že kontrola neviděla žádná data.
+            (h.varuj if zmenene_knihy(a.zmeny) else h.chyba)(
+                "knihy", f"necommitnuté změny kontrola nevidí, commitněte je a spusťte ji znovu – souborů: "
+                         f"{len(necommitnute)} ({', '.join(necommitnute[:3])}{', …' if len(necommitnute) > 3 else ''})")
         nove = {ROOT / Path(c).parent for s, c in zmeny if s == "A" and c.count("/") == 3 and c.endswith("/kniha.yaml")}
         pridane = projdi_diff(a.zmeny, h)
         for d in sorted(zmenene_knihy(a.zmeny)):

@@ -381,7 +381,7 @@ def cmd_zapis(a):
         knihy.add(f"{d['archiv']}/{d['kniha']}")
     (stav_cesta(a.projekt) / "k_odeslani.json").write_text(json.dumps(pridano, ensure_ascii=False), encoding="utf-8")
     print(f"Do klonu {klon}: {len(pridano) - stejne} nových řádků v {len(knihy)} knihách ({', '.join(sorted(knihy))}); "
-          f"{stejne} už v indexu od téhož čtenáře. Dál: python tools/kontrola.py --zmeny upstream/main, commit, pull "
+          f"{stejne} už v indexu od téhož čtenáře. Dál: commit, python tools/kontrola.py --zmeny upstream/main, pull "
           f"request; po odeslání z_rodokmenu.py hotovo {a.projekt}")
     return 0
 
