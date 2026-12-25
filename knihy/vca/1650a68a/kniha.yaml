@@ -5,3 +5,18 @@ roky: "1737–1778"
 url: "https://aron.vychodoceskearchivy.cz/apu/1650a68a-3461-4027-aedd-5157d2c011c3"
 obsah: "snímek = číslo snímku na portálu"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "krouna244"
+  delitel: 1
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "e63b3c22-33e8-4b5d-a542-45a357c14d06"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-24"
+  export: "krouna244.pagexml.zip"
+  snimky: "5–28, 45, 62–70, 120, 130–135, 137–143, 155, 165, 175, 203–231, 300, 340, 365"
+  stranek: 83
+  radku: 17119
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
