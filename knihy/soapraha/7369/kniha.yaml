@@ -14,3 +14,9 @@ precteno_cele:
   - snimky: "227–254"
     typ: J
     cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "8, 18, 21, 44, 52–53, 62"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "3, 35, 60, 75, 153, 194"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

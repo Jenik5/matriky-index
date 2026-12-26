@@ -14,3 +14,12 @@ precteno_cele:
   - snimky: "233–248, 250–295"
     typ: J
     cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "132, 134, 137, 142–143"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "3–4, 10, 15, 17, 20–21, 24, 26–28, 30, 32, 35, 37, 42, 44, 46, 48, 51, 53, 55–57, 60, 62–63, 65, 69–70, 74–75, 81"
+    typ: Z
+    cetl: asteriuscz + claude-sonnet-5-6/medium 2026-12-23
+  - snimky: "72, 151–152"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

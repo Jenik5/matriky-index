@@ -1,0 +1,16 @@
+archiv: "soapraha"
+kniha: "7368"
+nazev: "Křivsoudov 19 – N 1844–1885"
+farnost: "Křivsoudov"
+roky: "1844–1885"
+obsah: "fara Křivsoudov (okr. Benešov), obce Alberovice (Arbelovice, Arbelowitz), Děkanovice (Děkanowitz), Strojetice (Strojetitz); narození; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/7368"
+snimku: 208
+poznamka: "v eBadatelně je kniha vedená pod obcemi Alberovice, Děkanovice a Strojetice, hledání Křivsoudov ji nenajde; jen 12 snímků; jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků v textu značené nejsou; sloupec osoby je z textu vybraný skriptem, jména zůstávají v pádu, v jakém jsou v zápisu"
+precteno_cele:
+  - snimky: "4, 88, 90–91, 95, 104, 110"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "51–52, 54, 97, 100"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

@@ -1,0 +1,19 @@
+archiv: "soapraha"
+kniha: "4700"
+nazev: "Čechtice 03 – N 1717–1735, O 1717–1742, Z 1717–1737"
+farnost: "Čechtice"
+roky: "1717–1742"
+obsah: "fara Čechtice; narození, oddaní, zemřelí; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4700"
+snimku: 372
+poznamka: "jen 3 snímky; jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků v textu značené nejsou; sloupec osoby je z textu vybraný skriptem, jména zůstávají v pádu, v jakém jsou v zápisu"
+precteno_cele:
+  - snimky: "154"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24
+  - snimky: "117"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "153–154"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-24

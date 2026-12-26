@@ -1,0 +1,19 @@
+archiv: "soapraha"
+kniha: "4698"
+nazev: "Čechtice 01 – N, O 1653–1681, Z 1655–1681"
+farnost: "Čechtice"
+roky: "1653–1681"
+obsah: "fara Čechtice, zápisy se týkají i farnosti Křivsoudov; narození, oddaní, zemřelí; snímek = číslo snímku ve stažené knize, L/R = levá/pravá strana"
+url: "https://ebadatelna.soapraha.cz/pages/MatrikaPage/matrikaId/4698"
+snimku: 251
+poznamka: "jedno čtení jazykovým modelem, člověk je nekontroloval; konce řádků v textu značené nejsou; sloupec osoby je z textu vybraný skriptem, jména zůstávají v pádu, v jakém jsou v zápisu"
+precteno_cele:
+  - snimky: "130–217"
+    typ: N
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "222, 224–238, 240–248"
+    typ: O
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
+  - snimky: "221"
+    typ: Z
+    cetl: asteriuscz + claude-opus-5-6/medium 2026-12-23
