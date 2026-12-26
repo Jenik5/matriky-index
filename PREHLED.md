@@ -4,7 +4,7 @@ Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5466 knih** (matrika 5296, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **368 884 zápisů přečtených očima**: narození 147481, sňatky 58393, úmrtí 117957, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
+- **369 071 zápisů přečtených očima**: narození 147481, sňatky 58393, úmrtí 118144, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4941,7 +4941,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [O Křivé 1800–1889, sign. VM I 40, inv. č. 2203](https://digi.archives.cz/da/permalink?xid=be877cc6-f13c-102f-8255-0050568c0263) | matrika | 1800–1889 |  |  | 9 (O 9) |
 | [O Poličná 1800–1902, sign. VM I 41, inv. č. 2204](https://digi.archives.cz/da/permalink?xid=be877d34-f13c-102f-8255-0050568c0263) | matrika | 1800–1902 |  |  | 1 (O 1) |
 | [Z Bynina 1800–1904 (fara Valašské Meziříčí)](https://digi.archives.cz/da/permalink/be877d98-f13c-102f-8255-0050568c0263) | matrika | 1800–1904 |  |  | 8 (Z 8) |
-| [Z Krhová 1800–1896, sign. VM I 46, inv. č. 2209](https://digi.archives.cz/da/permalink?xid=be877f50-f13c-102f-8255-0050568c0263) | matrika | 1800–1896 |  |  | 363 (Z 363) |
+| [Z Krhová 1800–1896, sign. VM I 46, inv. č. 2209](https://digi.archives.cz/da/permalink?xid=be877f50-f13c-102f-8255-0050568c0263) | matrika | 1800–1896 |  |  | 550 (Z 550) |
 | [Z Křivé 1800–1902, sign. VM I 47, inv. č. 2210](https://digi.archives.cz/da/permalink?xid=be877fd2-f13c-102f-8255-0050568c0263) | matrika | 1800–1902 |  |  | 3 (Z 3) |
 | [Z Mštěnovice 1800–1902, sign. VM I 48, inv. č. 2211 (fara Valašské Meziříčí)](https://digi.archives.cz/da/permalink/be878036-f13c-102f-8255-0050568c0263) | matrika | 1800–1902 |  |  | 15 (Z 15) |
 | [N, I-N Dolní Bečva 1796–1850, sign. VM III 1, inv. č. 2231](https://digi.archives.cz/da/permalink?xid=be878a68-f13c-102f-8255-0050568c0263) | matrika | 1796–1850 |  |  | 2 (N 2) |
