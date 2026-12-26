@@ -2,9 +2,9 @@
 
 Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5481 knih** (matrika 5311, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5483 knih** (matrika 5313, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **378 041 zápisů přečtených očima**: narození 152619, sňatky 59321, úmrtí 121039, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37763
+- **378 064 zápisů přečtených očima**: narození 152638, sňatky 59325, úmrtí 121039, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37763
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4577,7 +4577,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (245)
+## FamilySearch – digitalizované fondy českých archivů (247)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4651,6 +4651,8 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Uničov (fara), Z Uničov 1835–1868, inv. č. 8003 – snímky ZA Opava na FamilySearch, film DGS 005386920](https://www.familysearch.org/search/film/005386920) | matrika | 1835–1868 |  |  | 2 (Z 2) |
 | [Uničov (fara), Z Uničov 1869–1894, inv. č. 8004 – snímky ZA Opava na FamilySearch, film DGS 005386921](https://www.familysearch.org/search/film/005386921) | matrika | 1869–1894 |  |  | 1 (Z 1) |
 | [O Dětřichov (Dittersdorf u Uničova), Renoty, Střelice 1790–1880, sign. U VIII 9, inv. č. 8095 – snímky ZA Opava na FamilySearch, film DGS 005387017](https://www.familysearch.org/search/film/005387017) | matrika | 1790–1880 |  |  | 1 (O 1) |
+| [N O Z Velké Karlovice 1753–1794, ZA Opava inv. č. 2475, sign. Vs IX 1](https://www.familysearch.org/search/film/005387287) | matrika | 1753–1794 |  |  | 7 (N 3 O 4) |
+| [N Velké Karlovice 1786–1883, ZA Opava inv. č. 2476, sign. Vs IX 2](https://www.familysearch.org/search/film/005387288) | matrika | 1786–1883 |  |  | 16 (N 16) |
 | [Nový Jičín (fara), O Nový Jičín 1843–1872, Tom. IV (vol. 1985, ř.-k. fara Nový Jičín), německy – snímky ZA Opava na FamilySearch, film DGS 005387875](https://www.familysearch.org/search/film/005387875) | matrika | 1843–1872 |  |  | 1 (O 1) |
 | [Palkovice (fara), N, O, Z Palkovice 1748–1783, vol. 1595, latinsky – snímky ZA Opava na FamilySearch, film DGS 005388142](https://www.familysearch.org/search/film/005388142) | matrika | 1748–1783 |  |  | 5 (N 3 O 2) |
 | [Čeladná (fara), O Čeladná 1784–1842, vol. 1665 – snímky ZA Opava na FamilySearch, film DGS 005388212](https://www.familysearch.org/search/film/005388212) | matrika | 1784–1842 |  |  | 1 (O 1) |
