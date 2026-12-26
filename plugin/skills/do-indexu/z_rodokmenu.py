@@ -3,13 +3,15 @@
     python -I z_rodokmenu.py modely <projekt>                     kterými modely a efforty se v projektu četlo
     python -I z_rodokmenu.py navrh <projekt> --jmeno "Jan Novák" --model claude-opus-5-5/high
                                                                   pracovni/do-indexu/zapisy.jsonl k doplnění
+    python -I z_rodokmenu.py vzorek <projekt>                     zápisy k ověření čtení na výřezech před odesláním
     python -I z_rodokmenu.py zapis <projekt> --index <klon indexu>   doplněné zápisy do precteno.tsv v klonu
     python -I z_rodokmenu.py formular <projekt>                   totéž jako text do formuláře „Nové čtení“
 
 Z projektu čte jen data/zaznamy.json (svazek, snímek, druh, datum, cetl), data/svazky.json (odkaz na knihu) a z
 data/prepisy.json doslovný přepis `orig`. Nikdy nečte osoby.py, překlad `cs` ani `shrnuti`: to jsou závěry a
-výklady rodokmenu a do veřejného indexu nepatří. Zápisy mladší než 100 let (narození) nebo 75 let (sňatky, úmrtí)
-vynechá. Pole obec, osoby, ostatni a jistota doplní Claude jen z doslovného textu (SKILL.md, krok 3).
+výklady rodokmenu a do veřejného indexu nepatří. Výřezy vyrezy/<klíč>.jpg jen vypíše příkaz vzorek k ověření čtení na
+tomto počítači, do indexu nejdou. Zápisy mladší než 100 let (narození) nebo 75 let (sňatky, úmrtí) vynechá. Pole obec,
+osoby, ostatni a jistota doplní Claude jen z doslovného textu (SKILL.md, krok 4).
 Stav (co už odešlo) je v <projekt>/pracovni/do-indexu/odeslano.json. Stačí standardní knihovna Pythonu.
 """
 import argparse
@@ -33,6 +35,10 @@ LHUTA = {"N": 100, "O": 75, "Z": 75}   # jako tools/kontrola.py indexu (rok záp
 JISTOTA = ("vysoká", "střední", "nízká")
 ZNACKA_DATA = "COMMITDATE "   # řádek s datem v git log -p; žádný řádek diffu takhle nezačíná
 MODEL = re.compile(r"^[a-z][a-z0-9.-]+/(none|minimal|low|medium|high|xhigh|max|neuvedeno|\d+)$")
+# Nástroje, ve kterých model běží; index chce id modelu.
+NASTROJE = {"antigravity", "chatgpt", "claude-code", "codex", "copilot", "cursor", "gemini-cli", "perplexity", "windsurf"}
+# Konec řádku nebo buňky v `orig`: nový řádek, svislítko a lomítko s mezerami z obou stran („31/10 1913“ konec není).
+KONEC_RADKU = re.compile(r"[\n|]|(?:^|(?<=\s))/(?=\s|$)")
 
 UUID = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 # starší id knihy <počítač>:<běh>:<čas>:<počitadlo> v badatelnách ZA Opava a SOA Litoměřice
@@ -146,14 +152,31 @@ def text_z_orig(orig):
     """Doslovný přepis rodokmenu (`orig`) na sloupec text indexu: bez názvů sloupců [Datum], nejisté (?) → [?],
     nečitelné […] → …, každý řádek přepisu (u tabulky buňka) končí |."""
     radky = []
-    for r in (orig or "").replace("\r", "").split("\n"):
+    for r in KONEC_RADKU.split((orig or "").replace("\r", "")):
         r = re.sub(r"\[(?:…|\.\.\.)\]", "…", r)
         r = re.sub(r"^\s*\[[^\]?…]{1,60}\]\s*:?\s*", "", r)   # [Otec] na začátku řádku je název sloupce
         r = re.sub(r"\s*\(\?\)", "[?]", r)
-        r = " ".join(r.replace("|", "/").replace("\t", " ").split())
+        r = " ".join(r.split())
         if r:
             radky.append(r)
     return "|".join(radky)
+
+
+def bez_koncu(text):
+    """Delší text bez jediného konce řádku, na který kontrola indexu upozorní."""
+    return len(text) > 100 and "|" not in text
+
+
+def chyba_modelu(model):
+    """Proč `model` do cetl nepatří; prázdné, když je to id modelu/effort. Id má v sobě číslici nebo pomlčku, jinak by
+    ho index (tools/cteni.py) vzal za jméno čtenáře."""
+    if not MODEL.match(model):
+        return f"„{model}“ není id modelu/effort, např. claude-opus-5-5/high (index chce vědět, čím se četlo)"
+    ident = model.split("/")[0]
+    if ident in NASTROJE or not re.search(r"[\d-]", ident):
+        return (f"„{ident}“ je nástroj, ne model; uveď id modelu, který v něm četl (ukáže ho výběr modelu v nástroji), "
+                "a neznámý effort jako /neuvedeno")
+    return ""
 
 
 def datum_iso(text):
@@ -238,8 +261,8 @@ def cmd_modely(a):
 
 
 def cmd_navrh(a):
-    if not MODEL.match(a.model):
-        sys.exit("--model jako id/effort, např. claude-opus-5-5/high (index chce vědět, čím se četlo)")
+    if proc := chyba_modelu(a.model):
+        sys.exit(f"--model: {proc}")
     zaznamy, svazky, prepisy = nacti(a.projekt, "zaznamy.json", []), nacti(a.projekt, "svazky.json", {}), \
         nacti(a.projekt, "prepisy.json", {})
     znamo, hotove, kdy = knihy_indexu(a.index), odeslano(a.projekt), data_cteni(a.projekt)
@@ -254,8 +277,9 @@ def cmd_navrh(a):
         if not klic or klic in hotove:
             vynechane["už odeslané" if klic in hotove else "bez klíče"] += 1
             continue
-        if klic in rozpracovane:
-            vystup.append(rozpracovane[klic])
+        d = rozpracovane.get(klic)
+        if d and d.get("_orig") == (prepisy.get(klic) or {}).get("orig"):   # opravený přepis se doplňuje znovu
+            vystup.append({**d, "text": text_z_orig(d["_orig"])})
             continue
         typ = z.get("druh")
         if typ not in LHUTA:
@@ -290,7 +314,7 @@ def cmd_navrh(a):
                                                "roky": sv.get("roky") or {}}
         den = kdy.get(klic)
         vlastni = str(z.get("cetl") or "").strip()   # model/effort a datum, zapsané při čtení (rodokmen ≥ s polem cetl)
-        if re.match(r"^[a-z][a-z0-9.-]+/\w+ \d{4}-\d{2}-\d{2}$", vlastni):
+        if re.match(r"^\S+ \d{4}-\d{2}-\d{2}$", vlastni) and not chyba_modelu(vlastni.split()[0]):
             cetl = f"{a.jmeno + ' + ' if a.jmeno else ''}{vlastni}"
         else:
             cetl = f"{a.jmeno + ' + ' if a.jmeno else ''}{a.model} " + (
@@ -305,6 +329,8 @@ def cmd_navrh(a):
     print(f"{cesta}: {len(vystup)} zápisů, z toho {chybi} k doplnění (obec, osoby, ostatni, jistota jen z textu)")
     for duvod, n in vynechane.most_common():
         print(f"  vynecháno {n}: {duvod}")
+    if n := sum(bez_koncu(d["text"]) for d in vystup):
+        print(f"  bez konců řádků {n}: přepis je v jednom kuse; kontrola indexu na ně jen upozorní, konce nedoplňuj odhadem")
     if nove_knihy:
         print(f"  nové knihy v indexu ({len(nove_knihy)}): {', '.join(sorted(nove_knihy))} (nove_knihy.json)")
     return 0
@@ -328,6 +354,36 @@ def pripravene(projekt):
     for c in chyby:
         print("chyba:", c)
     return zapisy, hotove
+
+
+def cmd_vzorek(a):
+    """Zápisy k ověření čtení: z každé skupiny (model a effort) 5, z větší než 50 zápisů 10, rovnoměrně od nejstaršího
+    po nejmladší. Vypíše jen klíč a výřez, aby ověřující četl bez znalosti přepisu; další volání vybere jiné zápisy."""
+    _, hotove = pripravene(a.projekt)
+    stav = stav_cesta(a.projekt) / "vzorek.json"
+    overene = set(json.loads(stav.read_text(encoding="utf-8"))) if stav.exists() else set()
+    skupiny, bez_vyrezu = collections.defaultdict(list), collections.Counter()
+    for d in hotove:
+        m = re.search(r"\S+/\w+", d["cetl"])
+        skupina = m[0] if m else d["cetl"]
+        if not (vyrez := Path(a.projekt, "vyrezy", d["klic"] + ".jpg")).exists():
+            bez_vyrezu[skupina] += 1
+        elif d["klic"] not in overene:
+            skupiny[skupina].append((d["datum"].lstrip("~"), d["klic"], vyrez))
+    for skupina, zapisy in sorted(skupiny.items()):
+        zapisy.sort()
+        n = min(len(zapisy), 5 if len(zapisy) <= 50 else 10)
+        vybrane = [zapisy[round(i * (len(zapisy) - 1) / max(n - 1, 1))] for i in range(n)]
+        print(f"{skupina}: {n} z {len(zapisy)} zápisů")
+        for _, klic, vyrez in vybrane:
+            print(f"  {klic}\t{vyrez.resolve()}")
+            overene.add(klic)
+    for skupina, n in sorted(bez_vyrezu.items()):
+        print(f"{skupina}: {n} zápisů bez výřezu ve vyrezy/, ty ověřit nejde")
+    if not skupiny:
+        print("Není co ověřit (žádný doplněný a ještě neověřený zápis s výřezem).")
+    stav.write_text(json.dumps(sorted(overene), ensure_ascii=False), encoding="utf-8")
+    return 0
 
 
 def radek(d):
@@ -383,6 +439,11 @@ def cmd_zapis(a):
     print(f"Do klonu {klon}: {len(pridano) - stejne} nových řádků v {len(knihy)} knihách ({', '.join(sorted(knihy))}); "
           f"{stejne} už v indexu od téhož čtenáře. Dál: commit, python tools/kontrola.py --zmeny upstream/main, pull "
           f"request; po odeslání z_rodokmenu.py hotovo {a.projekt}")
+    pf = sorted(k.split("/")[1] for k in knihy if k.startswith("portafontium/")
+                and not (klon / "knihy" / k / "snimky.tsv").exists())
+    if pf:
+        print(f"Před commitem v klonu (seznam snímků knih, podle něj kontrola ověří čísla snímků): "
+              f"python tools/scan/pf_snimky.py {' '.join(pf)}")
     return 0
 
 
@@ -428,7 +489,8 @@ def cmd_formular(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="prikaz", required=True)
-    for jmeno, f in (("modely", cmd_modely), ("navrh", cmd_navrh), ("zapis", cmd_zapis), ("formular", cmd_formular),
+    for jmeno, f in (("modely", cmd_modely), ("navrh", cmd_navrh), ("vzorek", cmd_vzorek), ("zapis", cmd_zapis),
+                     ("formular", cmd_formular),
                      ("hotovo", cmd_hotovo)):
         p = sub.add_parser(jmeno)
         p.add_argument("projekt", help="složka projektu rodokmenu (ta s data/zaznamy.json)")

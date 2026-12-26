@@ -1,7 +1,7 @@
 {
   "name": "matriky-index",
   "description": "Index přečtených matrik (pe-pan/matriky-index): přečtené zápisy z rodokmenu do indexu (do-indexu) a pomoc indexu zbylými tokeny – prosby o přečtení a přepis řádků pro doladění čtecího modelu (pomoc-indexu).",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {"name": "Petr Panuška"},
   "homepage": "https://pe-pan.github.io/matriky-index/",
   "repository": "https://github.com/pe-pan/matriky-index",

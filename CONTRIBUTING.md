@@ -59,6 +59,7 @@ jedné ze tří skupin:
 3. **Genealogický výklad** – kdo osoba ve skutečnosti je a s kým je spřízněná nebo co se dělo kolem („bratr
    předchozího“, „tentýž Jan jako ženich 1765“, „rodina Kleinů“, „příbuzný faráře?“, „epidemie cholery 1849“). Do
    indexu nepatří ani do `osoby` a `ostatni`; patří do vašeho rodokmenu, na který jde odkázat sloupcem `odkaz`.
+   Příbuzenství, které stojí přímo v zápisu („svědek Jan, bratr ženicha“), výklad není a do `osoby` patří.
 
 Překlad nebo vysvětlení slova ze zápisu („Brechruhr – cholera“, „vietor = bednář“) je čtení, ne výklad, a smí zůstat.
 

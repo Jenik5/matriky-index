@@ -42,6 +42,12 @@ over(z.text_z_orig("[Datum] 14. února 1890\n[Dům] 112\n[Otec] Jan Nowak(?) z L
      == "14. února 1890|112|Jan Nowak[?] z Lhoty|… Swoboda", "orig → text: bez názvů sloupců, [?], …, |")
 over(z.text_z_orig("Anno 1750 die [...] baptizatus\nest Joannes") == "Anno 1750 die … baptizatus|est Joannes",
      "orig bez sloupců: řádky → |")
+over(z.text_z_orig("Dne 23. / 24. Julii / farář | [Otec] Jan Nowak, nar. 31/10 1913 v Ústí n/Lab. / [Svědci] Karel /\nAnna")
+     == "Dne 23.|24. Julii|farář|Jan Nowak, nar. 31/10 1913 v Ústí n/Lab.|Karel|Anna",
+     "orig v jednom kuse: „ / “ a | → |, lomítko bez mezer zůstane")
+over([bool(z.chyba_modelu(m)) for m in ("claude-opus-5-5/high", "gpt-5.2/neuvedeno", "o3/8000", "antigravity/neuvedeno",
+                                        "claude-code/high", "gemini/high", "claude-opus-5-5", "Claude")]
+     == [False] * 3 + [True] * 5, "--model: id modelu/effort, ne název nástroje")
 over(z.datum_iso("27. 1. 1755") == "1755-01-27" and z.datum_iso("14. února 1890") == "1890-02-14"
      and z.datum_iso("březen 1801") == "1801-03" and z.datum_iso("kolem 1723") == "~1723" and z.datum_iso("?") == "",
      "datum na ISO")
@@ -97,11 +103,32 @@ with tempfile.TemporaryDirectory() as tmp:
          and navrh[1]["cetl"] == "Jan Novák + claude-fable-5-2/high 2026-12-01", "navrh: cetl jménem a modelem, ze záznamu")
     over("vca/4470bbc4" in (projekt / "pracovni" / "do-indexu" / "nove_knihy.json").read_text(encoding="utf-8"),
          "navrh: nová kniha")
+    r = spust("navrh", projekt, "--model", "antigravity/neuvedeno", "--index", klon)
+    over(r.returncode != 0 and "nástroj" in r.stderr, "navrh: název nástroje místo modelu odmítne")
     navrh[0].update(obec="Lhota", osoby="dítě: Joannes [?]", jistota="střední")
     navrh[1].update(osoby="ženich: Wáclaw Nowák", jistota="vysoká")
     (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").write_text(
         "".join(json.dumps(d, ensure_ascii=False) + "\n" for d in navrh), encoding="utf-8")
+    r = spust("vzorek", projekt)
+    over(r.returncode == 0 and "Není co ověřit" in r.stdout and "bez výřezu" in r.stdout, "vzorek: bez výřezů není co ověřit")
+    (projekt / "vyrezy").mkdir()
+    for klic in "ab":
+        (projekt / "vyrezy" / f"{klic}.jpg").write_bytes(b"")
+    r = spust("vzorek", projekt)
+    over(all(x in r.stdout for x in ("a.jpg", "b.jpg", "claude-opus-5-5/high: 1 z 1", "claude-fable-5-2/high: 1 z 1"))
+         and "Nowák" not in r.stdout, "vzorek: výřezy po modelech, bez přepisu")
+    over("Není co ověřit" in spust("vzorek", projekt).stdout, "vzorek podruhé: ověřené znovu nenabídne")
+    prepisy = projekt / "data" / "prepisy.json"
+    zaloha = prepisy.read_text(encoding="utf-8"), (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").read_text(encoding="utf-8")
+    prepisy.write_text(zaloha[0].replace("Now\\u00e1k", "Nowotny"), encoding="utf-8")
+    spust("navrh", projekt, "--jmeno", "Jan Novák", "--model", "claude-opus-5-5/high", "--index", klon)
+    znovu = [json.loads(x) for x in (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").read_text(encoding="utf-8").splitlines()]
+    over(znovu[0]["osoby"] == "dítě: Joannes [?]" and znovu[1]["text"] == "Wáclaw Nowotny" and not znovu[1]["osoby"],
+         "navrh znovu: opravený přepis se doplňuje znovu, ostatní zůstanou doplněné")
+    prepisy.write_text(zaloha[0], encoding="utf-8")
+    (projekt / "pracovni" / "do-indexu" / "zapisy.jsonl").write_text(zaloha[1], encoding="utf-8")
     r = spust("zapis", projekt, "--index", klon)
+    over("pf_snimky.py lhota-03" in r.stdout, "zapis: u knihy Porta fontium bez snimky.tsv vypíše příkaz pf_snimky.py")
     with open(k / "precteno.tsv", encoding="utf-8", newline="") as fh:
         po = fh.read()
     over(r.returncode == 0 and po.startswith("snimek\tdatum\ttyp\tobec\tosoby\tostatni\tjistota\tcetl\todkaz\ttext\r\n1\t1780")
@@ -279,6 +306,24 @@ with tempfile.TemporaryDirectory() as t:
     kod, text = zmeny()
     over("varování: knihy: necommitnuté" in text and "souborů: 1 (knihy/pozn.txt)" in text
          and "CHYBA: knihy: necommitnuté" not in text, "kontrola --zmeny: vedle commitnuté knihy jen varování")
+    radek = "1\t1790\tO\t\tženich: Jan Nowak; svědek: Karel, bratr ženicha\t\tvysoká\tJan Novák + claude-opus-5-5/high 2026-12-26\t\t"
+    kniha = klon / "knihy" / "vca" / "4470bbc4"
+    kniha.mkdir()
+    (kniha / "precteno.tsv").write_text("\t".join(z.HLAVICKA) + f"\n{radek}Jan Nowak|Karel bratr ženichůw\n{radek}Jan Nowak|Karel Nowak\n",
+                                        encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-qm", "zapisy")
+    kod, text = zmeny()
+    over(re.findall(r"vyklad-v-osobach\]: \S+:(\d+): „(\w+)“", text) == [("3", "bratr")],
+         "kontrola --zmeny: k posouzení jen příbuzenství, které v textu není")
+
+# pravidlo vyklad-v-osobach: příbuzenství, které stojí i v textu, výklad není
+for slovo, text, je in (("bratr", "Zeuge: Johann Nowak Bruder|der Braut", True), ("sestra", "Panna Anna Schwe|ster des Franz", True),
+                        ("Sestra", "Panna Theresia ses[tra] mea[?]", True), ("švagr", "Swědek Jan Nowak Sswagr ženi|chů", True),
+                        ("tchyně", "Anna socrus Joannis", True), ("teta", "Yan Dussek a Teta geho", True),
+                        ("bratr", "Georg Blazek|Franz Augustin beide von Lagnau", False), ("bratr", "", False),
+                        ("bratr", "Anna Schwester des Franz", False), ("nejspíš", "nejspíš", False), ("tentýž", "tentýž", False)):
+    over(kontrola.pribuzenstvi_v_textu(slovo, text) == je, f"„{slovo}“ v textu „{text}“: {'je' if je else 'není'}")
 
 # kontrola přepisu ve formular.py
 def prepis(radky):

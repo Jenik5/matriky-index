@@ -25,7 +25,7 @@ import yaml
 
 # Kontrola běží s -I (nástroje z main na datech pull requestu); sdílené funkce bere ze své vlastní složky.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cteni import MODEL_EFFORT, PRODUKT, ctenar, kdo_cetl, lide_v_cetl, muzske_jmeno  # noqa: E402
+from cteni import MODEL_EFFORT, PRODUKT, _tvar, ctenar, kdo_cetl, lide_v_cetl, muzske_jmeno  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KNIHY = ROOT / "knihy"
@@ -107,7 +107,7 @@ POSOUDIT = {
     "rok-mimo-knihu": "rok zápisu leží mimo roky knihy",
     "snimek-mimo-knihu": "snímek za posledním snímkem knihy",
     "duplicita": "stejný zápis od téhož čtenáře už v knize je",
-    "vyklad-v-osobach": "osoby nebo ostatni obsahují slovo výkladu (příbuzenství, ztotožnění)",
+    "vyklad-v-osobach": "osoby nebo ostatni obsahují slovo výkladu (příbuzenství, které není v textu, ztotožnění)",
     "nizka-jistota": "velký podíl zápisů s nízkou jistotou",
     "slaby-model": "starý zápis čtený slabším modelem nebo s nízkým effortem",
     "baba-muz": "porodní bába s mužským křestním jménem",
@@ -120,13 +120,41 @@ PRO_INFORMACI = {"velky-pr", "zmena-knihy", "duplicita", "odkaz-na-zapis", "rok-
 VELKY_PR = 150
 NIZKA_JISTOTA_PODIL = 0.3
 # Zápisy v precteno.tsv jsou doslovné; příbuzenství nebo ztotožnění, které v zápisu není, je výklad a patří do
-# rodokmenu přispěvatele. Slovo ale může stát i v českém zápisu („bratr nevěsty“), proto jen k posouzení.
+# rodokmenu přispěvatele. Příbuzenství, které stojí i v doslovném textu („bratr nevěsty“), se nehlásí
+# (pribuzenstvi_v_textu); řádek textu mít nemusí, proto jen k posouzení.
 # Bratr a sestra jen ve skloňovaných tvarech: předpona by chytala místní jména (Bratronice, Sestrouň).
 VYKLAD_SLOVA = re.compile(r"\b(sestr(?:a|y|u|o|ou|ám|ách|ami)|sester|sestř(?:e|in\w*)|"
                           r"bratr(?:a|u|ovi|e|em|ů|ům|y|ech|ův|ov[aoyéuě]\w*)?|bratř[ií]|švagr\w*|tch[áy]n\w*|zeť\w*|snach\w*|vnu[kč]\w*|strýc\w*|teta|tety|"
                           r"neteř\w*|synov[ec]\w*|sestřenic\w*|bratran\w*|totožn\w*|ztotožn\w*|před(?:ek|k\w+)|"
                           r"praděd\w*|prabab\w*|prapra\w*|rodokmen\w*|pravděpodobně|nejspíš|tentýž|tatáž|náš|naše\w*|"
                           r"můj|moje\w*)\b", re.I)
+# Příbuzenství: (slovo výkladu, jeho staré české, německé a latinské tvary v textu), obojí po cteni._tvar (malá písmena
+# bez diakritiky, w → v, cz → c, sch → s, th → t, ck → k, g → j, y → i, zdvojené hlásky jednou). Rozhoduje první shoda.
+PRIBUZENSTVI = [(re.compile(slovo), re.compile(v_textu)) for slovo, v_textu in (
+    (r"sestren|bratran", r"bratran|sestren|sestrin|consan|consobr|patruel|cousin|veter|pokrev|blutsv"),
+    (r"sestr|sester", r"sestr|sester|svest|soror"),
+    (r"bratr", r"brat[er]|brud|frat[er]"),
+    (r"svajr", r"sva[jk]e?r|afin|levir|soror"),
+    (r"tchan|tchin", r"tchan|tchin|svi?e[jh]er|socer|socr"),
+    (r"zet", r"\bzi?et|svi?ejer|e[ij]dam|tochterman|\bjener(?:i|o|um|is|em)?\b"),
+    (r"snach", r"snach|svi?ejer|snur|\bnurus|\bnuru"),
+    (r"vnu[kc]", r"vnu[kc]|\benk[el]|\bnepo[st]|\bnept"),
+    (r"stric", r"stre?i[cj]|onkel|ohe?im|veter|patru|avunc"),
+    (r"tet[ay]", r"\btet|tante|muhme|\bbas[ea]\b|amita|matert"),
+    (r"neter|sinov", r"neter|sinov|nefe|nicht|veter|\bnepo[st]|\bnept"),
+)]
+
+
+def pribuzenstvi_v_textu(slovo, text):
+    """Stojí příbuzenství ze sloupců osoby a ostatni i v doslovném textu, třeba německy, latinsky, rozdělené koncem
+    řádku nebo s doplněnými písmeny („ses[tra]“)? U slov, která příbuzenství nejsou („nejspíš“, „tentýž“), vždy ne."""
+    tvar = _tvar(slovo)
+    text = re.sub(r"\[\?\]|[\[\]]", "", text)
+    v_textu = next((v for s, v in PRIBUZENSTVI if s.match(tvar)), None)
+    return bool(v_textu and (v_textu.search(_tvar(re.sub(r"[-=]?\s*[|¦]\s*", "", text)))
+                             or v_textu.search(_tvar(re.sub(r"[|¦]", " ", text)))))
+
+
 # Spojení osob s jinými zápisy je genealogický výklad („ženich asi Franz Pazitka ze sňatku 7. 2. 1832“, „častý svědek“,
 # „druhé dítě téže matky (1840 Anna)“, „rodina Czmiel“, „= rodina báby“). Poznámka ke čtení, která cituje jiný zápis
 # jako pomůcku („příjmení čteno podle sn. 46“, „měsíc podle předchozího zápisu“), do indexu patří (issue #144).
@@ -869,7 +897,8 @@ def posouzeni_pr(zaklad, zmeny, pridane, h):
             h.posud("snimek-mimo-knihu", kde, f"snímek {snimek}, poslední snímek knihy {posledni}")
         if tuple(x.strip() for x in (snimek, datum, typ, osoby)) + (kdo_cetl(cetl),) in stare:
             h.posud("duplicita", kde, f"zápis {snimek} {datum} {typ} se stejnými osobami od téhož čtenáře už v knize je")
-        if m := VYKLAD_SLOVA.search(f"{osoby} {ostatni}"):
+        text = r[9] if len(r) > 9 else ""
+        if m := next((m for m in VYKLAD_SLOVA.finditer(f"{osoby} {ostatni}") if not pribuzenstvi_v_textu(m[0], text)), None):
             h.posud("vyklad-v-osobach", kde, f"„{m[0]}“ – je to v zápisu, nebo výklad?")
         if m := ODKAZ_NA_ZAPIS.search(f"{osoby} {ostatni}"):
             h.posud("odkaz-na-zapis", kde, f"„{m[0]}“ – spojení s jiným zápisem? Poznámka ke čtení (podle čeho byl údaj "

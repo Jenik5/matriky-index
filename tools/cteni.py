@@ -21,6 +21,8 @@ MODEL_EFFORT = re.compile(r"\b(?=[a-z0-9.-]*[0-9-])[a-z][a-z0-9.]*(?:-[a-z0-9.]+
 PRODUKT = re.compile(r"\b(chatgpt|copilot|perplexity)\b", re.I)
 # Datum nebo rok čtení. Čtyřčíslí uvnitř slova („agentperi1492-cell“) je součást jména, ne rok.
 DATUM = re.compile(r"(?<![\w-])\d{4}(?:-\d{2}){0,2}(?!\w|-[^\W\d])")
+# Název nástroje na místě modelu („antigravity/neuvedeno“): id modelu to není, jméno čtenáře také ne.
+NASTROJ_EFFORT = re.compile(r"\b[a-z][\w.-]*/(?:neuvedeno|none|minimal|low|medium|high|xhigh|max)\b", re.I)
 
 
 def ctenar(cetl):
@@ -29,7 +31,7 @@ def ctenar(cetl):
     v závorce, je poznámka. Závorka může být neuzavřená, když „ověřil“ uvnitř ní rozdělilo cetl („model (z rodokmenu,
     přeneseno …, ověřil model …)“). Čtenáři bez jména se píšou „Anonym“ i „anonym“, jde o jeden údaj."""
     t = re.sub(r"\([^)]*(?:\)|$)", " ", cetl)
-    for vzor in (MODEL_EFFORT, DATUM):
+    for vzor in (MODEL_EFFORT, NASTROJ_EFFORT, DATUM):
         if m := vzor.search(t):
             t = t[:m.start()]
     t = PRODUKT.sub(" ", t)

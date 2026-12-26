@@ -115,6 +115,7 @@ for cetl, kdo in (("Jan Novák + claude-opus-5-5/xhigh 2026-11-05", "Jan Novák"
                   ("claude-opus-5-5/medium (z rodokmenu, přeneseno 2026-12-18)", ""), ("Copilot gpt-4.1/neuvedeno", ""),
                   ("agent1492-cell + claude-opus-5-5/medium 2026-11-06 až 2026-12-04", "agent1492-cell"),
                   ("anonym + claude-opus-5-5/high 2026-12-23", "Anonym"), ("Jan Novák ověřil pe-pan", "Jan Novák"),
+                  ("Jan Novák + antigravity/neuvedeno 2026-12-26", "Jan Novák"), ("antigravity/neuvedeno 2026-12-26", ""),
                   ("pe-pan 2026-11-05", "")):
     over(web.kdo_cetl(cetl) == kdo, f"čtenář z cetl „{cetl}“ je „{kdo}“ (vyšlo „{web.kdo_cetl(cetl)}“)")
 
