@@ -3,7 +3,7 @@ kniha: "hradesice-02"
 nazev: "Hradešice 02"
 farnost: "Hradešice"
 roky: "1689–1709"
-obsah: "N, O a Z v jedné knize (O = snímky 104–131); strojově čtené jen oddané"
+obsah: "N, O a Z v jedné knize (O = snímky 104–131); strojově čtené křty a oddané"
 url: "https://www.portafontium.eu/register/soap-pn/hradesice-02"
 import:
   prefix: "hradesice-02"
@@ -19,4 +19,13 @@ ocr:
   stranek: 28
   radku: 2407
   poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
-poznamka: "oddaní na snímcích 116–127 (30. 9. 1696 – 31. 1. 1706) přepsáni celí, z ostatních snímků oddaných jen vybrané zápisy"
+- soubor: "ocr-pp6-m1670.tsv"
+  nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení kraken blla; skeny 2400 px"
+  model: "PP-OCRv6 small (Zenodo 10.5281/zenodo.21788405, Apache-2.0) doladěný na přepsaných řádcích více knih Porta fontium a na zápisech křtů Malého Boru 01 přečtených očima; soubor modelu sha256 bf25ae1310ad50f4"
+  nastaveni: "bez doladění na této knize"
+  datum: "2026-12-26"
+  snimky: "1–131"
+  stranek: 131
+  radku: 10990
+  poznamka: "na oddaných sn. 104–131 přečtených očima najde 72,2 % jmen (PERO 59,4 %), na 71 křtech ze sn. 3–103 vybraných podle strojového čtení 82,4 %; souřadnice v pixelech obrázku (viz stranky-pp6-m1670.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+poznamka: "křty 1689–1709: 71 vybraných zápisů ze sn. 4–103 přepsáno celých (2026-12-26); oddaní na snímcích 116–127 (30. 9. 1696 – 31. 1. 1706) přepsáni celí, z ostatních snímků oddaných jen vybrané zápisy"
