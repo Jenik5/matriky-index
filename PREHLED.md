@@ -2,13 +2,13 @@
 
 Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5492 knih** (matrika 5322, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
-- **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **378 117 zápisů přečtených očima**: narození 152649, sňatky 59347, úmrtí 121059, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37763
+- **5494 knih** (matrika 5324, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **33 806 stran** převedených strojově (PERO OCR), **6 750 024 řádků** strojového textu – nekontrolovaný, slouží k hledání
+- **378 195 zápisů přečtených očima**: narození 152724, sňatky 59348, úmrtí 121061, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37763
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
-## SOA Plzeň – Porta fontium (661)
+## SOA Plzeň – Porta fontium (663)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -93,7 +93,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Dobřany 01](https://www.portafontium.eu/register/soap-pn/dobrany-01) | matrika | 1628–1679 |  |  | 3142 (N 3142) |
 | [Dobřany 02](https://www.portafontium.eu/register/soap-pn/dobrany-02) | matrika | 1631–1683 |  |  | 2795 (N 6 O 703 Z 2086) |
 | [Dobřany 03](https://www.portafontium.eu/register/soap-pn/dobrany-03) | matrika | 1666–1713 |  |  | 2856 (N 2448 O 408) |
-| [Dobřany 04](https://www.portafontium.eu/register/soap-pn/dobrany-04) | matrika | 1714–1747 |  |  | 1480 (N 1269 O 211) |
+| [Dobřany 04](https://www.portafontium.eu/register/soap-pn/dobrany-04) | matrika | 1714–1747 | 109 | 12360 | 1480 (N 1269 O 211) |
 | [Dobřany 05](https://www.portafontium.eu/register/soap-pn/dobrany-05) | matrika | 1729–1770 |  |  | 107 (O 107) |
 | [Dobřany 90, Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/dobrany-90) | matrika |  |  |  | 1 (Z 1) |
 | [Dolany 01, Matrika narozených Matrika oddaných Matrika zemřelých](https://www.portafontium.eu/register/soap-pn/dolany-01) | matrika |  |  |  | 3 (N 3) |
@@ -179,7 +179,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Horšice 11, Matrika narozených](https://www.portafontium.eu/register/soap-pn/horsice-11) | matrika |  |  |  | 1 (N 1) |
 | [Hošťka 06 – oddaní 1855–1879 (Trauungsbuch tom. III.)](https://www.portafontium.eu/register/soap-pn/hostka-06) | matrika | 1855–1879 |  |  | 2 (J 1 O 1) |
 | [Hradešice 01](https://www.portafontium.eu/register/soap-pn/hradesice-01) | matrika | 1663–1689 | 134 | 12677 | 48 (N 31 O 12 Z 5) |
-| [Hradešice 02](https://www.portafontium.eu/register/soap-pn/hradesice-02) | matrika | 1689–1709 | 28 | 2407 | 172 (J 1 O 171) |
+| [Hradešice 02](https://www.portafontium.eu/register/soap-pn/hradesice-02) | matrika | 1689–1709 | 131 | 13397 | 243 (J 1 N 71 O 171) |
 | [Hradešice 03](https://www.portafontium.eu/register/soap-pn/hradesice-03) | matrika | 1710–1740 | 31 | 3489 | 105 (O 105) |
 | [Hradešice 04](https://www.portafontium.eu/register/soap-pn/hradesice-04) | matrika | 1740–1769 | 51 | 6340 | 74 (N 3 O 71) |
 | [Hroznětín 03, Matrika narozených](https://www.portafontium.eu/register/soap-pn/hroznetin-03) | matrika |  |  |  | 1 (N 1) |
@@ -292,7 +292,9 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Liblín 05 (Liblín, Bujesily, Chockov, Olešná, …: N 1806–1821)](https://www.portafontium.eu/register/soap-pn/liblin-05) | matrika | 1806–1821 |  |  | 2 (N 2) |
 | [Liblín 08 (Z 1840–1852 po vsích)](https://www.portafontium.eu/register/soap-pn/liblin-08) | matrika | 1840–1852 |  |  | 1 (Z 1) |
 | [Liblín 11 (Liblín, Bujesily, Chockov, Olešná: O 1806–1836)](https://www.portafontium.eu/register/soap-pn/liblin-11) | matrika | 1806–1836 |  |  | 2 (O 2) |
-| [Litice 03](https://www.portafontium.eu/register/soap-pn/litice-03) | matrika | 1700–1770 |  |  | 237 (O 237) |
+| [Litice 01](https://www.portafontium.eu/register/soap-pn/litice-01) | matrika | 1640–1699 | 195 | 21752 | 6 (N 4 O 1 Z 1) |
+| [Litice 02](https://www.portafontium.eu/register/soap-pn/litice-02) | matrika | 1700–1741 | 130 | 11969 | 1 (Z 1) |
+| [Litice 03](https://www.portafontium.eu/register/soap-pn/litice-03) | matrika | 1700–1770 | 207 | 18308 | 237 (O 237) |
 | [Loket 002, Matrika narozených](https://www.portafontium.eu/register/soap-pn/loket-002) | matrika |  |  |  | 1 (N 1) |
 | [Loket 003, Matrika narozených Index narozených](https://www.portafontium.eu/register/soap-pn/loket-003) | matrika |  |  |  | 1 (N 1) |
 | [Loket 005, Matrika oddaných Index oddaných](https://www.portafontium.eu/register/soap-pn/loket-005) | matrika |  |  |  | 1 (O 1) |
