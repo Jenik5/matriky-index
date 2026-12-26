@@ -4,7 +4,7 @@ Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5466 knih** (matrika 5296, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **369 420 zápisů přečtených očima**: narození 147817, sňatky 58406, úmrtí 118144, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
+- **369 568 zápisů přečtených očima**: narození 147965, sňatky 58406, úmrtí 118144, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -5369,7 +5369,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Lužná, N+Z+O s indexy 1811–1845, sign. VK VII 5, inv. č. 2535](https://digi.archives.cz/da/permalink/be88248c-f13c-102f-8255-0050568c0263) | matrika |  |  |  | 3 (N 1 O 2) |
 | [Lužná N+Z+O s indexy 1846–1871 (VK VII 6, inv. č. 2536)](https://digi.archives.cz/da/entityDetail/be882504-f13c-102f-8255-0050568c0263?actualDetailTab=attachmentsImg) | matrika |  |  |  | 1 (N 1) |
 | [Valašské Meziříčí (fara), N Jarcová 1800–1870, sign. VM I 13, inv. č. 2176](https://digi.archives.cz/da/permalink/be877082-f13c-102f-8255-0050568c0263) | matrika | 1800–1870 |  |  | 16 (N 16) |
-| [Valašské Meziříčí (fara), N, I-N Krhová 1800–1865, sign. VM I 15, inv. č. 2178, německy](https://digi.archives.cz/da/permalink/be877172-f13c-102f-8255-0050568c0263) | matrika | 1800–1865 |  |  | 261 (N 261) |
+| [Valašské Meziříčí (fara), N, I-N Krhová 1800–1865, sign. VM I 15, inv. č. 2178, německy](https://digi.archives.cz/da/permalink/be877172-f13c-102f-8255-0050568c0263) | matrika | 1800–1865 |  |  | 409 (N 409) |
 | [Valašské Meziříčí (fara), N, I-N Krhová 1865–1886, sign. VM I 16, inv. č. 2179](https://digi.archives.cz/da/permalink/be8771e0-f13c-102f-8255-0050568c0263) | matrika | 1865–1886 |  |  | 3 (N 3) |
 | [Valašské Meziříčí (fara), N, I-N Jarcová 1871–1907, sign. VM I 23, inv. č. 2186](https://digi.archives.cz/da/permalink/be877514-f13c-102f-8255-0050568c0263) | matrika | 1871–1907 |  |  | 2 (N 2) |
 | [Valašské Meziříčí (fara), O Hrachovec 1800–1902, sign. VM I 34, inv. č. 2197, německy](https://digi.archives.cz/da/permalink/be877a00-f13c-102f-8255-0050568c0263) | matrika | 1800–1902 |  |  | 6 (O 6) |
