@@ -2,11 +2,11 @@
 // pošle žádost o knihu, hotový přepis řádků nebo přečtené zápisy sem, prostředník ověří, že odesílá člověk
 // (Cloudflare Turnstile), zkontroluje tvar dat a jako GitHub App vloží issue „Čtu: <archiv>/<kniha>“, komentář
 // s přepisem, issue se zápisy ve tvaru formuláře „Nové čtení“, nebo prosbu o přečtení zápisu. Kontrolu a zápis do indexu dělají dál workflow
-// cteni-prepis.yml a cteni-z-issue.yml. Volitelný e-mail čtenáře zůstane jen tady (KV) a po oznámení z workflow
-// (POST /oznam) se smaže. Nastavení a nasazení: README.md v této složce.
+// cteni-prepis.yml a cteni-z-issue.yml. Volitelný e-mail čtenáře zůstane jen tady (KV); zprávy mu posílá na pokyn
+// workflow (POST /oznam) a po poslední z nich adresu smaže. Nastavení a nasazení: README.md v této složce.
 //
 // Proměnné (vars): GITHUB_REPO, POVOLENY_PUVOD, GH_APP_ID, GH_INSTALLATION_ID, PRIPRAV_ARCHIVY, PRIPRAV_ZA_DEN,
-// ZADOSTI_ZA_DEN, ZAPISY_ZA_DEN, PROSBY_ZA_DEN, KNIHY_ZA_DEN, ODESILATEL, WEB. Tajemství (secrets): GH_APP_KEY, TURNSTILE_SECRET, OZNAM_TAJEMSTVI a volitelně
+// ZADOSTI_ZA_DEN, PREPISY_ZA_DEN, ZAPISY_ZA_DEN, PROSBY_ZA_DEN, KNIHY_ZA_DEN, ODESILATEL, WEB. Tajemství (secrets): GH_APP_KEY, TURNSTILE_SECRET, OZNAM_TAJEMSTVI a volitelně
 // RESEND_API_KEY nebo BREVO_API_KEY. KV: EMAILY.
 
 const KNIHA = /^(portafontium|vca)\/[a-z0-9][a-z0-9-]{0,63}$/;
@@ -79,12 +79,19 @@ export function jmeno(text) {
   return (t.match(/\p{L}/gu) || []).length >= 2 ? t : "";
 }
 
-function email(data) {
+// Souhlas 2 dovoluje všechny zprávy k příspěvku; jiný (stránka z mezipaměti prohlížeče) jen jednu zprávu o výsledku.
+function email(data, souhlas) {
   const e = String(data.email || "").trim();
-  if (!e) return "";
-  if (!data.souhlas) throw new Chyba(400, "k e-mailu chybí souhlas");
+  if (!e) return null;
+  if (!souhlas) throw new Chyba(400, "k e-mailu chybí souhlas");
   if (e.length > 200 || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(e)) throw new Chyba(400, "e-mail nemá správný tvar");
-  return e;
+  return { email: e, souhlas: souhlas === 2 ? 2 : 1 };
+}
+
+// Adresa čeká u issue na zprávu `udalost` (ZPRAVY).
+function cekej(env, issue, udalost, adresa, dalsi, dni) {
+  return env.EMAILY.put(`ceka:${issue}:${udalost}:${crypto.randomUUID()}`, JSON.stringify({ ...adresa, ...dalsi }),
+    { expirationTtl: dni * DNI });
 }
 
 // --- GitHub jako GitHub App -----------------------------------------------------------------------------------------
@@ -179,17 +186,19 @@ async function pocitadlo(env, nazev, limit) {
 async function zadost(data, env) {
   const kniha = String(data.kniha || "");
   if (!KNIHA.test(kniha)) throw new Chyba(400, "neznámá kniha");
-  const adresa = email(data);
+  const adresa = email(data, data.souhlas);
   const kdo = jmeno(data.jmeno);
   let issue = await otevreneIssue(env, kniha);
   let stav;
+  if (!issue && !(await gh(env, `repos/${env.GITHUB_REPO}/contents/knihy/${kniha}/kniha.yaml`))) {
+    throw new Chyba(400, "kniha v indexu není");
+  }
+  if ((!issue || adresa) && !(await pocitadlo(env, "zadosti", Number(env.ZADOSTI_ZA_DEN || 20)))) {
+    throw new Chyba(429, "dnes už přišlo hodně žádostí; zkuste to prosím zítra");
+  }
   if (issue) {
     stav = "uz-cte";
   } else {
-    if (!(await gh(env, `repos/${env.GITHUB_REPO}/contents/knihy/${kniha}/kniha.yaml`))) throw new Chyba(400, "kniha v indexu není");
-    if (!(await pocitadlo(env, "zadosti", Number(env.ZADOSTI_ZA_DEN || 20)))) {
-      throw new Chyba(429, "dnes už přišlo hodně žádostí; zkuste to prosím zítra");
-    }
     const archiv = kniha.split("/")[0];
     const sama = (env.PRIPRAV_ARCHIVY || "vca").split(",").map(s => s.trim()).includes(archiv)
       && await pocitadlo(env, "pripravy", Number(env.PRIPRAV_ZA_DEN || 3));
@@ -210,10 +219,7 @@ async function zadost(data, env) {
       });
     }
   }
-  if (adresa) {
-    await env.EMAILY.put(`ceka:${issue.number}:pripraveno:${crypto.randomUUID()}`, JSON.stringify({ email: adresa, kniha }),
-      { expirationTtl: 180 * DNI });
-  }
+  if (adresa) await cekej(env, issue.number, "pripraveno", adresa, { kniha }, 180);
   return { ok: true, issue: issue.number, stav };
 }
 
@@ -233,19 +239,19 @@ async function prepis(data, env) {
   if (!KNIHA.test(kniha) || !RUKA.test(ruka) || !Number.isInteger(cislo) || cislo <= 0) throw new Chyba(400, "neznámá kniha nebo ruka");
   const kdo = jmeno(data.jmeno);
   if (!kdo) throw new Chyba(400, "napište prosím své jméno, jak chcete být uvedeni v indexu");
-  const adresa = email(data);
+  const adresa = email(data, data.souhlas);
   const text = overPrepis(data.prepis);
   const issue = await gh(env, `repos/${env.GITHUB_REPO}/issues/${cislo}`);
   if (!issue || issue.pull_request || issue.state !== "open" || titulKnihy(issue.title) !== kniha
       || !(issue.labels || []).some(l => l.name === "čtu")) {
     throw new Chyba(400, "kniha už přepis nepřijímá");
   }
+  if (!(await pocitadlo(env, "prepisy", Number(env.PREPISY_ZA_DEN || 30)))) {
+    throw new Chyba(429, "dnes už přišlo hodně přepisů; zkuste to prosím zítra");
+  }
   const telo = `${ZNACKA_PREPISU}\nPřepis ruky **${ruka}** z formuláře na webu indexu.\nJméno: ${kdo}\n\n\`\`\`tsv\n${text}\n\`\`\`\n`;
   const k = await gh(env, `repos/${env.GITHUB_REPO}/issues/${cislo}/comments`, { method: "POST", body: JSON.stringify({ body: telo }) });
-  if (adresa) {
-    await env.EMAILY.put(`ceka:${cislo}:precteno:${crypto.randomUUID()}`, JSON.stringify({ email: adresa, kniha, ruka }),
-      { expirationTtl: 365 * DNI });
-  }
+  if (adresa) await cekej(env, cislo, "precteno", adresa, { kniha, ruka }, 365);
   return { ok: true, komentar: k.id };
 }
 
@@ -284,6 +290,7 @@ const MAX_KNIH = 10;
 export const MODEL = /^[A-Za-z][A-Za-z0-9.\- ]{0,40}\/(none|minimal|low|medium|high|xhigh|max|neuvedeno|\d{1,6})$/;
 const SOUHLAS = "Souhlasím se zveřejněním pod CC BY 4.0 a zápisy nejsou mladší než 100 let (narození) / 75 let (sňatky, úmrtí).";
 export const ZNACKA_ZAPISU = "<!-- zapis-web -->";
+const STITEK_OPRAVY = "k opravě";
 
 // Buňka tabulky: jeden řádek bez tabulátorů, bez ``` a bez | (ten odděluje řádky doslovného textu).
 function bunka(text, max, nazev, svislitko = false) {
@@ -339,8 +346,33 @@ export function teloZapisu(zapisy, cetl, prosba) {
     "### Souhlas", "", `- [X] ${SOUHLAS}`, ""].join("\n");
 }
 
+// Klíč k opravě odeslané dávky: dostane ho jen ten, kdo ji poslal (odpověď formuláři a odkaz v e-mailu).
+export async function klicOpravy(env, cislo) {
+  if (!env.OZNAM_TAJEMSTVI) return "";
+  const klic = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.OZNAM_TAJEMSTVI),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", klic, new TextEncoder().encode(`oprava-zapisu:${cislo}`))).slice(0, 32);
+}
+
+// Issue se zápisy z webu, které smí přepsat opravená dávka: otevřené a se štítkem správce „k opravě“.
+async function issueKOprave(env, data) {
+  const cislo = Number(data.oprava);
+  const klic = await klicOpravy(env, cislo);
+  if (!Number.isInteger(cislo) || cislo <= 0 || !klic || !stejne(String(data.klic || ""), klic)) {
+    throw new Chyba(403, "odkaz na opravu neplatí; pošlete prosím zápisy jako novou dávku");
+  }
+  const issue = await gh(env, `repos/${env.GITHUB_REPO}/issues/${cislo}`);
+  const stitky = (issue?.labels || []).map(l => l.name);
+  if (!issue || issue.pull_request || issue.state !== "open" || !String(issue.body || "").startsWith(ZNACKA_ZAPISU)
+      || !stitky.includes("nové čtení") || !stitky.includes(STITEK_OPRAVY)) {
+    throw new Chyba(400, "tahle dávka už na opravu nečeká");
+  }
+  return cislo;
+}
+
 async function zapis(data, env) {
   if (data.souhlas !== true) throw new Chyba(400, "chybí souhlas se zveřejněním pod CC BY 4.0");
+  const adresa = email(data, data.souhlasEmail);
   const kdo = jmeno(data.jmeno);
   if (!kdo) throw new Chyba(400, "napište prosím své jméno, jak chcete být uvedeni v indexu");
   const model = String(data.model || "").trim();
@@ -360,18 +392,30 @@ async function zapis(data, env) {
     const p = await gh(env, `repos/${env.GITHUB_REPO}/issues/${prosba}`);
     if (!p || p.pull_request || !(p.labels || []).some(l => l.name === "prosba")) throw new Chyba(400, "neznámá prosba");
   }
+  const oprava = data.oprava ? await issueKOprave(env, data) : 0;
   if (!(await pocitadlo(env, "zapisy", Number(env.ZAPISY_ZA_DEN || 20)))) {
     throw new Chyba(429, "dnes už přišlo hodně zápisů; zkuste to prosím zítra");
   }
   const cetl = `${kdo}${model ? ` + ${model}` : ""} ${dnes}`;
   const prvni = zapisy[0].kniha || "nová kniha";
-  const issue = await gh(env, `repos/${env.GITHUB_REPO}/issues`, {
-    method: "POST", body: JSON.stringify({
-      title: `Čtení z webu: ${prvni}${knihy.length > 1 ? ` a další (${knihy.length - 1})` : ""}`,
-      body: teloZapisu(zapisy, cetl, prosba), labels: ["nové čtení"],
-    }),
-  });
-  return { ok: true, issue: issue.number, zapisu: zapisy.length };
+  const obsah = {
+    title: `Čtení z webu: ${prvni}${knihy.length > 1 ? ` a další (${knihy.length - 1})` : ""}`,
+    body: teloZapisu(zapisy, cetl, prosba),
+  };
+  let cislo = oprava;
+  if (oprava) {
+    await gh(env, `repos/${env.GITHUB_REPO}/issues/${oprava}`, { method: "PATCH", body: JSON.stringify(obsah) });
+    await gh(env, `repos/${env.GITHUB_REPO}/issues/${oprava}/labels/${encodeURIComponent(STITEK_OPRAVY)}`, { method: "DELETE" });
+    // úprava těla issue nikoho neupozorní, komentář ano
+    await gh(env, `repos/${env.GITHUB_REPO}/issues/${oprava}/comments`, { method: "POST",
+      body: JSON.stringify({ body: "Přispěvatel poslal z webu opravenou dávku; text issue je přepsaný." }) });
+  } else {
+    cislo = (await gh(env, `repos/${env.GITHUB_REPO}/issues`, {
+      method: "POST", body: JSON.stringify({ ...obsah, labels: ["nové čtení"] }),
+    })).number;
+  }
+  if (adresa) await cekej(env, cislo, "prijato", adresa, {}, 365);
+  return { ok: true, issue: cislo, zapisu: zapisy.length, klic: await klicOpravy(env, cislo) };
 }
 
 // --- prosba o přečtení zápisu -------------------------------------------------------------------------------------
@@ -432,7 +476,7 @@ export function teloProsby(p, web) {
 
 async function prosba(data, env) {
   const p = overProsbu(data, new Date().getUTCFullYear());
-  const adresa = email(data);
+  const adresa = email(data, data.souhlas);
   if (p.kniha && !(await gh(env, `repos/${env.GITHUB_REPO}/contents/knihy/${p.kniha}/kniha.yaml`))) {
     throw new Chyba(400, `kniha ${p.kniha} v indexu není`);
   }
@@ -444,10 +488,7 @@ async function prosba(data, env) {
     method: "POST", body: JSON.stringify({ title: `Prosba: ${p.kniha || "kniha mimo index"} sn. ${p.snimek}`,
       body: teloProsby(p, web), labels: ["prosba"] }),
   });
-  if (adresa) {
-    await env.EMAILY.put(`ceka:${issue.number}:prosba:${crypto.randomUUID()}`, JSON.stringify({ email: adresa, kniha: p.kniha }),
-      { expirationTtl: 180 * DNI });
-  }
+  if (adresa) await cekej(env, issue.number, "prosba", adresa, { kniha: p.kniha }, 180);
   return { ok: true, issue: issue.number };
 }
 
@@ -491,9 +532,10 @@ export function teloZadostiKnihy(k, web) {
     ""].join("\n");
 }
 
+const hex = data => [...new Uint8Array(data)].map(b => b.toString(16).padStart(2, "0")).join("");
+
 async function otisk(text) {
-  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
+  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
 }
 
 async function otevrenaZadostKnihy(env, klic) {
@@ -514,7 +556,7 @@ async function otevrenaZadostKnihy(env, klic) {
 
 async function zadostKnihy(data, env) {
   const z = overZadostKnihy(data, new Date().getUTCFullYear());
-  const adresa = email(data);
+  const adresa = email(data, data.souhlas);
   if (z.kniha && !(await gh(env, `repos/${env.GITHUB_REPO}/contents/knihy/${z.kniha}/kniha.yaml`))) {
     throw new Chyba(400, `kniha ${z.kniha} v indexu není`);
   }
@@ -525,7 +567,7 @@ async function zadostKnihy(data, env) {
   // Tentýž e-mail se u téže knihy počítá jednou; v úložišti zůstane jen otisk adresy.
   let hlas = true;
   if (adresa) {
-    const k = `hlas:${await otisk(`${klic} ${adresa.toLowerCase()}`)}`;
+    const k = `hlas:${await otisk(`${klic} ${adresa.email.toLowerCase()}`)}`;
     if (await env.EMAILY.get(k)) hlas = false;
     else await env.EMAILY.put(k, "1", { expirationTtl: 180 * DNI });
   }
@@ -552,10 +594,7 @@ async function zadostKnihy(data, env) {
     });
     cislo = nalez.issue.number;
   }
-  if (adresa && hlas) {
-    await env.EMAILY.put(`ceka:${cislo}:kniha:${crypto.randomUUID()}`, JSON.stringify({ email: adresa, kniha: z.kniha }),
-      { expirationTtl: 180 * DNI });
-  }
+  if (adresa && hlas) await cekej(env, cislo, "kniha", adresa, { kniha: z.kniha }, 180);
   return { ok: true, issue: cislo, pocet, nova: !nalez };
 }
 
@@ -590,36 +629,91 @@ const ZPRAVY = {
     text: `Dobrý den,\n\nzápis, o jehož přečtení jste požádal(a) na webu Indexu matrik, někdo přečetl a čtení je `
       + `v indexu. Najdete ho zde:\n${odkaz}\n\nIndex matrik`,
   }),
+  prijato: (z, odkaz) => ({
+    predmet: "Vaše zápisy jsou v indexu",
+    text: `Dobrý den,\n\nzápisy, které jste poslal(a) z webu Indexu matrik, správce přijal a jsou v indexu:\n`
+      + `${odkaz}\n\nDěkujeme!\nIndex matrik`,
+  }),
+  oprava: (z, odkaz, { komentar, issue }) => ({
+    predmet: "Index matrik: dotaz nebo žádost o opravu",
+    text: `Dobrý den,\n\nk vašemu příspěvku z webu Indexu matrik má správce dotaz nebo prosbu o opravu.`
+      + `${komentar ? `\n\nSprávce píše:\n\n${komentar}` : ""}\n\n`
+      + `${odkaz === issue ? "Odpovědět můžete komentářem na GitHubu (potřebuje účet), nebo pošlete z webu nový příspěvek "
+        + "s doplněním.\n\n" : `Opravit a znovu odeslat to můžete zde:\n${odkaz}\n\n`}`
+      + `Celá komunikace (čte se i bez účtu):\n${issue}\n\nNa tento e-mail neodpovídejte.\nIndex matrik`,
+  }),
+  neprijato: (z, odkaz, { komentar, issue }) => ({
+    predmet: "Index matrik: příspěvek nebyl přijat",
+    text: `Dobrý den,\n\nváš příspěvek z webu Indexu matrik správce tentokrát nepřijal.`
+      + `${komentar ? `\n\nSprávce píše:\n\n${komentar}` : ""}\n\n`
+      + `Celá komunikace (čte se i bez účtu):\n${issue}\n\nNa tento e-mail neodpovídejte.\nIndex matrik`,
+  }),
 };
 
-async function oznam(request, env) {
-  const auth = request.headers.get("Authorization") || "";
-  if (!env.OZNAM_TAJEMSTVI || !stejne(auth, `Bearer ${env.OZNAM_TAJEMSTVI}`)) throw new Chyba(401, "neoprávněno");
-  const d = await jsonTelo(request, 10 * 1024);
-  const cislo = Number(d.issue);
-  if (!Number.isInteger(cislo) || !ZPRAVY[d.udalost]) throw new Chyba(400, "neznámé oznámení");
-  const web = env.WEB || "https://pe-pan.github.io/matriky-index/";
-  let odeslano = 0, ponechano = 0;
+// Komu jde dotaz nebo žádost o opravu: kdo něco poslal. Čekající na přípravu knihy opravovat nic nemá.
+const S_OPRAVOU = ["precteno", "prijato", "prosba", "kniha"];
+const MAX_KOMENTARE = 5000;
+
+async function cekajici(env, prefix) {
+  const out = [];
   let kurzor;
   do {
-    const s = await env.EMAILY.list({ prefix: `ceka:${cislo}:${d.udalost}:`, cursor: kurzor });
+    const s = await env.EMAILY.list({ prefix, cursor: kurzor });
     for (const { name } of s.keys) {
       const z = JSON.parse((await env.EMAILY.get(name)) || "null");
-      if (!z) continue;
-      if (d.udalost === "precteno" && Array.isArray(d.ruce) && z.ruka && !d.ruce.includes(z.ruka)) { ponechano++; continue; }
-      const odkaz = d.udalost === "pripraveno" ? `${web}cist.html#cist`
-        : d.udalost === "prosba" ? (z.kniha ? `${web}#kniha/${z.kniha}` : `${web}cist.html#prosby`)
-        : d.udalost === "kniha" ? (z.kniha ? `${web}#kniha/${z.kniha}` : `${web}cist.html#knihy-zadosti`)
-        : `${web}cist.html#vysledek/${z.kniha}/${z.ruka || ""}`;
-      if (await posliEmail(env, z.email, ZPRAVY[d.udalost](z, odkaz))) {
-        await env.EMAILY.delete(name);
-        odeslano++;
-      } else {
-        ponechano++;
-      }
+      if (z) out.push({ name, udalost: name.split(":")[2], z });
     }
     kurzor = s.list_complete ? undefined : s.cursor;
   } while (kurzor);
+  return out;
+}
+
+async function odkazZpravy(env, udalost, puvod, z, cislo, issue) {
+  const web = env.WEB || "https://pe-pan.github.io/matriky-index/";
+  if (udalost === "pripraveno") return `${web}cist.html#cist`;
+  if (udalost === "precteno") return `${web}cist.html#vysledek/${z.kniha}/${z.ruka || ""}`;
+  if (udalost === "prosba") return z.kniha ? `${web}#kniha/${z.kniha}` : `${web}cist.html#prosby`;
+  if (udalost === "kniha") return z.kniha ? `${web}#kniha/${z.kniha}` : `${web}cist.html#knihy-zadosti`;
+  if (udalost === "oprava" && puvod === "precteno") return `${web}cist.html#oprava/${z.kniha}/${z.ruka}`;
+  if (udalost === "oprava" && puvod === "prijato") {
+    return `${web}cist.html#zapis?oprava=${cislo}&klic=${await klicOpravy(env, cislo)}`;
+  }
+  return issue;
+}
+
+// `oprava` adresu nechává na další zprávu, ostatní události ji po odeslání smažou.
+async function oznam(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  if (!env.OZNAM_TAJEMSTVI || !stejne(auth, `Bearer ${env.OZNAM_TAJEMSTVI}`)) throw new Chyba(401, "neoprávněno");
+  const d = await jsonTelo(request, 20 * 1024);
+  const cislo = Number(d.issue), udalost = String(d.udalost);
+  if (!Number.isInteger(cislo) || !Object.hasOwn(ZPRAVY, udalost)) throw new Chyba(400, "neznámé oznámení");
+  const zmena = udalost === "oprava" || udalost === "neprijato";
+  const komentar = zmena ? String(d.text || "").slice(0, MAX_KOMENTARE) : "";
+  const issue = `https://github.com/${env.GITHUB_REPO}/issues/${cislo}`;
+
+  let vybrane = await cekajici(env, zmena ? `ceka:${cislo}:` : `ceka:${cislo}:${udalost}:`);
+  if (zmena) {
+    vybrane = vybrane.filter(c => c.z.souhlas === 2 && (udalost === "neprijato" || S_OPRAVOU.includes(c.udalost)));
+  }
+  let ponechano = 0, odeslano = 0;
+  // jedna zpráva na adresu a ruku, i když čtenář poslal příspěvek víckrát
+  const skupiny = new Map();
+  for (const c of vybrane) {
+    if (udalost === "precteno" && Array.isArray(d.ruce) && c.z.ruka && !d.ruce.includes(c.z.ruka)) { ponechano++; continue; }
+    const klic = `${c.udalost} ${c.z.email.toLowerCase()} ${c.z.ruka || ""}`;
+    skupiny.set(klic, [...(skupiny.get(klic) || []), c]);
+  }
+  for (const skupina of skupiny.values()) {
+    const { z, udalost: puvod } = skupina[0];
+    const odkaz = await odkazZpravy(env, udalost, puvod, z, cislo, issue);
+    if (!(await posliEmail(env, z.email, ZPRAVY[udalost](z, odkaz, { komentar, issue })))) {
+      ponechano += skupina.length;
+      continue;
+    }
+    odeslano++;
+    if (udalost !== "oprava") for (const c of skupina) await env.EMAILY.delete(c.name);
+  }
   return { ok: true, odeslano, ponechano };
 }
 

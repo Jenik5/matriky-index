@@ -1,0 +1,56 @@
+# Správce napíše do issue komentář a dá štítek „k opravě“ (dotaz nebo žádost o opravu), nebo „nepřijato“ (případně
+# issue zavře jako „not planned“). Workflow řekne prostředníkovi (tools/cteni_relay), ať komentář pošle na e-mail, který
+# přispěvatel nechal ve formuláři na webu, a obnoví web, aby stav ukázal i on. Bez proměnné CTENI_RELAY_URL a tajemství
+# CTENI_OZNAM nic neposílá.
+#
+# Text issue ani komentářů nejde do příkazů: čte je jen tools/cteni_issue.py (python -I) ze souborů.
+name: Čtení z webu – odpověď přispěvateli
+on:
+  issues:
+    types: [labeled, unlabeled, closed]
+permissions:
+  contents: read
+  issues: read
+  actions: write
+concurrency:
+  group: cteni-odpoved-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  odpoved:
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'nové čtení') || contains(github.event.issue.labels.*.name, 'čtu') ||
+       contains(github.event.issue.labels.*.name, 'prosba') ||
+       contains(github.event.issue.labels.*.name, 'žádost o knihu')) &&
+      (github.event.action == 'closed' && github.event.issue.state_reason == 'not_planned' ||
+       github.event.label.name == 'k opravě' || github.event.label.name == 'nepřijato')
+    runs-on: ubuntu-latest
+    env:
+      REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Oznámení prostředníkovi
+        if: github.event.action != 'unlabeled'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDER: ${{ github.event.sender.login }}
+          CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
+          CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
+        run: |
+          . tools/cteni_gh.sh
+          if ! cteni_opravneni "$SENDER"; then echo "$SENDER není správce, nic se neposílá"; exit 0; fi
+          gh api "repos/$REPO/issues/$ISSUE/comments" --paginate > "$TMP/komentare.json"
+          python -I tools/cteni_issue.py odpoved "$GITHUB_EVENT_PATH" "$TMP/komentare.json" > "$TMP/oznam.json"
+          if [ -s "$TMP/oznam.json" ]; then cteni_posli_oznameni "$TMP/oznam.json"; else echo "nic k oznámení"; fi
+      - name: Obnova webu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . tools/cteni_gh.sh
+          cteni_web

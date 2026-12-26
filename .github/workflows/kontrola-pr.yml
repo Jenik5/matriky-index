@@ -183,3 +183,8 @@ jobs:
           # Sloučení tokenem workflow nespustí workflow na push do main; přehled, web, kontrolu indexu a převod do
           # Mapy matrik spustí tady.
           for w in prehled.yml pages.yml kontrola.yml mapa.yml; do gh workflow run "$w" --repo "$repo" --ref main; done
+          # A oznámení těm, kdo prosili o zápis nebo o knihu.
+          gh workflow run prosba-precteno.yml --repo "$repo" --ref main -f pr="$PR"
+          po=$(gh pr view "$PR" --repo "$repo" --json mergeCommit --jq .mergeCommit.oid)
+          pred=$(gh api "repos/$repo/commits/$po" --jq '.parents[0].sha')
+          gh workflow run kniha-precteno.yml --repo "$repo" --ref main -f pred="$pred" -f po="$po"

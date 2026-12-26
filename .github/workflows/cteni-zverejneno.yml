@@ -1,8 +1,8 @@
-# Cesta 3 v CTENI-KNIHY.md, poslední krok: správce sloučí pull request z větve cteni-<issue> a výsledek je v indexu.
-# Workflow řekne prostředníkovi (tools/cteni_relay), ať pošle e-maily čtenářům, kteří o ně ve formuláři na webu
-# požádali; web indexu se po sloučení sestaví sám (pages.yml při změně v main). Bez proměnné CTENI_RELAY_URL
-# a tajemství CTENI_OZNAM nic neposílá.
-name: Čtení knihy – oznámení čtenářům
+# Správce sloučí pull request z větve cteni-<issue> (cesta 3 v CTENI-KNIHY.md, poslední krok) nebo cteni-issue-<issue>
+# (zápisy z formuláře Nové čtení) a výsledek je v indexu. Workflow řekne prostředníkovi (tools/cteni_relay), ať pošle
+# e-maily těm, kdo o ně ve formuláři na webu požádali; web indexu se po sloučení sestaví sám (pages.yml při změně
+# v main). Bez proměnné CTENI_RELAY_URL a tajemství CTENI_OZNAM nic neposílá.
+name: Sloučené čtení – oznámení čtenářům
 on:
   pull_request:
     types: [closed]
@@ -31,10 +31,13 @@ jobs:
           CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
           CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
         run: |
+          udalost=precteno
           ISSUE="${VETEV#cteni-}"
-          case "$ISSUE" in ''|*[!0-9]*) echo "větev $VETEV není větev knihy"; exit 0 ;; esac
+          case "$ISSUE" in issue-*) udalost=prijato; ISSUE="${ISSUE#issue-}" ;; esac
+          case "$ISSUE" in ''|*[!0-9]*) echo "větev $VETEV není větev knihy ani zápisů"; exit 0 ;; esac
           export ISSUE
           . tools/cteni_gh.sh
+          if [ "$udalost" = prijato ]; then cteni_oznam prijato; exit 0; fi
           cteni_stav_nacti
           ruce=$(jq -c '[.ruce // {} | to_entries[] | select(.value.vysledek.stav // "" | IN("zapsáno", "bez tréninku", "nevede")) | .key]' "$TMP/stav.json")
           if [ "$ruce" = "[]" ]; then echo "žádná ruka nemá výsledek"; exit 0; fi

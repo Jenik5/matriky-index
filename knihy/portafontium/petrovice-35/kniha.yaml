@@ -1,0 +1,10 @@
+archiv: "portafontium"
+kniha: "petrovice-35"
+nazev: "Petrovice 35"
+druh: "matrika"
+farnost: "Petrovice u Sušice"
+roky: "1740–1784"
+obsah: "abecední rejstřík N, O a Z ke knize Petrovice 01 a dalším (německy)"
+url: "https://www.portafontium.eu/register/soap-pn/petrovice-35"
+import:
+  prefix: "petrovice-35"

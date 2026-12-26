@@ -7,6 +7,8 @@ roky: "1704–1768"
 url: "https://www.portafontium.eu/register/soap-pn/petrovice-01"
 obsah: "N 1704–1768 (fol. 2–396), O 1704–1768 (fol. 413–547), Z 1705–1768; latinské zápisy celé farnosti (i Zámyšl, Javoří/Gaberle, Hlavňovice, Čeletice, Milínov…); str. n ≈ snímek n+4; abecední rejstřík v knize Petrovice 35"
 poznamka: "zápisy přečtené při práci na rodokmenu; jen vybrané zápisy, ne celá kniha"
+import:
+  prefix: "petrovice-01"
 ocr:
 - soubor: "ocr-spolecny-1223.tsv"
   nastroj: "kraken 7.3 spuštěný lokálně na procesoru; řádky z rozložení TužkaOCR 1.13.1"
@@ -17,3 +19,18 @@ ocr:
   stranek: 137
   radku: 12538
   poznamka: "souřadnice v pixelech obrázku (viz stranky-spolecny-1223.tsv); jistotu znaků nástroj neukládá; text je strojový, nekontrolovaný"
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "b09555d7-e44b-4ee6-ab4f-46166ca53900"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-25"
+  export: "pf-planice-02-petrovice.pagexml.zip"
+  snimky: "463–476"
+  stranek: 14
+  radku: 1258
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
+precteno_cele:
+  - snimky: "463–477"
+    typ: O
+    cetl: claude-opus-5-6/high 2026-12-25

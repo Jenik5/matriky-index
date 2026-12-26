@@ -33,13 +33,14 @@ Co se pak stane:
 | odeslání z webu | prostředník, bot | sekundy | ověří, že odesílá člověk, zkontroluje tvar a lhůty a založí issue se štítkem `nové čtení` ve stejném tvaru jako formulář na GitHubu; nejvýš 20 dávek denně za celý web |
 | převod | workflow | minuty | z issue „Nové čtení“ vznikne pull request sám; issue dostane komentář s odkazem na něj |
 | kontrola dat | workflow | minuty | `tools/kontrola.py` ověří formát a pravidla a dá pull requestu štítek (viz [Kontrola a sloučení](#kontrola-a-sloučení)) |
-| oprava | vy | | při štítku `kontrola-chyby` opravíte pull request nebo issue (Edit); kontrola proběhne znovu. Zápisy z webu upravit nejdou: pošlete opravené znovu a správce původní issue zavře |
+| oprava | vy | | při štítku `kontrola-chyby` opravíte pull request nebo issue (Edit); kontrola proběhne znovu. Zápisy z webu opravíte, až o to správce požádá (viz [Odpověď na příspěvek z webu](#odpověď-na-příspěvek-z-webu)) |
 | kontrola modelem | správce | dny | u zápisů z webu porovná jazykový model pole zápisu s vaším doslovným textem; rozdíly popíše správce komentářem v issue |
 | sloučení | správce | dny | namátkou porovná několik zápisů se skeny a pull request sloučí; issue se zavře samo |
 | zveřejnění | workflow | minuty | zápisy jsou na webu a v [PREHLED.md](PREHLED.md); body bez jmen jdou do [Mapy matrik](https://github.com/ondrnovy/mapa-matrik) |
 
 Veřejné je všechno, co pošlete: zápisy, jméno ve sloupci `cetl` a účet na GitHubu, ze kterého jste je poslali
-(z webu účet nepotřebujete, issue založí bot). Stav odeslaných zápisů z webu ukazuje rámeček „Moje zápisy“ na
+(z webu účet nepotřebujete, issue založí bot). Necháte-li ve formuláři e-mail, dozvíte se o přijetí i o dotazu
+správce. Stav odeslaných zápisů z webu ukazuje rámeček „Moje zápisy“ na
 stránce [Pomoci číst](https://pe-pan.github.io/matriky-index/cist.html); pamatuje si ho jen váš prohlížeč.
 Pravidla (co se smí měnit, lhůty, licence) jsou v [CONTRIBUTING.md](CONTRIBUTING.md), formát v
 [docs/FORMAT.md](docs/FORMAT.md).
@@ -58,7 +59,7 @@ německý kurent 19. století čte lépe TrOCR, který se zatím ladí jen
 | žádost | prostředník, bot | sekundy | ověří, že odesílá člověk, a založí issue „Čtu: <archiv>/<kniha>“ (nebo vrátí otevřené) |
 | příprava | workflow | 1–2 h na 300 snímků, s čekáním několik hodin | stáhne skeny z archivu, najde řádky, rozdělí knihu podle písařů a na web dá formuláře rukou, které hledají čtenáře; do issue napíše tabulku rukou. Knihy VČA se připraví samy, nejvýš 3 denně; knihy Porta fontium připravuje správce |
 | oznámení | prostředník | minuty | nechali-li jste e-mail, přijde zpráva, že je kniha připravená |
-| přepis | čtenář | 1–2 h na ruku | přepíšete 50 řádků na trénink a 20 na kontrolu přímo na stránce; rozpracovaný přepis si pamatuje váš prohlížeč |
+| přepis | čtenář | 1–2 h na ruku | přepíšete 50 řádků na trénink a 20 na kontrolu přímo na stránce; rozpracovaný přepis si pamatuje váš prohlížeč; e-mail pro odpověď nepovinně |
 | převzetí | prostředník, workflow | minuty | přepis přijde do issue jako komentář bota; workflow ho ověří a přepsané řádky zapíše do `prepisy-radku.tsv` knihy v pull requestu |
 | učení a čtení | workflow | 1–3 h na ruku, spustí se samo po převzetí přepisu | model se doladí na každou přepsanou ruku, změří se na kontrolních řádcích a přečte její úseky knihy; výsledek, i „model nevede“, jde do pull requestu |
 | sloučení | správce | dny | po kontrole dat pull request sloučí; issue se zavře |
@@ -131,7 +132,29 @@ Kniha vaší farnosti ještě přečtená není a hledat v ní nejde? Požádejt
 | uzavření | správce | | žádost zůstává otevřená, dokud není přečtené, o co se žádalo; zavírá ji správce |
 
 Žadatel je anonymní. Prostředník si kvůli počítání hlasů pamatuje 180 dní jen otisk e-mailu (ne adresu samotnou);
-adresa pro zprávu se po odeslání smaže, nejpozději po 180 dnech. O úseky mladší než 75 let žádat nejde.
+adresa pro zprávu se po vyřízení smaže, nejpozději po 180 dnech. O úseky mladší než 75 let žádat nejde.
+
+## Odpověď na příspěvek z webu
+
+Účet na GitHubu čtenář z webu nemá, komentáře v issue mu samy nepřijdou. Nechal-li ve formuláři e-mail, pošle mu je
+prostředník:
+
+| co udělá správce v issue příspěvku | co dostane přispěvatel |
+|---|---|
+| napíše komentář a přidá štítek `k opravě` | e-mail s komentářem; u přepisu řádků a u zápisů i odkaz, kterým příspěvek opraví ve formuláři a pošle znovu |
+| napíše komentář a zavře issue jako „not planned“ (nebo přidá štítek `nepřijato`) | e-mail s komentářem, že příspěvek přijat nebyl |
+| sloučí pull request se zápisy z webu | e-mail, že zápisy jsou v indexu |
+
+- Komentář napište **dřív** než štítek: posílá se poslední komentář toho, kdo štítek přidal nebo issue zavřel, ne starší
+  než tři dny. Píše se do issue, ne do pull requestu, a srozumitelně pro někoho, kdo GitHub nezná.
+- Jako „not planned“ zavírejte jen to, co se opravdu nepřijímá: e-mail to tak přispěvateli řekne.
+- Opravená dávka zápisů přepíše totéž issue a jeho pull request, opravený přepis přibude jako nový komentář; štítek
+  `k opravě` se sundá sám. První přepis další ruky ho nechává být.
+- Stejný stav ukazují i rámečky „Moje knihy“, „Moje zápisy“ a „Moje prosby“ v prohlížeči, ze kterého přispěvatel
+  posílal.
+- U prosby a žádosti o knihu se ve formuláři nic neopravuje; odpovědět jde komentářem na GitHubu, nebo novým
+  příspěvkem.
+- Odkaz na opravu zápisů dovolí dávku přepsat, proto ho nepřeposílejte.
 
 ## Kontrola a sloučení
 
@@ -155,9 +178,10 @@ adresa pro zprávu se po odeslání smaže, nejpozději po 180 dnech. O úseky m
 
 - **Veřejné** je vše v repozitáři: zápisy, jméno čtenáře ve sloupcích `cetl` a `prepsal`, účet na GitHubu, ze
   kterého přišel pull request nebo issue, a historie změn.
-- **E-mail** z formulářů na webu je nepovinný. Zůstává jen u prostředníka (ne na GitHubu, ne v datech indexu),
-  po odeslání zprávy se smaže a nejpozději po 180 dnech (žádost o knihu, prosba o přečtení) nebo roce (přepis)
-  vyprší sám.
+- **E-mail** z formulářů na webu je nepovinný. Zůstává jen u prostředníka (ne na GitHubu, ne v datech indexu)
+  a chodí na něj jen zprávy k vašemu příspěvku. Po poslední z nich (výsledek, přijetí, nepřijetí) se smaže, nejpozději
+  sám po 180 dnech (žádost o knihu, prosba o přečtení) nebo roce (přepis, zápisy). Zprávy rozesílá služba Resend,
+  která si záznam o odeslaných zprávách drží 30 dní.
 - **Lhůty.** Zápisy narozených a sčítání lidu se přidávají jen starší než 100 let, sňatků a úmrtí starší než
   75 let (zákon o matrikách 301/2000 Sb.); mladší kontrola odmítne. Přepisy řádků jen z knih, které končí
   nejpozději před 100 lety.

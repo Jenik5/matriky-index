@@ -10,6 +10,15 @@ on:
   push:
     branches: [main]
     paths: ["knihy/**/ocr-*.tsv", "knihy/**/precteno.tsv"]
+  # Sloučení tokenem workflow push nevyvolá, spouští to kontrola-pr.yml.
+  workflow_dispatch:
+    inputs:
+      pred:
+        description: "Commit před změnou (40 znaků)"
+        required: true
+      po:
+        description: "Commit po změně (40 znaků)"
+        required: true
 permissions:
   contents: read
   issues: write
@@ -28,8 +37,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PRED: ${{ github.event.before }}
-          PO: ${{ github.event.after }}
+          PRED: ${{ github.event.before || inputs.pred }}
+          PO: ${{ github.event.after || inputs.po }}
           CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
           CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
         run: |

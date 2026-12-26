@@ -11,12 +11,20 @@ name: Prosba – přečteno
 on:
   pull_request_target:
     types: [closed]
+  # Pull request sloučený tokenem workflow událost nevyvolá, spouští to kontrola-pr.yml.
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Číslo sloučeného pull requestu"
+        required: true
+        type: number
 permissions:
   contents: read
   issues: write
 jobs:
   prosba:
     if: >-
+      github.event_name == 'workflow_dispatch' ||
       github.event.pull_request.merged && contains(github.event.pull_request.body, '<!-- prosba: ')
     runs-on: ubuntu-latest
     steps:
@@ -31,11 +39,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
           CTENI_RELAY: ${{ vars.CTENI_RELAY_URL }}
           CTENI_OZNAM: ${{ secrets.CTENI_OZNAM }}
         run: |
-          prosba=$(python -I tools/cteni_issue.py prosba-z-pr "$GITHUB_EVENT_PATH")
+          udalost="$GITHUB_EVENT_PATH"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            udalost=../udalost.json
+            gh api "repos/$REPO/pulls/$PR" | jq -e 'select(.merged) | {pull_request: .}' > "$udalost" \
+              || { echo "pull request $PR není sloučený"; exit 0; }
+          fi
+          prosba=$(python -I tools/cteni_issue.py prosba-z-pr "$udalost")
           case "$prosba" in ''|*[!0-9]*) echo "pull request nečte žádnou prosbu"; exit 0 ;; esac
           stitky=$(gh api "repos/$REPO/issues/$prosba" --jq '[.labels[].name] | join(",")')
           case ",$stitky," in *,prosba,*) ;; *) echo "issue $prosba není prosba"; exit 0 ;; esac
