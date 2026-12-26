@@ -88,7 +88,8 @@ jobs:
               "$(cat "$TMP/pr.txt")" >> "$TMP/prepis/komentar.md"
             cteni_stav_uloz
             if [ "$(hodnota hleda)" = 0 ]; then cteni_bez_stitku "hledá čtenáře"; fi
-            cteni_bez_stitku "k opravě"
+            # správce žádá o opravu přepsané ruky; první přepis jiné ruky žádost neuzavře
+            if [ "$(hodnota opraveno)" = 1 ]; then cteni_bez_stitku "k opravě"; fi
             cteni_web
           fi
           cteni_komentuj "$TMP/prepis/komentar.md"

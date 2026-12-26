@@ -149,7 +149,7 @@ prostředník:
   než tři dny. Píše se do issue, ne do pull requestu, a srozumitelně pro někoho, kdo GitHub nezná.
 - Jako „not planned“ zavírejte jen to, co se opravdu nepřijímá: e-mail to tak přispěvateli řekne.
 - Opravená dávka zápisů přepíše totéž issue a jeho pull request, opravený přepis přibude jako nový komentář; štítek
-  `k opravě` se sundá sám.
+  `k opravě` se sundá sám. První přepis další ruky ho nechává být.
 - Stejný stav ukazují i rámečky „Moje knihy“, „Moje zápisy“ a „Moje prosby“ v prohlížeči, ze kterého přispěvatel
   posílal.
 - U prosby a žádosti o knihu se ve formuláři nic neopravuje; odpovědět jde komentářem na GitHubu, nebo novým

@@ -711,6 +711,7 @@ def cmd_prepis(a):
         datum = datetime.date.today().isoformat()
     prepsal = f"{jmeno} {datum}"
     prijate, zpravy = [], []
+    opraveno = False
     for jmeno_prilohy, zdroj in prilohy:
         nazev = md(jmeno_prilohy)
         url = zdroj if isinstance(zdroj, str) else ""
@@ -739,6 +740,7 @@ def cmd_prepis(a):
                                   "zdroj": "komentar" if isinstance(zdroj, bytes) else "priloha",
                                   "datum": datum, "komentar": komentar.get("id"), "autor": login, **pocty}
                 prijate.append(ruka)
+                opraveno = opraveno or bool(drive)
                 navrhy = (f"; {pocty['navrhu']} předvyplněných řádků bez zaškrtnutého „zkontrolováno“ se do "
                           "tréninku nevezme" if pocty["navrhu"] else "")
                 vyrazene = f", {pocty['vyrazenych']} vyřazených" if pocty["vyrazenych"] else ""
@@ -763,7 +765,8 @@ def cmd_prepis(a):
     pis(out / "komentar.md", "\n\n".join(zpravy) + "\n")
     hleda = [r for r, i in stav.get("ruce", {}).items() if i.get("ladit") and i.get("doporuceni") != "bez tréninku"
              and not i.get("prepis") and not i.get("vysledek")]
-    vystup(prijato=" ".join(prijate), odpovedet="1", hleda="1" if hleda else "0")
+    vystup(prijato=" ".join(prijate), odpovedet="1", hleda="1" if hleda else "0",
+           opraveno="1" if opraveno else "0")
     return 0
 
 

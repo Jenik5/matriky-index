@@ -214,6 +214,7 @@ try:
     over(v.get("prijato") == "r1" and p.get("prepsal") == "Jan Novák" and p.get("datum") == "2026-12-11"
          and p.get("trenink") == 49 and p.get("kontrola") == 20 and p.get("nejistych") == 1,
          "dobrý přepis: převzatý, počty řádků")
+    over(v.get("opraveno") == "0", "první přepis ruky není oprava")
     pr = list(csv.DictReader(open(kniha_dir / "prepisy-radku.tsv", encoding="utf-8"), delimiter="\t"))
     over(len(pr) == 69 and pr[0]["prepsal"] == "Jan Novák 2026-12-11" and pr[0]["soubor"] == "cz_0001",
          "dobrý přepis: řádky v prepisy-radku.tsv s polohou a jménem")
@@ -281,6 +282,7 @@ try:
     p = s["ruce"]["r1"]["prepis"]
     over(v.get("prijato") == "r1" and p["zdroj"] == "komentar" and p["prepsal"] == "Eva Malá" and p["komentar"] == 77
          and p["datum"] == "2026-12-12", "přepis z webu (komentář bota): převzatý, jméno z řádku Jméno")
+    over(v.get("opraveno") == "1", "další přepis téže ruky je oprava")
     over(any(r["text"] == "Pokrztien w Lhotie" and r["prepsal"] == "Eva Malá 2026-12-12"
              for r in csv.DictReader(open(kniha_dir / "prepisy-radku.tsv", encoding="utf-8"), delimiter="\t")),
          "přepis z webu: řádky v prepisy-radku.tsv")
