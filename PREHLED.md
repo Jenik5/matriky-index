@@ -4,7 +4,7 @@ Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
 - **5466 knih** (matrika 5296, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **369 568 zápisů přečtených očima**: narození 147965, sňatky 58406, úmrtí 118144, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
+- **369 577 zápisů přečtených očima**: narození 147968, sňatky 58412, úmrtí 118144, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37754
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -3522,7 +3522,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Velké Meziříčí, kniha 16484, zemřelí 1902–1933](https://www.mza.cz/actapublica/matrika/detail/1026) | matrika | 1648–1933 |  |  | 1 (Z 1) |
 | [Břeclav (Stará Břeclav) O 1913–1933, kniha č. 2447](https://www.mza.cz/actapublica/matrika/detail/10287) | matrika | 1913–1933 |  |  | 1 (O 1) |
 | [E 67, kniha 13135, narození 1857–1911, Tom. II (Špitálka)](https://www.mza.cz/actapublica/matrika/detail/10298) | matrika | 1313–1911 |  |  | 1 (N 1) |
-| [Matriky, kniha č. 16541 (fara Vojnův Městec, „liber W“), O 1842-1919](https://www.mza.cz/actapublica/matrika/detail/1031) | matrika |  |  |  | 9 (O 9) |
+| [Matriky, kniha č. 16541 (fara Vojnův Městec, „liber W“), O 1842-1919](https://www.mza.cz/actapublica/matrika/detail/1031) | matrika |  |  |  | 13 (O 13) |
 | [N Kvítkovice 1876–1925, kniha 4438, římskokatolická fara Napajedla; narození sn. 1–190, rejstřík 191–215](https://www.mza.cz/actapublica/matrika/detail/10328) | matrika | 1876–1925 |  |  | 1 (N 1) |
 | [N Hovorany 1859–1913 – Čejč a Terezín (fara Hovorany), sv. II, sign. 5345](https://www.mza.cz/actapublica/matrika/detail/10329) | matrika | 1859–1913 |  |  | 1 (N 1) |
 | [Žďár nad Sázavou O 1867–1894, kniha 16603, Acta Publica id 1034](https://www.mza.cz/actapublica/matrika/detail/1034) | matrika | 1867–1894 |  |  | 2 (O 1 Z 1) |
@@ -4319,7 +4319,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Matriky, kniha č. 16483 (fara Velké Meziříčí), Z 1865-1901](https://www.mza.cz/actapublica/matrika/detail/7299) | matrika |  |  |  | 3 (Z 3) |
 | [O Myslejovice 1884–1910, kniha 9316 (fara Myslejovice)](https://www.mza.cz/actapublica/matrika/detail/730) | matrika | 1884–1910 |  |  | 1 (O 1) |
 | [Vojnův Městec kn. 16513 – N 1800–1835, O 1800–1841, Z 1800–1841, římskokatolická farnost Vojnův Městec](https://www.mza.cz/actapublica/matrika/detail/7317) | matrika | 1651–1841 |  |  | 1 (N 1) |
-| [Matriky, kniha č. 16526 (fara Vojnův Městec), N 1800-1834, O 1801-1841, Z 1800-1834](https://www.mza.cz/actapublica/matrika/detail/7326) | matrika |  |  |  | 10 (N 3 O 5 Z 2) |
+| [Matriky, kniha č. 16526 (fara Vojnův Městec), N 1800-1834, O 1801-1841, Z 1800-1834](https://www.mza.cz/actapublica/matrika/detail/7326) | matrika |  |  |  | 15 (N 6 O 7 Z 2) |
 | [Matriky, kniha č. 16528 (fara Vojnův Městec), N 1854-1891](https://www.mza.cz/actapublica/matrika/detail/7328) | matrika |  |  |  | 8 (N 8) |
 | [Sbírka matrik, kniha č. 16557 (fara Zvole), 1819–1873](https://www.mza.cz/actapublica/matrika/detail/7348) | matrika |  |  |  | 1 (N 1) |
 | [N evang. h. v. Nové Město na Moravě 1817–1855, kniha č. 16710 (75 částí po obcích a letech, Pohledec mj. sn. 26, 38–39, 71–83, 111–112, 157–163, 170–172)](https://www.mza.cz/actapublica/matrika/detail/7377) | matrika | 1817–1855 |  |  | 2 (N 2) |
