@@ -233,6 +233,10 @@ obvykle ukazují jen model nebo režim: tam patří `neuvedeno` a u produktu mod
 (`Copilot gpt-4.1/neuvedeno`). Kontrola (`tools/kontrola.py`) odmítne řádek, v jehož `cetl` je jazykový model bez id
 a effortu (samotné „Claude“, „ChatGPT“ nebo „agent“) nebo s jinou hodnotou effortu.
 
+Jméno člověka stojí na začátku, před modelem a datem (`Jan Novák + claude-opus-5-5/xhigh 2026-11-05`); podle něj web
+počítá přispěvatele. Co je za prvním modelem nebo datem (`…, druhé čtení claude-opus-5-5/xhigh 2026-11-06`), je poznámka;
+výjimkou je jméno za slovem `ověřil`.
+
 ## precteno.tsv – zápisy přečtené očima
 
 Každý zápis, který člověk nebo agent při práci přečetl, i když se netýká hledané rodiny. Sloupce oddělené tabulátorem,

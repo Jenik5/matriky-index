@@ -108,6 +108,16 @@ with tempfile.TemporaryDirectory() as tmp:
     (Path(tmp) / "zkouska.mjs").write_text(zkouska_js, encoding="utf-8")
     vystup = subprocess.run(["node", str(Path(tmp) / "zkouska.mjs")], capture_output=True, text=True, encoding="utf-8")
     v = json.loads(vystup.stdout or "{}")
+# Kdo zápis četl (cteni.kdo_cetl): jméno před prvním modelem nebo datem, poznámka za ním jménem není.
+for cetl, kdo in (("Jan Novák + claude-opus-5-5/xhigh 2026-11-05", "Jan Novák"), ("Jan Novák 2026-11-05", "Jan Novák"),
+                  ("claude-opus-5-5/high 2026-12-23, druhé čtení claude-opus-5-5/xhigh 2026-12-23", ""),
+                  ("J. N. + claude-opus-5-5/medium 2026-12-13, kmotry doplnil claude-opus-5-5/medium 2026-12-16", "J. N."),
+                  ("claude-opus-5-5/medium (z rodokmenu, přeneseno 2026-12-18)", ""), ("Copilot gpt-4.1/neuvedeno", ""),
+                  ("agent1492-cell + claude-opus-5-5/medium 2026-11-06 až 2026-12-04", "agent1492-cell"),
+                  ("anonym + claude-opus-5-5/high 2026-12-23", "Anonym"), ("Jan Novák ověřil pe-pan", "Jan Novák"),
+                  ("pe-pan 2026-11-05", "")):
+    over(web.kdo_cetl(cetl) == kdo, f"čtenář z cetl „{cetl}“ je „{kdo}“ (vyšlo „{web.kdo_cetl(cetl)}“)")
+
 over(v.get("ano") == [], f"přibližně najde staré tvary a koncovky jména (nenašlo: {v.get('ano')})")
 over(v.get("ne") == [], f"přibližně nenajde jiná jména (našlo: {v.get('ne')})")
 over(v.get("presne") == [True, False], "bez „přibližně“ jen přesně, bez ohledu na diakritiku")
