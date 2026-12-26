@@ -2,9 +2,9 @@
 
 Stav k 26. 12. 2026 (generuje `python tools/prehled.py`).
 
-- **5483 knih** (matrika 5313, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
+- **5488 knih** (matrika 5318, sčítání lidu 73, pozemková kniha 46, soupis poddaných 13, policejní přihlášky 13, indikační skica stabilního katastru 8, berní rula 3, rejstřík 3, noviny 3, kniha smluv 3, kmenové listiny (Musterlisten) 1, gruntovní kniha 1, urbář 1, kronika 1, náhrobky 1)
 - **33 062 stran** převedených strojově (PERO OCR), **6 674 645 řádků** strojového textu – nekontrolovaný, slouží k hledání
-- **378 064 zápisů přečtených očima**: narození 152638, sňatky 59325, úmrtí 121039, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37763
+- **378 088 zápisů přečtených očima**: narození 152640, sňatky 59340, úmrtí 121046, převody gruntů 1354, soupisy 5903, katastrální mapy 42, jiné 37763
 
 Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečtené člověkem nebo modelem se zdrojem a jistotou (N narození, O sňatky, Z úmrtí, P převody gruntů, S soupisy, J jiné). Skeny v indexu nejsou – odkaz vede na portál archivu.
 
@@ -4577,7 +4577,7 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [596](http://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=596&folium=258) | policejní přihlášky |  |  |  | 4 (S 4) |
 | [Konskripce pražského policejního ředitelství 1850–1914, karton 735 (Národní archiv, Policejní ředitelství Praha I)](https://digi.nacr.cz/prihlasky2/index.php?action=link&ref=czarch:CZ-100000010:874&karton=735&folium=84) | policejní přihlášky |  |  |  | 4 (S 4) |
 
-## FamilySearch – digitalizované fondy českých archivů (247)
+## FamilySearch – digitalizované fondy českých archivů (252)
 
 | kniha | druh | roky | OCR stran | OCR řádků | očima |
 |---|---|---|--:|--:|---|
@@ -4720,6 +4720,11 @@ Sloupce: *OCR* = strany a řádky strojového textu, *očima* = zápisy přečte
 | [Šenov (fara), O, I-O Bartovice, Šenov, Václavovice 1841–1870, sign. SO VIII 16, inv. č. 3126 – snímky ZA Opava na FamilySearch, film DGS 005392509](https://www.familysearch.org/search/film/005392509) | matrika | 1841–1870 |  |  | 1 (O 1) |
 | [Slezská Ostrava (fara), Z Slezská Ostrava a okolí 1908–1917 = SO VII 33 – snímky ZA Opava na FamilySearch, film DGS 005392829](https://www.familysearch.org/search/film/005392829) | matrika | 1908–1917 |  |  | 1 (Z 1) |
 | [Zašová (fara), N, O, Z Zašová 1785–1853, inv. č. 2346 – snímky ZA Opava na FamilySearch, film DGS 005393023](https://www.familysearch.org/search/film/005393023) | matrika | 1785–1853 |  |  | 1 (O 1) |
+| [N Nový Hrozenkov 1820–1849, ZA Opava inv. č. 2447](https://www.familysearch.org/search/film/005393127) | matrika | 1820–1849 |  |  | 1 (N 1) |
+| [O Nový Hrozenkov 1850–1882, ZA Opava inv. č. 2452](https://www.familysearch.org/search/film/005393132) | matrika | 1850–1882 |  |  | 1 (O 1) |
+| [N Velké Karlovice 1829–1857, ZA Opava inv. č. 2477, sign. Vs IX 3](https://www.familysearch.org/search/film/005393159) | matrika | 1829–1857 |  |  | 1 (N 1) |
+| [O Velké Karlovice 1786–1884, ZA Opava inv. č. 2479, sign. Vs IX 5](https://www.familysearch.org/search/film/005393161) | matrika | 1786–1884 |  |  | 14 (O 14) |
+| [Z Velké Karlovice 1786–1884, ZA Opava inv. č. 2481, sign. Vs IX 7](https://www.familysearch.org/search/film/005393162) | matrika | 1786–1884 |  |  | 7 (Z 7) |
 | [Matrika narozených Čížová, sv. 11A (XII), 1894–1906](https://www.familysearch.org/search/film/005433345) | matrika | 1894–1906 |  |  | 1 (N 1) |
 | [Lopud: Rođeni 1833–1920, Vjenčani 1858–1920, Umrli 1833–1920 (film 2121882, DGS 5498280)](https://www.familysearch.org/search/film/005498280) | matrika | 1218–1920 |  |  | 14 (N 8 O 2 Z 4) |
 | [Radomyšl, křty a sňatky 1642–1691 (Baptisms, marriages v. 1; SOA Třeboň, Radomyšl 1)](https://www.familysearch.org/search/film/005686807) | matrika | 1642–1691 |  |  | 730 (N 408 O 322) |
