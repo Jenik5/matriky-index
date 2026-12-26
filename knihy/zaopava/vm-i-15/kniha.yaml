@@ -6,8 +6,11 @@ farnost: "Valašské Meziříčí (Krhová)"
 roky: "1800–1865"
 obsah: "německy; sn. 43 = 1824; sn. 94 = 1849; sn. 101 = 1851; sn. 114 = 1855; sn. 143 = 1862; snímek = pořadové číslo snímku v prohlížeči Digitální badatelny ZA Opava"
 url: "https://digi.archives.cz/da/permalink/be877172-f13c-102f-8255-0050568c0263"
-poznamka: "zápisy přečtené očima při práci na rodokmenu; úplně přečteny snímky 24–32 (9/1812–10/1817), 66 (12/1838–6/1839) a 71–73 (12/1840–1/1842); L/R = levá/pravá strana, jinak jen vybrané zápisy"
+poznamka: "zápisy přečtené očima při práci na rodokmenu; úplně přečteny snímky 1–10 (1/1800–1/1806), 24–32 (9/1812–10/1817), 66 (12/1838–6/1839) a 71–73 (12/1840–1/1842); L/R = levá/pravá strana, jinak jen vybrané zápisy"
 precteno_cele:
+  - snimky: "1–10"
+    typ: N
+    cetl: "claude-opus-5-6/medium 2026-12-26 (z rodokmenu)"
   - snimky: "24–32, 66, 71–73"
     typ: N
     cetl: "claude-opus-5-6/medium 2026-12-24 (z rodokmenu)"
