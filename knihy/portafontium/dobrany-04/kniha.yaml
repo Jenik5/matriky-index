@@ -6,3 +6,17 @@ farnost: "Dobřany"
 roky: "1714–1747"
 obsah: "N 1714–1740 (snímky 2–104), Z 1714–1747 (106–214), O 1714–1728 (216–255); snímek = pořadí snímku na portálu"
 url: "https://www.portafontium.eu/register/soap-pn/dobrany-04"
+import:
+  prefix: "dobrany-04"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "6d4d6c44-311a-4e80-bf85-7ea4c5a925dd"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-26"
+  export: "pf-dobrany-04-z.pagexml.zip"
+  snimky: "106–214"
+  stranek: 109
+  radku: 12360
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

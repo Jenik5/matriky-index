@@ -1,0 +1,22 @@
+archiv: "portafontium"
+kniha: "litice-02"
+nazev: "Litice 02"
+druh: "matrika"
+farnost: "Litice"
+roky: "1700–1741"
+obsah: "Z 1700–1741 (snímky 3–129); latinsky; farnost Litice: Doudlevce, Lhota, Litice, Radobyčice, Robčice, Šlovice, Štěnovice, Útušice; křty a sňatky téhož období jsou v Litici 03; snímek = pořadí snímku na portálu"
+url: "https://www.portafontium.eu/register/soap-pn/litice-02"
+import:
+  prefix: "litice-02"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "05d4de40-53d9-4b13-91f3-ac88085dc752"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-26"
+  export: "pf-litice-02.pagexml.zip"
+  snimky: "1–130"
+  stranek: 130
+  radku: 11969
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"

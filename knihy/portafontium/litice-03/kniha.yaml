@@ -4,8 +4,20 @@ nazev: "Litice 03"
 druh: "matrika"
 farnost: "Litice"
 roky: "1700–1770"
-obsah: "O a N nemanželských dětí; oddaní 1734–1749 na snímcích 352–375 v jedné řadě pro celou farnost (Litice, Šlovice, Lhota, Robčice, Útušice, Radobyčice, Doudlevce, Štěnovice); latinsky; snímek = pořadí snímku na portálu; zatím jen vybrané úseky"
+obsah: "N 1700–1770 (snímky 2–314), O 1700–1769 (315–411); oddaní 1734–1749 na snímcích 352–375 v jedné řadě pro celou farnost (Litice, Šlovice, Lhota, Robčice, Útušice, Radobyčice, Doudlevce, Štěnovice); latinsky; snímek = pořadí snímku na portálu; očima zatím jen vybrané úseky"
 url: "https://www.portafontium.eu/register/soap-pn/litice-03"
 poznamka: "Přečteny oddaní, snímky 352–375 (25. 10. 1734 – 8. 7. 1749), po zápisech s doslovným textem."
 import:
   prefix: "litice-03"
+ocr:
+- soubor: "ocr-pero.tsv"
+  nastroj: "PERO OCR (pero-ocr.fit.vutbr.cz)"
+  dokument: "6a0acb4f-b59f-4e03-b719-caa57d6431c7"
+  model: "Czech Handwritten"
+  nastaveni: "rozbor rozložení Handwritten layout, řádky Universal, jazykový model žádný"
+  datum: "2026-12-26"
+  export: "pf-litice-03-1700-1741.pagexml.zip"
+  snimky: "2–170, 315–352"
+  stranek: 207
+  radku: 18308
+  poznamka: "souřadnice v pixelech nahraného obrázku (viz stranky.tsv); text je strojový, nekontrolovaný"
